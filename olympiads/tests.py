@@ -1,7 +1,9 @@
+import importlib
 from datetime import date, datetime
 from unittest import mock
 from zoneinfo import ZoneInfo
 
+from django.apps import apps
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.utils import timezone, translation
@@ -9,8 +11,15 @@ from django.utils import timezone, translation
 from events.models import Event
 from regions.models import Region
 
-from .models import Olympiad, OlympiadResult, current_school_year
+from .models import Olympiad, OlympiadResult, current_school_year, school_year_of
 from .validators import validate_student_name
+
+# meta.counts датасета OL-01 (memory/backlog/olympiads/block-1-mockup/olympiads-2026-27.json).
+SEED_OLYMPIADS = 125
+SEED_RESULTS = 107
+# Без казахского названия: 19 записей только из реестра + июльская ad-07-01 (KK-страница
+# календаря называет другой турнир — Handoff блока 1).
+SEED_WITHOUT_KK = 20
 
 ALMATY = ZoneInfo('Asia/Almaty')
 # «Сегодня» тестов — середина декабря учебного года 2026–2027 (сид привязан к нему).
@@ -146,3 +155,40 @@ class OlympiadModelTests(TestCase):
             [r.award for r in olympiad.results.all()],
             [Award.PLACE_1, Award.PLACE_3, Award.GRAMOTA, Award.CERTIFICATE],
         )
+
+
+class SeedMigrationTests(TestCase):
+    """OL-04: сид Астаны 2026–2027 (olympiads/0002) — тестовая БД накатывает его сама."""
+
+    def astana_olympiads(self):
+        return Olympiad.objects.filter(region__slug='astana', school_year=2026)
+
+    def test_counts_match_dataset(self):
+        self.assertEqual(self.astana_olympiads().count(), SEED_OLYMPIADS)
+        self.assertEqual(
+            OlympiadResult.objects.filter(olympiad__region__slug='astana').count(), SEED_RESULTS)
+        self.assertFalse(Olympiad.objects.filter(region__slug='aktau').exists())
+
+    def test_students_pass_r5_validator(self):
+        for student in OlympiadResult.objects.values_list('student', flat=True):
+            validate_student_name(student)
+
+    def test_month_and_year_agree_with_date(self):
+        for o in self.astana_olympiads().exclude(date_start=None):
+            self.assertEqual((o.month, o.school_year),
+                             (o.date_start.month, school_year_of(o.date_start)), o.title_ru)
+
+    def test_titles_without_kk_fall_back_to_ru(self):
+        without_kk = [o for o in self.astana_olympiads() if not o.title_kk]
+        self.assertEqual(len(without_kk), SEED_WITHOUT_KK)
+        with translation.override('kk'):
+            for o in without_kk:
+                self.assertEqual(o.title, o.title_ru)
+            calendar = self.astana_olympiads().exclude(title_kk=None).exclude(title_kk='').first()
+            self.assertEqual(calendar.title, calendar.title_kk)
+
+    def test_seed_is_idempotent(self):
+        seed = importlib.import_module('olympiads.migrations.0002_seed_2026_27').seed
+        seed(apps, None)
+        self.assertEqual(self.astana_olympiads().count(), SEED_OLYMPIADS)
+        self.assertEqual(OlympiadResult.objects.count(), SEED_RESULTS)
