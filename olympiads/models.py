@@ -147,6 +147,12 @@ class Olympiad(models.Model):
         return bool(self.results.all())
 
     @property
+    def results_sorted(self) -> list:
+        """Итоги для вывода: награда → класс → предмет (макет); из prefetch-кэша."""
+        return sorted(self.results.all(),
+                      key=lambda r: (r.award, r.grade or 99, r.subject, r.student))
+
+    @property
     def status(self) -> str:
         """Р-6: итоги · ожидаем итоги (школа участвовала, прошло) · предстоит · прошло."""
         if self.has_results:

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Олимпиады и конкурсы — Space School</title>
+    <script type="module" crossorigin src="/static/assets/js/main-DjbSUi-i.js"></script>
+    <script type="module" crossorigin src="/static/assets/js/modulepreload-polyfill-B6hpxh_B.js"></script>
+    <link rel="stylesheet" crossorigin href="/static/assets/css/main-vh-t_kPv.css">
+    <link rel="stylesheet" crossorigin href="/static/assets/css/main-f2tI5Oa7.css">
+  </head>
+  <body>
+  <!-- Прототип раздела «Олимпиады и конкурсы» — пара к templates/olympiads/list.html
+       (+ _month, _result_row, _news_link, _news_results). Шапка сайта — как в blog-list.html,
+       здесь опущена. Классы — те же, что в шаблонах: Tailwind видит только spaceschool/. -->
+  <section class="bg-white pt-6 pb-16">
+    <div class="container">
+      <div class="col-span-full">
+        <nav class="breadcrumb" aria-label="Хлебные крошки">
+          <ol class="breadcrumb-list">
+            <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Главная</a></li>
+            <li class="breadcrumb-item" aria-current="page">Олимпиады и конкурсы</li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="col-span-full">
+        <h1 class="h1 font-bold mt-6">Олимпиады и конкурсы</h1>
+        <p class="lead olympiad-lead">Календарь 2026–2027 учебного года</p>
+
+        <div x-data="olympiadsFilter">
+          <script id="olympiad-count-labels" type="application/json">{"0": "0 событий", "1": "1 событие", "2": "2 события", "3": "3 события"}</script>
+          <div class="olympiad-filters">
+            <div class="btn-filter-group" role="group" aria-label="Фильтр">
+              <button type="button" class="btn btn-filter active" :class="{ active: kind === 'all' }" @click="kind = 'all'">Все</button>
+              <button type="button" class="btn btn-filter" :class="{ active: kind === 'school' }" @click="kind = 'school'">Участвует Space School</button>
+              <button type="button" class="btn btn-filter" :class="{ active: kind === 'results' }" @click="kind = 'results'">Есть итоги</button>
+            </div>
+            <div class="olympiad-filters__selects">
+              <select class="olympiad-select" x-model="month" :class="{ 'is-set': month }" aria-label="Месяц">
+                <option value="">Все месяцы</option>
+                <option value="12">Декабрь 2026</option>
+                <option value="year">В течение года</option>
+                <option value="11">Ноябрь 2026</option>
+              </select>
+              <select class="olympiad-select" x-model="level" :class="{ 'is-set': level }" aria-label="Уровень">
+                <option value="">Все уровни</option>
+                <option value="school">Школьный</option>
+                <option value="city">Городской</option>
+              </select>
+            </div>
+          </div>
+
+          <div x-ref="calendar">
+            <section class="olympiad-month" id="m-12" x-show="visibleIn($el)">
+              <div class="olympiad-month__head">
+                <h2 class="olympiad-month__title">Декабрь 2026</h2>
+                <span class="badge olympiad-badge-now">Сейчас</span>
+                <span class="olympiad-month__count" x-text="countLabel($el.closest('section'))">3 события</span>
+              </div>
+              <div class="olympiad-list">
+                <article class="olympiad" id="o-1" data-olympiad data-month="12" data-level="city" data-participates="1" data-results="0" x-show="match($el)">
+                  <div class="olympiad__head">
+                    <span class="olympiad__date"><b>5–26</b><small>дек</small></span>
+                    <span class="olympiad__main">
+                      <span class="olympiad__title">Городской этап научного проекта «Зерде»</span>
+                      <span class="olympiad__meta"><span>Предстоит</span></span>
+                    </span>
+                    <span class="olympiad__level">Городской</span>
+                  </div>
+                </article>
+                <article class="olympiad" id="o-2" data-olympiad data-month="12" data-level="city" data-participates="0" data-results="0" x-show="match($el)">
+                  <div class="olympiad__head">
+                    <span class="olympiad__date olympiad__date--none" title="Дата уточняется" aria-label="Дата уточняется">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+                    </span>
+                    <span class="olympiad__main"><span class="olympiad__title">Городской конкурс чтецов</span></span>
+                    <span class="olympiad__level">Городской</span>
+                  </div>
+                </article>
+                <article class="olympiad has-results" id="o-3" data-olympiad data-month="12" data-level="school" data-participates="1" data-results="1" x-show="match($el)">
+                  <div class="olympiad__head">
+                    <span class="olympiad__date"><b>2</b><small>дек</small></span>
+                    <span class="olympiad__main"><span class="olympiad__title">Школьный этап олимпиады по математике</span></span>
+                    <span class="olympiad__level">Школьный</span>
+                  </div>
+                  <div class="olympiad__body" x-data="{ full: false }">
+                    <div class="olympiad-results">
+                      <div class="olympiad-results__head" aria-hidden="true">
+                        <span>Ученик</span><span>Класс</span><span>Предмет</span><span>Результат</span><span>Наставник</span>
+                      </div>
+                      <div class="olympiad-result">
+                        <span class="olympiad-result__student">Иван И.<span class="olympiad-result__grade-inline">, 5 класс</span></span>
+                        <span class="olympiad-result__grade">5 класс</span>
+                        <span class="olympiad-result__subject">Математика</span>
+                        <span class="olympiad-result__award"><span class="badge olympiad-award--1">I место</span></span>
+                        <span class="olympiad-result__mentor"><span class="olympiad-result__mentor-label">Наставник: </span>Петрова Анна Сергеевна</span>
+                      </div>
+                      <div class="olympiad-result">
+                        <span class="olympiad-result__student">Анна А.<span class="olympiad-result__grade-inline">, 6 класс</span></span>
+                        <span class="olympiad-result__grade">6 класс</span>
+                        <span class="olympiad-result__subject">Математика</span>
+                        <span class="olympiad-result__award"><span class="badge olympiad-award--2">II место</span></span>
+                        <span class="olympiad-result__mentor"></span>
+                      </div>
+                      <div class="olympiad-result" x-show="full">
+                        <span class="olympiad-result__student">Пётр П.</span>
+                        <span class="olympiad-result__grade">—</span>
+                        <span class="olympiad-result__subject">Математика</span>
+                        <span class="olympiad-result__award"><span class="badge olympiad-award--3">III место</span></span>
+                        <span class="olympiad-result__mentor"></span>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-load-more mt-4" @click="full = !full" x-cloak>
+                      <span x-show="!full">Показать все 13</span>
+                      <span x-show="full">Свернуть</span>
+                    </button>
+                    <div class="olympiad__foot">
+                      <a class="olympiad-news-link" href="#">Читать новость<svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <div x-show="visibleIn($el)">
+              <h2 class="section-label olympiad-past-label">Прошедшие месяцы</h2>
+              <section class="olympiad-month is-past" id="m-11" x-show="visibleIn($el)">
+                <div class="olympiad-month__head">
+                  <h2 class="olympiad-month__title">Ноябрь 2026</h2>
+                  <span class="olympiad-month__count" x-text="countLabel($el.closest('section'))">1 событие</span>
+                </div>
+                <div class="olympiad-list">
+                  <article class="olympiad" id="o-4" data-olympiad data-month="11" data-level="city" data-participates="1" data-results="0" x-show="match($el)">
+                    <div class="olympiad__head">
+                      <span class="olympiad__date"><b>21–22</b><small>ноя</small></span>
+                      <span class="olympiad__main">
+                        <span class="olympiad__title">Городской этап олимпиады «Алтын сақа»</span>
+                        <span class="olympiad__meta"><span>Ожидаем итоги</span><a class="olympiad-news-link" href="#">Читать новость<svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></span>
+                      </span>
+                      <span class="olympiad__level">Городской</span>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="olympiad-empty" x-show="!visibleIn($refs.calendar)" x-cloak>
+            <p class="olympiad-empty__title">Ничего не найдено</p>
+            <p>Под выбранные фильтры не попала ни одна олимпиада.</p>
+            <button type="button" class="btn btn-load-more w-auto" @click="reset()">Сбросить фильтры</button>
+          </div>
+        </div>
+
+        <!-- Пустое состояние региона без данных (Актау, Р-9) -->
+        <div class="olympiad-empty">
+          <svg class="olympiad-empty__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/></svg>
+          <p class="olympiad-empty__title">Календарь олимпиад для Актау готовится</p>
+          <p>Олимпиады и результаты учеников Space School в Актау появятся здесь позже.</p>
+          <a class="btn btn-load-more w-auto" href="#">Календарь олимпиад — Астана <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </body>
+</html>

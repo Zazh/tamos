@@ -1,10 +1,10 @@
 {
-  "_main-CkKN9SrL.css": {
-    "file": "assets/css/main-CkKN9SrL.css",
-    "src": "_main-CkKN9SrL.css"
+  "_main-f2tI5Oa7.css": {
+    "file": "assets/css/main-f2tI5Oa7.css",
+    "src": "_main-f2tI5Oa7.css"
   },
-  "_modulepreload-polyfill-yoYPbu25.js": {
-    "file": "assets/js/modulepreload-polyfill-yoYPbu25.js",
+  "_modulepreload-polyfill-B6hpxh_B.js": {
+    "file": "assets/js/modulepreload-polyfill-B6hpxh_B.js",
     "name": "modulepreload-polyfill"
   },
   "public/images/teams/1.jpg": {
@@ -32,13 +32,13 @@
     "src": "src/fonts/gotham_medium.otf"
   },
   "src/js/main.js": {
-    "file": "assets/js/main-CqmEQVr5.js",
+    "file": "assets/js/main-DjbSUi-i.js",
     "name": "main",
     "src": "src/js/main.js",
     "isEntry": true,
     "css": [
       "assets/css/main-vh-t_kPv.css",
-      "assets/css/main-CkKN9SrL.css"
+      "assets/css/main-f2tI5Oa7.css"
     ],
     "assets": [
       "assets/fonts/gotham_book-sprPKk5v.otf",

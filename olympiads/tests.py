@@ -5,7 +5,9 @@ from zoneinfo import ZoneInfo
 
 from django.apps import apps
 from django.core.exceptions import ValidationError
+from django.db import connection
 from django.test import TestCase
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone, translation
 
 from events.models import Event
@@ -192,3 +194,93 @@ class SeedMigrationTests(TestCase):
         seed(apps, None)
         self.assertEqual(self.astana_olympiads().count(), SEED_OLYMPIADS)
         self.assertEqual(OlympiadResult.objects.count(), SEED_RESULTS)
+
+
+class OlympiadListPageTests(TestCase):
+    """OL-05: /<lang>/<region>/olympiads/ — порядок месяцев, итоги, пустое состояние, запросы."""
+
+    URL = '/ru/astana/olympiads/'
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.astana = Region.objects.get(slug='astana')
+
+    def get(self, url=URL, now=TODAY):
+        with at(now):
+            return self.client.get(url)
+
+    def test_languages_200(self):
+        for lang in ('ru', 'kk', 'en'):
+            with self.subTest(lang=lang):
+                self.assertEqual(self.get(f'/{lang}/astana/olympiads/').status_code, 200)
+
+    def test_month_order_current_first_past_last(self):
+        resp = self.get()
+        upcoming = [s.key for s in resp.context['upcoming_sections']]
+        past = resp.context['past_sections']
+        self.assertEqual(upcoming[0], '12')
+        self.assertTrue(resp.context['upcoming_sections'][0].is_current)
+        self.assertEqual(upcoming[-1], 'year')
+        self.assertEqual([s.key for s in past], ['9', '10', '11'])
+        self.assertTrue(all(s.is_past for s in past))
+        html = resp.content.decode()
+        self.assertLess(html.index('id="m-12"'), html.index('id="m-year"'))
+        self.assertLess(html.index('id="m-year"'), html.index('Прошедшие месяцы'))
+        self.assertLess(html.index('Прошедшие месяцы'), html.index('id="m-9"'))
+
+    def test_all_results_rendered_expanded(self):
+        html = self.get().content.decode()
+        self.assertEqual(html.count('class="olympiad-result"'), SEED_RESULTS)
+        self.assertEqual(html.count('data-olympiad '), SEED_OLYMPIADS)
+
+    def test_aktau_empty_state(self):
+        resp = self.get('/ru/aktau/olympiads/')
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertNotIn('data-olympiad', html)
+        self.assertIn('Календарь олимпиад для', html)
+        self.assertIn('href="/ru/astana/olympiads/"', html)
+
+    def test_draft_hidden(self):
+        olympiad = Olympiad.objects.create(region=self.astana, title='Черновик ОЛ-05',
+                                           school_year=2026, month=12, is_published=False)
+        self.assertNotIn(f'id="o-{olympiad.pk}"', self.get().content.decode())
+
+    def test_new_school_year_hides_previous(self):
+        resp = self.get(now=datetime(2027, 9, 2, 12, 0, tzinfo=ALMATY))
+        self.assertEqual(resp.status_code, 200)
+        self.assertNotIn('data-olympiad', resp.content.decode())
+        self.assertIn('Календарь 2027–2028', resp.content.decode())
+
+    def test_kk_titles_calendar_kazakh_registry_russian(self):
+        calendar = Olympiad.objects.filter(region=self.astana).exclude(title_kk=None).exclude(title_kk='').first()
+        registry = Olympiad.objects.filter(region=self.astana, title_kk=None).first()
+        html = self.get('/kk/astana/olympiads/').content.decode()
+        self.assertIn(calendar.title_kk, html)
+        self.assertIn(registry.title_ru, html)
+
+    def test_news_link_only_for_published_news(self):
+        olympiad = Olympiad.objects.filter(region=self.astana, results__isnull=False).first()
+        news = Event.objects.create(region=self.astana, slug='ol-05-news', title='Новость',
+                                    content='x', published_at=TODAY)
+        olympiad.news = news
+        olympiad.save()
+        link = 'href="/ru/astana/events/ol-05-news/"'
+        self.assertIn(link, self.get().content.decode())
+        news.is_published = False
+        news.save()
+        self.assertNotIn(link, self.get().content.decode())
+
+    def test_query_count_does_not_grow(self):
+        def count():
+            with CaptureQueriesContext(connection) as ctx:
+                self.get()
+            return len(ctx.captured_queries)
+
+        before = count()
+        for n in range(5):
+            extra = Olympiad.objects.create(region=self.astana, title=f'Доп. {n}',
+                                            school_year=2026, month=12, participates=True)
+            OlympiadResult.objects.create(olympiad=extra, student='Иван И.',
+                                          award=OlympiadResult.Award.PLACE_1)
+        self.assertEqual(count(), before)
