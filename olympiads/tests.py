@@ -85,6 +85,17 @@ class OlympiadModelTests(TestCase):
         with at(datetime(2027, 8, 31, 12, 0, tzinfo=ALMATY)):
             self.assertFalse(whole_year.is_past)
 
+    def test_past_by_almaty_midnight_not_utc(self):
+        # 00:30 по Алматы = 19:30 UTC предыдущего дня: «сегодня» — по Алматы (USE_TZ).
+        single = self.make(date_start=date(2026, 12, 15))
+        december = self.make(month=12)
+        with at(datetime(2026, 12, 15, 23, 30, tzinfo=ALMATY)):
+            self.assertFalse(single.is_past)  # день события — ещё не прошло
+        with at(datetime(2026, 12, 16, 0, 30, tzinfo=ALMATY)):
+            self.assertTrue(single.is_past)
+        with at(datetime(2027, 1, 1, 0, 30, tzinfo=ALMATY)):
+            self.assertTrue(december.is_past)
+
     def test_range_past_by_date_end(self):
         ranged = self.make(date_start=date(2026, 12, 14), date_end=date(2026, 12, 16))
         with at(TODAY):
@@ -104,6 +115,15 @@ class OlympiadModelTests(TestCase):
         self.assertEqual(single.date_day_display, '2')
         self.assertEqual(ranged.date_day_display, '21–22')
         self.assertEqual(month_only.date_day_display, '')
+
+    def test_date_column_month_for_cross_month_range(self):
+        ranged = self.make(date_start=date(2026, 11, 30), date_end=date(2026, 12, 1))
+        same = self.make(date_start=date(2026, 11, 21), date_end=date(2026, 11, 22))
+        with translation.override('ru'):
+            self.assertEqual(ranged.date_day_display, '30–1')
+            self.assertEqual(ranged.date_month_display, 'ноя–дек')
+            self.assertEqual(same.date_month_display, 'ноя')
+            self.assertEqual(ranged.date_display, '30 ноября – 1 декабря')
 
     # ── Валидатор Р-5 ────────────────────────────────────────────────────
     def test_student_validator(self):
@@ -156,6 +176,17 @@ class OlympiadModelTests(TestCase):
         self.assertEqual(
             [r.award for r in olympiad.results.all()],
             [Award.PLACE_1, Award.PLACE_3, Award.GRAMOTA, Award.CERTIFICATE],
+        )
+
+    def test_results_sorted_kazakh_letters_after_base(self):
+        # Макет сортирует предметы localeCompare: «Қ…» — сразу после «К…», не после «Я».
+        olympiad = self.make(month=10)
+        for subject in ('Русский язык', 'Математика', 'Қазақ тілі', 'Казахский язык', 'Әдебиет'):
+            OlympiadResult.objects.create(olympiad=olympiad, student='Иван И.', grade=5,
+                                          subject=subject, award=OlympiadResult.Award.PLACE_1)
+        self.assertEqual(
+            [r.subject for r in olympiad.results_sorted],
+            ['Әдебиет', 'Казахский язык', 'Қазақ тілі', 'Математика', 'Русский язык'],
         )
 
 
@@ -251,6 +282,13 @@ class OlympiadListPageTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertNotIn('data-olympiad', resp.content.decode())
         self.assertIn('Календарь 2027–2028', resp.content.decode())
+
+    def test_school_year_switches_at_almaty_midnight(self):
+        # 31.08 23:30 по Алматы — ещё 2026–2027; 01.09 00:30 (= 31.08 по UTC) — уже 2027–2028.
+        late = self.get(now=datetime(2027, 8, 31, 23, 30, tzinfo=ALMATY)).content.decode()
+        self.assertIn('Календарь 2026–2027', late)
+        early = self.get(now=datetime(2027, 9, 1, 0, 30, tzinfo=ALMATY)).content.decode()
+        self.assertIn('Календарь 2027–2028', early)
 
     def test_kk_titles_calendar_kazakh_registry_russian(self):
         calendar = Olympiad.objects.filter(region=self.astana).exclude(title_kk=None).exclude(title_kk='').first()

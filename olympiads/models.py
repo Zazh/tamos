@@ -15,6 +15,17 @@ from .validators import validate_student_name
 SCHOOL_YEAR_MONTHS = (9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8)
 MONTH_CHOICES = [(m, MONTHS[m]) for m in SCHOOL_YEAR_MONTHS]
 
+# Ключ алфавитной сортировки: казахская буква — сразу после своей базовой, как в
+# `localeCompare` макета («Қазақ тілі» — после «Казахский язык», а не после «Я»).
+_COLLATE = str.maketrans({
+    'ә': 'а￿', 'ғ': 'г￿', 'ё': 'е￿', 'і': 'и￿', 'қ': 'к￿',
+    'ң': 'н￿', 'ө': 'о￿', 'ү': 'у￾', 'ұ': 'у￿', 'һ': 'х￿',
+})
+
+
+def collate_key(value: str) -> str:
+    return (value or '').lower().translate(_COLLATE)
+
 
 def school_year_of(d: date) -> int:
     """Учебный год — год его сентября: 2026 = «2026–2027». С 1 сентября — новый год."""
@@ -151,7 +162,8 @@ class Olympiad(models.Model):
     def results_sorted(self) -> list:
         """Итоги для вывода: награда → класс → предмет (макет); из prefetch-кэша."""
         return sorted(self.results.all(),
-                      key=lambda r: (r.award, r.grade or 99, r.subject, r.student))
+                      key=lambda r: (r.award, r.grade or 99,
+                                     collate_key(r.subject), collate_key(r.student)))
 
     @property
     def award_summary(self) -> list:
@@ -187,6 +199,16 @@ class Olympiad(models.Model):
         if start is None:
             return ''
         return str(start.day) if start == end else f'{start.day}–{end.day}'
+
+    @property
+    def date_month_display(self) -> str:
+        """Месяц под числом: «ноя»; диапазон через границу месяца — «ноя–дек»."""
+        start, end = self.date_start, self.date_end or self.date_start
+        if start is None:
+            return ''
+        if (start.year, start.month) == (end.year, end.month):
+            return date_format(start, 'b')
+        return f'{date_format(start, "b")}–{date_format(end, "b")}'
 
 
 class OlympiadResult(models.Model):

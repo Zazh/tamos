@@ -9,6 +9,7 @@
 
 from django import forms
 from django.forms import inlineformset_factory
+from django.utils import timezone
 
 from events.models import Event
 from olympiads.models import MONTH_CHOICES, Olympiad, OlympiadResult, current_school_year
@@ -21,7 +22,8 @@ OLYMPIAD_FORM_ID = 'olympiad-edit-form'
 
 class NewsChoiceField(forms.ModelChoiceField):
     def label_from_instance(self, obj):
-        return f'{obj.published_at:%d.%m.%Y} · {obj.title}'
+        # published_at хранится в UTC: дату подписи — по Алматы, как на сайте.
+        return f'{timezone.localtime(obj.published_at):%d.%m.%Y} · {obj.title}'
 
 
 class OlympiadEditForm(forms.ModelForm):

@@ -22,8 +22,7 @@ from regions.models import Region
 
 from ...forms import OLYMPIAD_FORM_ID, OlympiadEditForm, OlympiadResultFormSet, TRANSLATION_LANGS
 from ...shortcuts import backoffice_required, region_scoped, render_backoffice
-from .._common import get_for_user_or_404, make_published_chips
-from .eventlandings import _formset_errors
+from .._common import formset_errors, get_for_user_or_404, make_published_chips
 
 
 OLYMPIADS_PER_PAGE = 20
@@ -167,7 +166,7 @@ def content_olympiads_edit(request, pk):
             'form': form,
             'form_id': OLYMPIAD_FORM_ID,
             'result_fs': result_fs,
-            'formset_errors': _formset_errors([('Итоги', result_fs)]),
+            'formset_errors': formset_errors([('Итоги', result_fs)]),
             'translation_langs': TRANSLATION_LANGS,
             'site_url': _site_url(olympiad) if olympiad.is_published else '',
         },

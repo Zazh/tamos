@@ -526,6 +526,14 @@ class OlympiadSectionTests(BackofficeTestCase):
         self.assertFalse(olympiad.is_published)
         self.assertEqual(olympiad.level, Olympiad.Level.CITY)
 
+    def test_manager_creates_in_own_region(self):
+        self.client.force_login(self.manager_aktau)
+        resp = self.client.post(self._url('create'))
+        olympiad = Olympiad.objects.latest('pk')
+        self.assertRedirects(resp, self._url('edit', olympiad), fetch_redirect_response=False)
+        self.assertEqual(olympiad.region, self.aktau)
+        self.assertEqual(self.client.get(self._url('edit', olympiad)).status_code, 200)
+
     # ── Правка ─────────────────────────────────────────────────────
     def test_edit_recalculates_month_and_year_from_date(self):
         data = self._data(self.plain, title_ru='Новая олимпиада', level='republic',
@@ -602,6 +610,14 @@ class OlympiadSectionTests(BackofficeTestCase):
         self.assertEqual(resp.status_code, 302)
         self.plain.refresh_from_db()
         self.assertEqual(self.plain.news, news)
+
+    def test_news_choice_label_uses_almaty_date(self):
+        # 20.11 22:00 UTC = 21.11 03:00 по Алматы: в подписи — дата, как на сайте.
+        news = Event.objects.create(region=self.astana, slug='ol-07-late', title='Поздняя',
+                                    content='x', published_at='2026-11-20T22:00:00+00:00')
+        news.refresh_from_db()
+        field = OlympiadEditForm(instance=self.plain).fields['news']
+        self.assertEqual(field.label_from_instance(news), '21.11.2026 · Поздняя')
 
     def test_news_of_other_region_is_error(self):
         news = self._event(self.aktau, 'ol-07-aktau')

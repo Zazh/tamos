@@ -14,7 +14,7 @@
                x-show="match($el)">
         <div class="olympiad__head">
           {% if olympiad.date_start %}
-            <span class="olympiad__date"><b>{{ olympiad.date_day_display }}</b><small>{{ olympiad.date_start|date:'b' }}</small></span>
+            <span class="olympiad__date"><b>{{ olympiad.date_day_display }}</b><small>{{ olympiad.date_month_display }}</small></span>
           {% else %}
             <span class="olympiad__date olympiad__date--none" title="{% trans 'Дата уточняется' %}" aria-label="{% trans 'Дата уточняется' %}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>

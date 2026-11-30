@@ -176,6 +176,22 @@ def get_for_user_or_404(qs, request, pk, *, region_field='region'):
     return get_object_or_404(scoped, pk=pk)
 
 
+def formset_errors(labelled_formsets):
+    """Ошибки formset'ов одним списком «Дни · строка 2 · Окончание: …» — для вывода
+    сверху формы (карточки могут быть свёрнуты). `labelled_formsets` — [(подпись, fs)]."""
+    out = []
+    for label, fs in labelled_formsets:
+        out.extend(f'{label}: {err}' for err in fs.non_form_errors())
+        for i, f in enumerate(fs.forms, start=1):
+            if f.is_bound and fs.can_delete and fs._should_delete_form(f):
+                continue  # удаляемая строка не валидируется (как в fs.is_valid())
+            for name, errs in f.errors.items():
+                field = f.fields.get(name)
+                field_label = f' · {field.label}' if field is not None else ''
+                out.extend(f'{label} · строка {i}{field_label}: {err}' for err in errs)
+    return out
+
+
 # ----- Stepper completeness -------------------------------------------------
 
 
