@@ -150,6 +150,31 @@
           </div>
         </div>
 
+        <!-- Блок «Результаты олимпиады» на странице новости — templates/olympiads/_news_results.html,
+             подключается в events/detail.html после .content-redactor -->
+        <h2 class="section-label olympiad-news__label">Результаты олимпиады</h2>
+        <div class="olympiad-news__card">
+          <h3 class="olympiad-news__title">Школьный этап олимпиады по математике</h3>
+          <div class="olympiad-news__badges">
+            <span class="badge olympiad-badge-level">Школьный</span>
+            <span class="badge olympiad-badge-level">2 декабря 2026</span>
+          </div>
+          <div class="olympiad-news__summary">
+            <span class="badge olympiad-award--1">I место · 1</span><span class="badge olympiad-award--2">II место · 1</span><span class="badge olympiad-award--6">Сертификат · 1</span>
+          </div>
+          <div class="olympiad-results olympiad-results--news">
+            <div class="olympiad-result">
+              <span class="olympiad-result__student">Иван И.<span class="olympiad-result__grade-inline">, 5 класс</span></span>
+              <span class="olympiad-result__grade">5 класс</span>
+              <span class="olympiad-result__subject">Математика</span>
+              <span class="olympiad-result__award"><span class="badge olympiad-award--1">I место</span></span>
+            </div>
+          </div>
+          <p class="olympiad-news__more">
+            <a class="btn btn-load-more w-auto" href="#o-3">Все результаты — в календаре олимпиад <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </p>
+        </div>
+
         <!-- Пустое состояние региона без данных (Актау, Р-9) -->
         <div class="olympiad-empty">
           <svg class="olympiad-empty__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/></svg>

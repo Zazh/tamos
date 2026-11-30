@@ -1,0 +1,31 @@
+{% load i18n region_tags %}{# Блок «Результаты олимпиады» на странице новости (Р-2): events/detail.html, контекст news_olympiads. #}
+{% if news_olympiads %}
+  <h2 class="section-label olympiad-news__label">{% trans 'Результаты олимпиады' %}</h2>
+  {% for olympiad in news_olympiads %}
+    <div class="olympiad-news__card">
+      <h3 class="olympiad-news__title">{{ olympiad.title }}</h3>
+      <div class="olympiad-news__badges">
+        <span class="badge olympiad-badge-level">{{ olympiad.get_level_display }}</span>
+        {% if olympiad.date_start %}
+          <span class="badge olympiad-badge-level">{{ olympiad.date_display }} {{ olympiad.date_start|date:'Y' }}</span>
+        {% elif olympiad.month %}
+          <span class="badge olympiad-badge-level">{{ olympiad.get_month_display }} {{ olympiad.month_year }}</span>
+        {% endif %}
+      </div>
+      <div class="olympiad-news__summary">
+        {% for award, n in olympiad.award_summary %}<span class="badge olympiad-award--{{ award.value }}">{{ award.label }} · {{ n }}</span>{% endfor %}
+      </div>
+      <div class="olympiad-results olympiad-results--news">
+        {% for result in olympiad.results_sorted|slice:':6' %}
+          {% include 'olympiads/_result_row.html' with no_mentor=True %}
+        {% endfor %}
+      </div>
+      <p class="olympiad-news__more">
+        <a class="btn btn-load-more w-auto" href="{% region_url 'olympiads:list' %}#o-{{ olympiad.pk }}">
+          {% trans 'Все результаты — в календаре олимпиад' %}
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </p>
+    </div>
+  {% endfor %}
+{% endif %}

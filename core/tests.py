@@ -20,3 +20,8 @@ class SitemapTests(TestCase):
         almaty = Region.objects.get(slug='almaty')  # is_active=False (regions/0005)
         EventLanding.objects.create(region=almaty, slug='inactive-region', title='X', is_published=True)
         self.assertNotIn('inactive-region', self.client.get('/sitemap.xml').content.decode())
+
+    def test_olympiads_section(self):
+        xml = self.client.get('/sitemap.xml').content.decode()
+        for lang in ('ru', 'kk', 'en'):
+            self.assertIn(f'/{lang}/astana/olympiads/', xml)

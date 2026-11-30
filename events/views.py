@@ -65,4 +65,8 @@ class EventDetailView(DetailView):
             .order_by('-published_at', '-pk')[:RELATED_EVENTS_COUNT]
         )
         ctx['related_events'] = list(related)
+        # Блок «Результаты олимпиады» (olympiads, Р-2): привязанные опубликованные олимпиады
+        # с итогами; два запроса при любом числе итогов.
+        olympiads = event.olympiads.filter(is_published=True).prefetch_related('results')
+        ctx['news_olympiads'] = [o for o in olympiads if o.has_results]
         return ctx

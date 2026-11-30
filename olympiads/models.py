@@ -1,4 +1,5 @@
 import calendar
+from collections import Counter
 from datetime import date
 
 from django.core.exceptions import ValidationError
@@ -151,6 +152,12 @@ class Olympiad(models.Model):
         """Итоги для вывода: награда → класс → предмет (макет); из prefetch-кэша."""
         return sorted(self.results.all(),
                       key=lambda r: (r.award, r.grade or 99, r.subject, r.student))
+
+    @property
+    def award_summary(self) -> list:
+        """Сводка наград для блока в новости: [(Award, число), …] по рангу."""
+        counts = Counter(r.award for r in self.results.all())
+        return [(OlympiadResult.Award(award), n) for award, n in sorted(counts.items())]
 
     @property
     def status(self) -> str:

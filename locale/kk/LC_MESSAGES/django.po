@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tamos\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 13:50+0500\n"
+"POT-Creation-Date: 2026-11-30 23:50+0500\n"
 "PO-Revision-Date: 2026-05-10 18:47+0500\n"
 "Last-Translator: \n"
 "Language-Team: Kazakh\n"
@@ -123,7 +123,79 @@ msgstr "Бұл аккаунттың backoffice-ке кіруге рұқсаты 
 msgid "Учётная запись отключена."
 msgstr "Аккаунт өшірілген."
 
-#: team/views.py:47 templates/backoffice/content/team/_row.html:26
+#: olympiads/models.py:37
+msgid "Школьный"
+msgstr "Мектептік"
+
+#: olympiads/models.py:38
+msgid "Районный"
+msgstr "Аудандық"
+
+#: olympiads/models.py:39
+msgid "Городской"
+msgstr "Қалалық"
+
+#: olympiads/models.py:40
+msgid "Республиканский"
+msgstr "Республикалық"
+
+#: olympiads/models.py:41
+msgid "Международный"
+msgstr "Халықаралық"
+
+#: olympiads/models.py:44 templates/olympiads/list.html:36
+msgid "Есть итоги"
+msgstr "Нәтижелері бар"
+
+#: olympiads/models.py:45
+msgid "Ожидаем итоги"
+msgstr "Нәтиже күтілуде"
+
+#: olympiads/models.py:46
+msgid "Предстоит"
+msgstr "Алда"
+
+#: olympiads/models.py:47
+msgid "Прошло"
+msgstr "Өтті"
+
+#: olympiads/models.py:197
+msgid "I место"
+msgstr "I орын"
+
+#: olympiads/models.py:198
+msgid "II место"
+msgstr "II орын"
+
+#: olympiads/models.py:199
+msgid "III место"
+msgstr "III орын"
+
+#: olympiads/models.py:200
+msgid "Диплом"
+msgstr "Диплом"
+
+#: olympiads/models.py:201
+msgid "Грамота"
+msgstr "Мадақтама"
+
+#: olympiads/models.py:202
+msgid "Сертификат"
+msgstr "Сертификат"
+
+#: olympiads/views.py:59
+msgid "В течение года"
+msgstr "Жыл бойы"
+
+#: olympiads/views.py:81 templates/olympiads/_month.html:6
+#, python-format
+msgid "%(n)s событие"
+msgid_plural "%(n)s событий"
+msgstr[0] "%(n)s іс-шара"
+msgstr[1] "%(n)s іс-шара"
+
+#: team/views.py:47 templates/backoffice/content/eventlandings/edit.html:233
+#: templates/backoffice/content/team/_row.html:26
 #: templates/backoffice/content/team/edit.html:207
 msgid "Администрация"
 msgstr "Әкімшілік"
@@ -168,6 +240,8 @@ msgid "Все классы"
 msgstr "Барлық сыныптар"
 
 #: templates/activities/list.html:87 templates/activities/list.html:224
+#: templates/olympiads/_result_row.html:3
+#: templates/olympiads/_result_row.html:4
 #, python-format
 msgid "%(n)s класс"
 msgstr "%(n)s сынып"
@@ -207,15 +281,16 @@ msgstr "Бұл филиалда әзірге белсенді үйірмелер
 msgid "Нет кружков, подходящих под выбранные фильтры."
 msgstr "Таңдалған сүзгілерге сай үйірмелер жоқ."
 
-#: templates/activities/list.html:195 templates/backoffice/leads/list.html:135
+#: templates/activities/list.html:195 templates/backoffice/leads/list.html:137
+#: templates/olympiads/list.html:67
 msgid "Сбросить фильтры"
 msgstr "Сүзгілерді тастау"
 
 #: templates/admission/detail.html:16 templates/blog/detail.html:18
 #: templates/blog/list.html:15 templates/events/detail.html:18
 #: templates/events/list.html:15 templates/gallery/list.html:29
-#: templates/pages/contacts.html:18 templates/team/detail.html:20
-#: templates/team/list.html:15
+#: templates/olympiads/list.html:15 templates/pages/contacts.html:18
+#: templates/team/detail.html:20 templates/team/list.html:15
 msgid "Хлебные крошки"
 msgstr "Жолсілтеме"
 
@@ -223,8 +298,8 @@ msgstr "Жолсілтеме"
 #: templates/backoffice/content/home/list.html:8 templates/blog/detail.html:21
 #: templates/blog/list.html:18 templates/events/detail.html:21
 #: templates/events/list.html:18 templates/gallery/list.html:32
-#: templates/pages/contacts.html:21 templates/team/detail.html:23
-#: templates/team/list.html:18
+#: templates/olympiads/list.html:18 templates/pages/contacts.html:21
+#: templates/team/detail.html:23 templates/team/list.html:18
 msgid "Главная"
 msgstr "Басты"
 
@@ -238,8 +313,7 @@ msgstr "Шығу"
 
 #: templates/backoffice/content/_block_translate.html:25
 msgid "Принудительно перевести блок на KK/EN (перезапишет существующие)"
-msgstr ""
-"Блокты KK/EN тілдеріне мәжбүрлі түрде аудару (бар мәтінді үстінен жазады)"
+msgstr "Блокты KK/EN тілдеріне мәжбүрлі түрде аудару (бар мәтінді үстінен жазады)"
 
 #: templates/backoffice/content/_block_translate.html:30
 msgid "Перевести блок"
@@ -252,6 +326,8 @@ msgstr "Блокты аудару"
 #: templates/backoffice/content/admission/variant_edit.html:59
 #: templates/backoffice/content/blog/edit.html:89
 #: templates/backoffice/content/contacts/edit.html:61
+#: templates/backoffice/content/eventlandings/day_edit.html:44
+#: templates/backoffice/content/eventlandings/edit.html:61
 #: templates/backoffice/content/events/edit.html:89
 #: templates/backoffice/content/flatpages/edit.html:84
 #: templates/backoffice/content/footer/edit.html:61
@@ -277,6 +353,8 @@ msgstr "%(name)s"
 #: templates/backoffice/content/admission/variant_edit.html:31
 #: templates/backoffice/content/blog/edit.html:62
 #: templates/backoffice/content/contacts/edit.html:33
+#: templates/backoffice/content/eventlandings/day_edit.html:17
+#: templates/backoffice/content/eventlandings/edit.html:34
 #: templates/backoffice/content/events/edit.html:62
 #: templates/backoffice/content/flatpages/create.html:25
 #: templates/backoffice/content/flatpages/edit.html:57
@@ -296,6 +374,8 @@ msgstr "Контент тілі"
 #: templates/backoffice/content/admission/variant_edit.html:33
 #: templates/backoffice/content/blog/edit.html:64
 #: templates/backoffice/content/contacts/edit.html:35
+#: templates/backoffice/content/eventlandings/day_edit.html:19
+#: templates/backoffice/content/eventlandings/edit.html:36
 #: templates/backoffice/content/events/edit.html:64
 #: templates/backoffice/content/flatpages/create.html:27
 #: templates/backoffice/content/flatpages/edit.html:59
@@ -317,6 +397,8 @@ msgstr "Орыс тілі"
 #: templates/backoffice/content/admission/variant_edit.html:33
 #: templates/backoffice/content/blog/edit.html:64
 #: templates/backoffice/content/contacts/edit.html:35
+#: templates/backoffice/content/eventlandings/day_edit.html:19
+#: templates/backoffice/content/eventlandings/edit.html:36
 #: templates/backoffice/content/events/edit.html:64
 #: templates/backoffice/content/flatpages/create.html:27
 #: templates/backoffice/content/flatpages/edit.html:59
@@ -337,6 +419,8 @@ msgstr "негізгі"
 #: templates/backoffice/content/admission/variant_edit.html:53
 #: templates/backoffice/content/blog/edit.html:83
 #: templates/backoffice/content/contacts/edit.html:55
+#: templates/backoffice/content/eventlandings/day_edit.html:38
+#: templates/backoffice/content/eventlandings/edit.html:55
 #: templates/backoffice/content/events/edit.html:83
 #: templates/backoffice/content/flatpages/edit.html:78
 #: templates/backoffice/content/footer/edit.html:55
@@ -351,6 +435,8 @@ msgstr "Бос KK/EN өрістерін RU тілінен Gemini арқылы а
 #: templates/backoffice/content/admission/variant_edit.html:58
 #: templates/backoffice/content/blog/edit.html:88
 #: templates/backoffice/content/contacts/edit.html:60
+#: templates/backoffice/content/eventlandings/day_edit.html:43
+#: templates/backoffice/content/eventlandings/edit.html:60
 #: templates/backoffice/content/events/edit.html:88
 #: templates/backoffice/content/flatpages/edit.html:83
 #: templates/backoffice/content/footer/edit.html:60
@@ -365,24 +451,16 @@ msgid "Параметры группы"
 msgstr "Топ параметрлері"
 
 #: templates/backoffice/content/activities/group_edit.html:68
-msgid ""
-"Если пусто — на сайте будет авто-подпись типа «1–4 класс». Заполни если "
-"нужно «Младшие», «Продвинутые» и т.п."
-msgstr ""
-"Егер бос болса — сайтта «1–4 сынып» сияқты авто-жазу болады. «Кіші топ», "
-"«Озаттар» және т.б. деп жазу керек болса, толтырыңыз."
+msgid "Если пусто — на сайте будет авто-подпись типа «1–4 класс». Заполни если нужно «Младшие», «Продвинутые» и т.п."
+msgstr "Егер бос болса — сайтта «1–4 сынып» сияқты авто-жазу болады. «Кіші топ», «Озаттар» және т.б. деп жазу керек болса, толтырыңыз."
 
 #: templates/backoffice/content/activities/group_edit.html:71
 msgid "Классы"
 msgstr "Сыныптар"
 
 #: templates/backoffice/content/activities/group_edit.html:81
-msgid ""
-"Выбери классы, в которых занимаются. Если ничего не выбрано — на сайте «1–11 "
-"класс»."
-msgstr ""
-"Оқитын сыныптарды таңдаңыз. Ештеңе таңдалмаса — сайтта «1–11 сынып» деп "
-"тұрады."
+msgid "Выбери классы, в которых занимаются. Если ничего не выбрано — на сайте «1–11 класс»."
+msgstr "Оқитын сыныптарды таңдаңыз. Ештеңе таңдалмаса — сайтта «1–11 сынып» деп тұрады."
 
 #: templates/backoffice/content/activities/group_edit.html:86
 msgid "Стоимость, ₸/мес"
@@ -401,16 +479,12 @@ msgid "Лимит учеников"
 msgstr "Оқушылар лимиті"
 
 #: templates/backoffice/content/activities/group_edit.html:110
-msgid ""
-"Имя/телефон/био тренера этой группы. У разных групп одного кружка могут быть "
-"разные тренера."
-msgstr ""
-"Осы топ жаттықтырушысының аты/телефоны/өмірбаяны. Бір үйірменің әртүрлі "
-"топтарында әртүрлі жаттықтырушылар болуы мүмкін."
+msgid "Имя/телефон/био тренера этой группы. У разных групп одного кружка могут быть разные тренера."
+msgstr "Осы топ жаттықтырушысының аты/телефоны/өмірбаяны. Бір үйірменің әртүрлі топтарында әртүрлі жаттықтырушылар болуы мүмкін."
 
 #: templates/backoffice/content/activities/group_edit.html:115
 #: templates/backoffice/leads/detail.html:53
-#: templates/partials/modals/feedback.html:141
+#: templates/partials/modals/feedback.html:142
 msgid "Телефон"
 msgstr "Телефон"
 
@@ -423,12 +497,8 @@ msgid "Расписание"
 msgstr "Кесте"
 
 #: templates/backoffice/content/activities/group_edit.html:129
-msgid ""
-"Каждый слот — день недели + время начала/окончания. Используется фильтром "
-"«День недели» на публичной странице."
-msgstr ""
-"Әрбір слот — апта күні + басталу/аяқталу уақыты. Жалпыға ортақ бетте «Апта "
-"күні» сүзгісі арқылы қолданылады."
+msgid "Каждый слот — день недели + время начала/окончания. Используется фильтром «День недели» на публичной странице."
+msgstr "Әрбір слот — апта күні + басталу/аяқталу уақыты. Жалпыға ортақ бетте «Апта күні» сүзгісі арқылы қолданылады."
 
 #: templates/backoffice/content/activities/group_edit.html:151
 #: templates/backoffice/content/activities/group_edit.html:190
@@ -440,6 +510,9 @@ msgstr ""
 #: templates/backoffice/content/blog/taxonomy.html:36
 #: templates/backoffice/content/blog/taxonomy.html:76
 #: templates/backoffice/content/contacts/edit.html:158
+#: templates/backoffice/content/eventlandings/_card_delete.html:7
+#: templates/backoffice/content/eventlandings/edit.html:28
+#: templates/backoffice/content/eventlandings/edit.html:320
 #: templates/backoffice/content/events/edit.html:56
 #: templates/backoffice/content/events/edit.html:205
 #: templates/backoffice/content/flatpages/edit.html:51
@@ -474,6 +547,7 @@ msgstr "Топты кестенің барлық слоттарымен бірг
 #: templates/backoffice/content/admission/variant_edit.html:194
 #: templates/backoffice/content/blog/edit.html:351
 #: templates/backoffice/content/contacts/edit.html:242
+#: templates/backoffice/content/eventlandings/day_edit.html:74
 #: templates/backoffice/content/events/edit.html:315
 #: templates/backoffice/content/flatpages/create.html:100
 #: templates/backoffice/content/flatpages/edit.html:318
@@ -500,6 +574,8 @@ msgstr "Болдырмау"
 #: templates/backoffice/content/blog/taxonomy.html:31
 #: templates/backoffice/content/blog/taxonomy.html:71
 #: templates/backoffice/content/contacts/edit.html:247
+#: templates/backoffice/content/eventlandings/day_edit.html:75
+#: templates/backoffice/content/eventlandings/edit.html:423
 #: templates/backoffice/content/events/edit.html:320
 #: templates/backoffice/content/flatpages/edit.html:323
 #: templates/backoffice/content/footer/edit.html:125
@@ -507,7 +583,7 @@ msgstr "Болдырмау"
 #: templates/backoffice/content/home/edit.html:326
 #: templates/backoffice/content/program/edit.html:286
 #: templates/backoffice/content/team/edit.html:273
-#: templates/backoffice/leads/detail.html:105
+#: templates/backoffice/leads/detail.html:107
 #: templates/backoffice/settings/regions/edit.html:73
 #: templates/backoffice/settings/users/edit.html:95
 #: templates/backoffice/site/menu/edit.html:97
@@ -520,13 +596,13 @@ msgstr "Іс-шаралар"
 
 #: templates/backoffice/content/activities/list.html:9
 msgid "Внеклассные кружки — свой набор на каждый регион. Выбери регион."
-msgstr ""
-"Сыныптан тыс үйірмелер — әр аймақ үшін өз жиынтығы бар. Аймақты таңдаңыз."
+msgstr "Сыныптан тыс үйірмелер — әр аймақ үшін өз жиынтығы бар. Аймақты таңдаңыз."
 
 #: templates/backoffice/content/activities/list.html:17
 #: templates/backoffice/content/admission/list.html:17
 #: templates/backoffice/content/blog/list.html:76
 #: templates/backoffice/content/contacts/list.html:17
+#: templates/backoffice/content/eventlandings/list.html:68
 #: templates/backoffice/content/events/list.html:66
 #: templates/backoffice/content/flatpages/create.html:57
 #: templates/backoffice/content/flatpages/list.html:63
@@ -577,12 +653,8 @@ msgstr "Іс-шаралар — %(region)s"
 
 #: templates/backoffice/content/activities/region.html:13
 #, python-format
-msgid ""
-"%(a)s кружков. Клик по карточке — разворачивает форму, сохранение на каждом "
-"аккордеоне отдельной кнопкой."
-msgstr ""
-"%(a)s үйірме. Карточканы басқанда пішін ашылады, әр аккордеон жеке "
-"батырмамен сақталады."
+msgid "%(a)s кружков. Клик по карточке — разворачивает форму, сохранение на каждом аккордеоне отдельной кнопкой."
+msgstr "%(a)s үйірме. Карточканы басқанда пішін ашылады, әр аккордеон жеке батырмамен сақталады."
 
 #: templates/backoffice/content/activities/region.html:22
 #: templates/backoffice/content/admission/page_edit.html:26
@@ -606,6 +678,8 @@ msgstr "Үйірме қосу"
 #: templates/backoffice/content/admission/_pricing_card.html:13
 #: templates/backoffice/content/admission/_simple_list_item.html:11
 #: templates/backoffice/content/blog/edit.html:221
+#: templates/backoffice/content/eventlandings/_drag_handle.html:2
+#: templates/backoffice/content/eventlandings/edit.html:317
 #: templates/backoffice/content/events/edit.html:199
 #: templates/backoffice/content/flatpages/edit.html:211
 #: templates/backoffice/content/home/edit.html:241
@@ -637,10 +711,8 @@ msgid "Секция"
 msgstr "Секция"
 
 #: templates/backoffice/content/activities/region.html:107
-msgid ""
-"При смене кружок переместится в выбранную секцию каталога после сохранения."
-msgstr ""
-"Ауыстырған кезде үйірме сақтаудан кейін каталогтың таңдалған бөліміне көшеді."
+msgid "При смене кружок переместится в выбранную секцию каталога после сохранения."
+msgstr "Ауыстырған кезде үйірме сақтаудан кейін каталогтың таңдалған бөліміне көшеді."
 
 #: templates/backoffice/content/activities/region.html:110
 msgid "Флаги"
@@ -669,22 +741,16 @@ msgid "RU → KK/EN"
 msgstr "RU → KK/EN"
 
 #: templates/backoffice/content/activities/region.html:149
-msgid ""
-"Тренер задаётся отдельно для каждой группы — открой страницу группы ниже."
-msgstr ""
-"Жаттықтырушы әр топқа жеке тағайындалады — төмендегі топ парақшасын ашыңыз."
+msgid "Тренер задаётся отдельно для каждой группы — открой страницу группы ниже."
+msgstr "Жаттықтырушы әр топқа жеке тағайындалады — төмендегі топ парақшасын ашыңыз."
 
 #: templates/backoffice/content/activities/region.html:156
 msgid "Группы"
 msgstr "Топтар"
 
 #: templates/backoffice/content/activities/region.html:159
-msgid ""
-"Каждая группа — свой набор классов, цена, расписание и лимит. Расписание "
-"(дни и время) редактируется на странице группы."
-msgstr ""
-"Әр топтың өз сабақтар жиынтығы, бағасы, кестесі мен лимиті бар. Кесте "
-"(күндері мен уақыты) топ парақшасында өңделеді."
+msgid "Каждая группа — свой набор классов, цена, расписание и лимит. Расписание (дни и время) редактируется на странице группы."
+msgstr "Әр топтың өз сабақтар жиынтығы, бағасы, кестесі мен лимиті бар. Кесте (күндері мен уақыты) топ парақшасында өңделеді."
 
 #: templates/backoffice/content/activities/region.html:167
 msgid "мес"
@@ -725,8 +791,7 @@ msgstr "Үйірмені жою керек пе? Топтар мен орынд�
 
 #: templates/backoffice/content/activities/region.html:197
 msgid "Нет кружков в этой секции. Нажми «Добавить кружок» чтобы создать."
-msgstr ""
-"Бұл бөлімде үйірмелер жоқ. Жаңасын құру үшін «Үйірме қосу» түймесін басыңыз."
+msgstr "Бұл бөлімде үйірмелер жоқ. Жаңасын құру үшін «Үйірме қосу» түймесін басыңыз."
 
 #: templates/backoffice/content/admission/_pricing_card.html:8
 msgid "Новый план"
@@ -734,6 +799,7 @@ msgstr "Жаңа жоспар"
 
 #: templates/backoffice/content/admission/_pricing_card.html:13
 #: templates/backoffice/content/admission/_simple_list_item.html:11
+#: templates/backoffice/content/eventlandings/_drag_handle.html:2
 #: templates/backoffice/content/program/_faq_card.html:13
 #: templates/backoffice/content/program/_inline_formset.html:29
 #: templates/backoffice/site/menu/_item_card.html:15
@@ -741,18 +807,21 @@ msgid "Перетащить для сортировки"
 msgstr "Сұрыптау үшін сүйреңіз"
 
 #: templates/backoffice/content/admission/_pricing_card.html:34
+#: templates/backoffice/content/eventlandings/_card_delete.html:7
 #: templates/backoffice/content/program/_faq_card.html:31
 #: templates/backoffice/site/menu/_item_card.html:35
 msgid "Отменить"
 msgstr "Болдырмау"
 
 #: templates/backoffice/content/admission/_pricing_card.html:37
+#: templates/backoffice/content/eventlandings/_card_delete.html:10
 #: templates/backoffice/content/program/_faq_card.html:34
 #: templates/backoffice/site/menu/_item_card.html:38
 msgid "Убрать карточку"
 msgstr "Карточканы алып тастау"
 
 #: templates/backoffice/content/admission/_pricing_card.html:37
+#: templates/backoffice/content/eventlandings/_card_delete.html:10
 #: templates/backoffice/content/program/_faq_card.html:34
 #: templates/backoffice/site/menu/_item_card.html:38
 msgid "Убрать карточку (до сохранения)"
@@ -768,8 +837,8 @@ msgstr "Баға картасының SVG-белгішесі"
 
 #: templates/backoffice/content/admission/_pricing_card.html:74
 #: templates/backoffice/content/program/_inline_formset.html:67
-#: templates/partials/header.html:27 templates/partials/modals/feedback.html:66
-#: templates/partials/modals/feedback.html:182
+#: templates/partials/header.html:27 templates/partials/modals/feedback.html:67
+#: templates/partials/modals/feedback.html:184
 msgid "Закрыть"
 msgstr "Жабу"
 
@@ -779,12 +848,8 @@ msgid "Полная разметка <svg>…</svg>"
 msgstr "Толық <svg>…</svg> белгілеуі"
 
 #: templates/backoffice/content/admission/_pricing_card.html:82
-msgid ""
-"Иконка слева сверху карточки на сайте. Превью обновится после сохранения "
-"формы."
-msgstr ""
-"Сайттағы карточканың сол жақ жоғарғы бұрышындағы белгіше. Алдын ала қарау "
-"пішінді сақтағаннан кейін жаңартылады."
+msgid "Иконка слева сверху карточки на сайте. Превью обновится после сохранения формы."
+msgstr "Сайттағы карточканың сол жақ жоғарғы бұрышындағы белгіше. Алдын ала қарау пішінді сақтағаннан кейін жаңартылады."
 
 #: templates/backoffice/content/admission/_pricing_card.html:85
 #: templates/backoffice/content/program/_inline_formset.html:78
@@ -800,10 +865,8 @@ msgid "Добавить план оплаты"
 msgstr "Төлем жоспарын қосу"
 
 #: templates/backoffice/content/admission/_pricing_formset.html:30
-msgid ""
-"Обычно 3 плана (best/quarterly/yearly). Перетаскивай за ≡ для сортировки."
-msgstr ""
-"Әдетте 3 жоспар (best/quarterly/yearly). Сұрыптау үшін ≡ белгісінен сүйреңіз."
+msgid "Обычно 3 плана (best/quarterly/yearly). Перетаскивай за ≡ для сортировки."
+msgstr "Әдетте 3 жоспар (best/quarterly/yearly). Сұрыптау үшін ≡ белгісінен сүйреңіз."
 
 #: templates/backoffice/content/admission/_simple_list.html:41
 #: templates/backoffice/content/blog/_tag_picker.html:54
@@ -811,6 +874,8 @@ msgid "Добавить"
 msgstr "Қосу"
 
 #: templates/backoffice/content/admission/_simple_list.html:43
+#: templates/backoffice/content/eventlandings/edit.html:166
+#: templates/backoffice/content/eventlandings/edit.html:197
 msgid "Перетаскивай за ≡ слева, чтобы изменить порядок."
 msgstr "Ретін өзгерту үшін сол жақтағы ≡ белгісінен сүйреңіз."
 
@@ -831,13 +896,8 @@ msgid "Поступление"
 msgstr "Қабылдау"
 
 #: templates/backoffice/content/admission/list.html:9
-msgid ""
-"Лендинг «Поступление» для каждого региона. Общие тексты страницы + варианты "
-"(отделение × класс; казахское отделение — только до 6 класса). Выберите "
-"регион."
-msgstr ""
-"Әр аймаққа арналған «Оқуға түсу» лендингі. Беттің жалпы мәтіндері + нұсқалар "
-"(бөлімше × сынып; қазақ бөлімшесі — тек 6-сыныпқа дейін). Аймақты таңдаңыз."
+msgid "Лендинг «Поступление» для каждого региона. Общие тексты страницы + варианты (отделение × класс; казахское отделение — только до 6 класса). Выберите регион."
+msgstr "Әр аймаққа арналған «Оқуға түсу» лендингі. Беттің жалпы мәтіндері + нұсқалар (бөлімше × сынып; қазақ бөлімшесі — тек 6-сыныпқа дейін). Аймақты таңдаңыз."
 
 #: templates/backoffice/content/admission/list.html:18
 msgid "Вариантов"
@@ -873,16 +933,13 @@ msgid "вариантов из 6"
 msgstr "6 нұсқадан"
 
 #: templates/backoffice/content/admission/list.html:68
-msgid ""
-"Лендинги «Поступление» создаются миграцией. Если регион новый — обратись к "
-"разработчику."
-msgstr ""
-"«Оқуға түсу» лендингтері миграция арқылы жасалады. Егер аймақ жаңа болса, "
-"әзірлеушіге хабарласыңыз."
+msgid "Лендинги «Поступление» создаются миграцией. Если регион новый — обратись к разработчику."
+msgstr "«Оқуға түсу» лендингтері миграция арқылы жасалады. Егер аймақ жаңа болса, әзірлеушіге хабарласыңыз."
 
 #: templates/backoffice/content/admission/page_edit.html:5
 #: templates/backoffice/content/blog/edit.html:21
 #: templates/backoffice/content/contacts/edit.html:7
+#: templates/backoffice/content/eventlandings/edit.html:5
 #: templates/backoffice/content/events/edit.html:21
 #: templates/backoffice/content/flatpages/create.html:13
 #: templates/backoffice/content/flatpages/edit.html:19
@@ -905,10 +962,8 @@ msgstr "Қабылдау — %(region)s"
 
 #: templates/backoffice/content/admission/page_edit.html:13
 #, python-format
-msgid ""
-"Общие тексты страницы и варианты (отделение × класс). Обновлено %(date)s."
-msgstr ""
-"Беттің жалпы мәтіндері және нұсқалар (бөлімше × сынып). Жаңартылды: %(date)s."
+msgid "Общие тексты страницы и варианты (отделение × класс). Обновлено %(date)s."
+msgstr "Беттің жалпы мәтіндері және нұсқалар (бөлімше × сынып). Жаңартылды: %(date)s."
 
 #: templates/backoffice/content/admission/page_edit.html:20
 #: templates/backoffice/content/contacts/edit.html:22
@@ -930,12 +985,8 @@ msgid "Заголовки секций (h3)"
 msgstr "Бөлім тақырыптары (h3)"
 
 #: templates/backoffice/content/admission/page_edit.html:112
-msgid ""
-"Заголовки в правой колонке. Префикс «01 — », «02 — » добавляется "
-"автоматически."
-msgstr ""
-"Оң жақ бағандағы тақырыптар. «01 — », «02 — » префиксі автоматты түрде "
-"қосылады."
+msgid "Заголовки в правой колонке. Префикс «01 — », «02 — » добавляется автоматически."
+msgstr "Оң жақ бағандағы тақырыптар. «01 — », «02 — » префиксі автоматты түрде қосылады."
 
 #: templates/backoffice/content/admission/page_edit.html:125
 msgid "UI-лейблы"
@@ -946,24 +997,16 @@ msgid "Этап «Тестирование» — общая часть"
 msgstr "«Тестілеу» кезеңі — жалпы бөлім"
 
 #: templates/backoffice/content/admission/page_edit.html:143
-msgid ""
-"Параграф с правилами под 4 карточками и плашка с ценой. 4 карточки "
-"тестирования — на странице каждого варианта."
-msgstr ""
-"4 карточканың астындағы ережелері бар параграф және бағасы бар тақтайша. "
-"Тестілеудің 4 карточкасы — әр нұсқаның бетінде."
+msgid "Параграф с правилами под 4 карточками и плашка с ценой. 4 карточки тестирования — на странице каждого варианта."
+msgstr "4 карточканың астындағы ережелері бар параграф және бағасы бар тақтайша. Тестілеудің 4 карточкасы — әр нұсқаның бетінде."
 
 #: templates/backoffice/content/admission/page_edit.html:158
 msgid "Этап «Договор» — общая часть"
 msgstr "«Шарт» кезеңі — жалпы бөлім"
 
 #: templates/backoffice/content/admission/page_edit.html:161
-msgid ""
-"Текст про вступительный взнос, способы оплаты и заголовки подсписков. Сама "
-"цена — на каждой странице варианта."
-msgstr ""
-"Алғашқы жарна, төлем тәсілдері туралы мәтін және ішкі тізімдердің "
-"тақырыптары. Бағаның өзі — әр нұсқаның бетінде."
+msgid "Текст про вступительный взнос, способы оплаты и заголовки подсписков. Сама цена — на каждой странице варианта."
+msgstr "Алғашқы жарна, төлем тәсілдері туралы мәтін және ішкі тізімдердің тақырыптары. Бағаның өзі — әр нұсқаның бетінде."
 
 #: templates/backoffice/content/admission/page_edit.html:187
 msgid "Этап «Зачисление»"
@@ -978,14 +1021,8 @@ msgid "Варианты страницы (отделение × класс)"
 msgstr "Бет нұсқалары (бөлімше × сынып)"
 
 #: templates/backoffice/content/admission/page_edit.html:222
-msgid ""
-"Уникальные страницы региона: Астана — 3 RU (1, 2-7, 8-11) + 2 KZ (1, 2-6; "
-"казахских 7–11 классов нет), Актау — RU/KZ × (1, 2-4). У каждого варианта "
-"свои h1, lead'ы этапов, 4 testing-карточки, прайс-карта и SEO."
-msgstr ""
-"Аймақтың бірегей беттері: Астана — 3 RU (1, 2-7, 8-11) + 2 KZ (1, 2-6; қазақ "
-"бөлімшесінде 7–11 сыныптар жоқ), Ақтау — RU/KZ × (1, 2-4). Әр нұсқаның өз "
-"h1, кезеңдердің lead-тары, 4 testing-карточкасы, баға картасы және SEO бар."
+msgid "Уникальные страницы региона: Астана — 3 RU (1, 2-7, 8-11) + 2 KZ (1, 2-6; казахских 7–11 классов нет), Актау — RU/KZ × (1, 2-4). У каждого варианта свои h1, lead'ы этапов, 4 testing-карточки, прайс-карта и SEO."
+msgstr "Аймақтың бірегей беттері: Астана — 3 RU (1, 2-7, 8-11) + 2 KZ (1, 2-6; қазақ бөлімшесінде 7–11 сыныптар жоқ), Ақтау — RU/KZ × (1, 2-4). Әр нұсқаның өз h1, кезеңдердің lead-тары, 4 testing-карточкасы, баға картасы және SEO бар."
 
 #: templates/backoffice/content/admission/page_edit.html:234
 msgid "Без H1 — placeholder"
@@ -1008,16 +1045,14 @@ msgid "Не все lead-параграфы заполнены"
 msgstr "Барлық lead-параграф толтырылмаған"
 
 #: templates/backoffice/content/admission/page_edit.html:252
-msgid ""
-"Варианты создаются миграцией. Обратись к разработчику если регион новый."
-msgstr ""
-"Нұсқалар миграция арқылы жасалады. Егер аймақ жаңа болса, әзірлеушіге "
-"хабарласыңыз."
+msgid "Варианты создаются миграцией. Обратись к разработчику если регион новый."
+msgstr "Нұсқалар миграция арқылы жасалады. Егер аймақ жаңа болса, әзірлеушіге хабарласыңыз."
 
 #: templates/backoffice/content/admission/page_edit.html:267
 #: templates/backoffice/content/admission/variant_edit.html:188
 #: templates/backoffice/content/blog/edit.html:345
 #: templates/backoffice/content/contacts/edit.html:236
+#: templates/backoffice/content/eventlandings/edit.html:396
 #: templates/backoffice/content/events/edit.html:309
 #: templates/backoffice/content/flatpages/edit.html:312
 #: templates/backoffice/content/footer/edit.html:114
@@ -1034,12 +1069,8 @@ msgstr "Жалпы мәтіндерге (%(region)s)"
 
 #: templates/backoffice/content/admission/variant_edit.html:13
 #, python-format
-msgid ""
-"Регион %(region)s. Вариант страницы поступления: hero, lead'ы 3 этапов "
-"(Тестирование / Результат / Договор), 4 testing-карточки + прайс-карты + SEO."
-msgstr ""
-"%(region)s аймағы. Оқуға түсу бетінің нұсқасы: hero, 3 кезеңнің lead-тары "
-"(Тестілеу / Нәтиже / Шарт), 4 testing-карточка + баға карталары + SEO."
+msgid "Регион %(region)s. Вариант страницы поступления: hero, lead'ы 3 этапов (Тестирование / Результат / Договор), 4 testing-карточки + прайс-карты + SEO."
+msgstr "%(region)s аймағы. Оқуға түсу бетінің нұсқасы: hero, 3 кезеңнің lead-тары (Тестілеу / Нәтиже / Шарт), 4 testing-карточка + баға карталары + SEO."
 
 #: templates/backoffice/content/admission/variant_edit.html:20
 msgid "Открыть страницу в новой вкладке"
@@ -1051,16 +1082,11 @@ msgstr "Тестілеу"
 
 #: templates/backoffice/content/admission/variant_edit.html:95
 #, python-format
-msgid ""
-"Заголовок секции редактируется в общих текстах региона «%(region)s». Правила "
-"и цена тестирования — тоже общие. Здесь — lead этого варианта и 4 карточки "
-"тестирования."
-msgstr ""
-"Бөлім тақырыбы «%(region)s» аймағының жалпы мәтіндерінде өңделеді. Тестілеу "
-"ережелері мен бағасы да — жалпы. Мұнда — осы нұсқаның lead-ы және "
-"тестілеудің 4 карточкасы."
+msgid "Заголовок секции редактируется в общих текстах региона «%(region)s». Правила и цена тестирования — тоже общие. Здесь — lead этого варианта и 4 карточки тестирования."
+msgstr "Бөлім тақырыбы «%(region)s» аймағының жалпы мәтіндерінде өңделеді. Тестілеу ережелері мен бағасы да — жалпы. Мұнда — осы нұсқаның lead-ы және тестілеудің 4 карточкасы."
 
 #: templates/backoffice/content/admission/variant_edit.html:108
+#: templates/olympiads/_month.html:42
 msgid "Результат"
 msgstr "Нәтиже"
 
@@ -1075,13 +1101,8 @@ msgstr "Шарт және жарна"
 
 #: templates/backoffice/content/admission/variant_edit.html:126
 #, python-format
-msgid ""
-"Заголовок секции, текст про взнос и Стоимость включает/Не включено — в общих "
-"текстах региона «%(region)s». Здесь — lead и сами прайс-карты этого варианта."
-msgstr ""
-"Бөлім тақырыбы, жарна туралы мәтін және Құнына кіреді/Кірмейді — "
-"«%(region)s» аймағының жалпы мәтіндерінде. Мұнда — осы нұсқаның lead-ы және "
-"баға карталары."
+msgid "Заголовок секции, текст про взнос и Стоимость включает/Не включено — в общих текстах региона «%(region)s». Здесь — lead и сами прайс-карты этого варианта."
+msgstr "Бөлім тақырыбы, жарна туралы мәтін және Құнына кіреді/Кірмейді — «%(region)s» аймағының жалпы мәтіндерінде. Мұнда — осы нұсқаның lead-ы және баға карталары."
 
 #: templates/backoffice/content/admission/variant_edit.html:151
 msgid "Сгенерировать SEO/OG для всех 3 языков из RU контента"
@@ -1090,6 +1111,7 @@ msgstr "RU контентінен барлық 3 тіл үшін SEO/OG жаса
 #: templates/backoffice/content/admission/variant_edit.html:156
 #: templates/backoffice/content/blog/edit.html:313
 #: templates/backoffice/content/contacts/edit.html:205
+#: templates/backoffice/content/eventlandings/edit.html:363
 #: templates/backoffice/content/events/edit.html:277
 #: templates/backoffice/content/flatpages/edit.html:280
 #: templates/backoffice/content/home/edit.html:284
@@ -1101,6 +1123,7 @@ msgstr "SEO-ны авто-генерациялау"
 #: templates/backoffice/content/admission/variant_edit.html:157
 #: templates/backoffice/content/blog/edit.html:314
 #: templates/backoffice/content/contacts/edit.html:206
+#: templates/backoffice/content/eventlandings/edit.html:364
 #: templates/backoffice/content/events/edit.html:278
 #: templates/backoffice/content/flatpages/edit.html:281
 #: templates/backoffice/content/home/edit.html:285
@@ -1118,12 +1141,8 @@ msgstr "(бос — RU нұсқасынан алынады)"
 
 #: templates/backoffice/content/blog/_content_editor.html:28
 #: templates/backoffice/content/events/_content_editor.html:28
-msgid ""
-"Пишите HTML-контент: заголовки, абзацы, списки, цитаты, ссылки. Картинки "
-"добавляются через галерею."
-msgstr ""
-"HTML-контент жазыңыз: тақырыптар, абзацтар, тізімдер, дәйексөздер, "
-"сілтемелер. Суреттер галерея арқылы қосылады."
+msgid "Пишите HTML-контент: заголовки, абзацы, списки, цитаты, ссылки. Картинки добавляются через галерею."
+msgstr "HTML-контент жазыңыз: тақырыптар, абзацтар, тізімдер, дәйексөздер, сілтемелер. Суреттер галерея арқылы қосылады."
 
 #: templates/backoffice/content/blog/_content_editor.html:34
 #: templates/backoffice/content/events/_content_editor.html:34
@@ -1146,12 +1165,8 @@ msgid "Убрать"
 msgstr "Алып тастау"
 
 #: templates/backoffice/content/blog/_tag_picker.html:41
-msgid ""
-"Пока ничего не выбрано — кликни на тег ниже или используй «Подобрать через "
-"AI»."
-msgstr ""
-"Әзірге ештеңе таңдалмады — төмендегі тегті басыңыз немесе «AI арқылы таңдау» "
-"қызметін пайдаланыңыз."
+msgid "Пока ничего не выбрано — кликни на тег ниже или используй «Подобрать через AI»."
+msgstr "Әзірге ештеңе таңдалмады — төмендегі тегті басыңыз немесе «AI арқылы таңдау» қызметін пайдаланыңыз."
 
 #: templates/backoffice/content/blog/_tag_picker.html:47
 msgid "Доступные в этом регионе"
@@ -1179,12 +1194,8 @@ msgid "Тег уже существует — переиспользуем"
 msgstr "Тег бұрыннан бар — қайта қолданамыз"
 
 #: templates/backoffice/content/blog/_tag_picker.html:88
-msgid ""
-"Кликни тег чтобы принять — он переедет в «Выбранные». Новые (✦) создадутся "
-"при сохранении."
-msgstr ""
-"Қабылдау үшін тегті басыңыз — ол «Таңдалғандар» бөліміне өтеді. Жаңалары (✦) "
-"сақтау кезінде жасалады."
+msgid "Кликни тег чтобы принять — он переедет в «Выбранные». Новые (✦) создадутся при сохранении."
+msgstr "Қабылдау үшін тегті басыңыз — ол «Таңдалғандар» бөліміне өтеді. Жаңалары (✦) сақтау кезінде жасалады."
 
 #: templates/backoffice/content/blog/_tag_picker.html:97
 msgid "Свой тег (например: Cambridge)"
@@ -1217,6 +1228,7 @@ msgid "Черновик · заполни заголовок и нажми «С�
 msgstr "Шимайжазба · тақырыпты толтырып, «Сақтау» түймесін басыңыз."
 
 #: templates/backoffice/content/blog/edit.html:33
+#: templates/backoffice/content/eventlandings/edit.html:17
 #: templates/backoffice/content/events/edit.html:33
 #: templates/backoffice/content/team/edit.html:25
 #, python-format
@@ -1242,7 +1254,7 @@ msgid "Основное"
 msgstr "Негізгі"
 
 #: templates/backoffice/content/blog/edit.html:118
-#: templates/backoffice/leads/detail.html:91
+#: templates/backoffice/leads/detail.html:93
 msgid "Категория"
 msgstr "Санат"
 
@@ -1256,12 +1268,8 @@ msgid "Автор"
 msgstr "Автор"
 
 #: templates/backoffice/content/blog/edit.html:132
-msgid ""
-"Член команды того же региона. На сайте появится подпись с фото и ссылкой на "
-"профиль."
-msgstr ""
-"Сол аймақ командасының мүшесі. Сайтта фотосуреті мен профиліне сілтемесі бар "
-"қолтаңба пайда болады."
+msgid "Член команды того же региона. На сайте появится подпись с фото и ссылкой на профиль."
+msgstr "Сол аймақ командасының мүшесі. Сайтта фотосуреті мен профиліне сілтемесі бар қолтаңба пайда болады."
 
 #: templates/backoffice/content/blog/edit.html:133
 msgid "Открыть команду региона →"
@@ -1284,13 +1292,8 @@ msgid "Галерея"
 msgstr "Галерея"
 
 #: templates/backoffice/content/blog/edit.html:179
-msgid ""
-"Дополнительные изображения под статьёй. Перетащи карточки для смены порядка. "
-"Alt-текст и подпись редактируются на 3 языках — переключай через табы сверху."
-msgstr ""
-"Мақала астындағы қосымша суреттер. Ретін өзгерту үшін карточкаларды сүйреп "
-"апарыңыз. Alt-мәтін мен қолтаңба 3 тілде өңделеді — жоғарғы жақтағы "
-"қойындылар арқылы ауыстырыңыз."
+msgid "Дополнительные изображения под статьёй. Перетащи карточки для смены порядка. Alt-текст и подпись редактируются на 3 языках — переключай через табы сверху."
+msgstr "Мақала астындағы қосымша суреттер. Ретін өзгерту үшін карточкаларды сүйреп апарыңыз. Alt-мәтін мен қолтаңба 3 тілде өңделеді — жоғарғы жақтағы қойындылар арқылы ауыстырыңыз."
 
 #: templates/backoffice/content/blog/edit.html:204
 #: templates/backoffice/content/events/edit.html:182
@@ -1313,6 +1316,7 @@ msgid "Загружаем…"
 msgstr "Жүктелуде…"
 
 #: templates/backoffice/content/blog/edit.html:221
+#: templates/backoffice/content/eventlandings/edit.html:317
 #: templates/backoffice/content/events/edit.html:199
 #: templates/backoffice/content/flatpages/edit.html:211
 #: templates/backoffice/content/home/edit.html:241
@@ -1320,6 +1324,7 @@ msgid "Перетащить для смены порядка"
 msgstr "Ретін өзгерту үшін сүйреңіз"
 
 #: templates/backoffice/content/blog/edit.html:227
+#: templates/backoffice/content/eventlandings/edit.html:320
 #: templates/backoffice/content/events/edit.html:205
 #: templates/backoffice/content/flatpages/edit.html:217
 #: templates/backoffice/content/home/edit.html:244
@@ -1330,9 +1335,7 @@ msgstr "Суретті жою"
 #: templates/backoffice/content/events/edit.html:228
 #: templates/backoffice/content/flatpages/edit.html:240
 msgid "Пока ни одной картинки в галерее. Загрузи первую через зону выше."
-msgstr ""
-"Галереяда әзірге бірде-бір сурет жоқ. Алғашқысын жоғарыдағы аймақ арқылы "
-"жүктеңіз."
+msgstr "Галереяда әзірге бірде-бір сурет жоқ. Алғашқысын жоғарыдағы аймақ арқылы жүктеңіз."
 
 #: templates/backoffice/content/blog/edit.html:258
 #: templates/backoffice/content/blog/list.html:75
@@ -1341,12 +1344,8 @@ msgid "Теги"
 msgstr "Тегтер"
 
 #: templates/backoffice/content/blog/edit.html:261
-msgid ""
-"Используй существующие теги где возможно — это повышает связность блога. "
-"Подбирай 3-7 SEO-friendly тегов."
-msgstr ""
-"Мүмкіндігінше бар тегтерді қолданыңыз — бұл блогтың байланысын арттырады. "
-"3-7 SEO-ға ыңғайлы тег таңдаңыз."
+msgid "Используй существующие теги где возможно — это повышает связность блога. Подбирай 3-7 SEO-friendly тегов."
+msgstr "Мүмкіндігінше бар тегтерді қолданыңыз — бұл блогтың байланысын арттырады. 3-7 SEO-ға ыңғайлы тег таңдаңыз."
 
 #: templates/backoffice/content/blog/edit.html:270
 #: templates/backoffice/content/events/edit.html:236
@@ -1373,11 +1372,8 @@ msgstr "Жарияланған күні"
 #: templates/backoffice/content/blog/edit.html:308
 #: templates/backoffice/content/events/edit.html:272
 #: templates/backoffice/content/flatpages/edit.html:275
-msgid ""
-"Сгенерировать SEO/OG для всех 3 языков из title+lead. Заполняет только "
-"пустые."
-msgstr ""
-"Барлық 3 тіл үшін title+lead-тен SEO/OG жасау. Тек бос орындарды толтырады."
+msgid "Сгенерировать SEO/OG для всех 3 языков из title+lead. Заполняет только пустые."
+msgstr "Барлық 3 тіл үшін title+lead-тен SEO/OG жасау. Тек бос орындарды толтырады."
 
 #: templates/backoffice/content/blog/list.html:9 templates/blog/detail.html:24
 #: templates/blog/list.html:4 templates/blog/list.html:21
@@ -1386,18 +1382,15 @@ msgid "Блог"
 msgstr "Блог"
 
 #: templates/backoffice/content/blog/list.html:10
-msgid ""
-"Статьи на /blog/ в каждом регионе. Создавай посты, привязывай теги и "
-"категории, публикуй."
-msgstr ""
-"Әр аймақтағы /blog/ бөліміндегі мақалалар. Жазбалар жасаңыз, тегтер мен "
-"санаттарды байлаңыз, жариялаңыз."
+msgid "Статьи на /blog/ в каждом регионе. Создавай посты, привязывай теги и категории, публикуй."
+msgstr "Әр аймақтағы /blog/ бөліміндегі мақалалар. Жазбалар жасаңыз, тегтер мен санаттарды байлаңыз, жариялаңыз."
 
 #: templates/backoffice/content/blog/list.html:14
 msgid "Категории и теги"
 msgstr "Санаттар мен тегтер"
 
 #: templates/backoffice/content/blog/list.html:26
+#: templates/backoffice/content/eventlandings/list.html:22
 #: templates/backoffice/content/events/list.html:23
 #: templates/backoffice/content/flatpages/list.html:19
 #: templates/backoffice/content/gallery/list.html:22
@@ -1415,6 +1408,7 @@ msgid "Все категории"
 msgstr "Барлық санаттар"
 
 #: templates/backoffice/content/blog/list.html:60
+#: templates/backoffice/content/eventlandings/list.html:50
 #: templates/backoffice/content/events/list.html:51
 #: templates/backoffice/content/flatpages/list.html:47
 #: templates/backoffice/content/gallery/list.html:56
@@ -1423,6 +1417,7 @@ msgid "Все регионы"
 msgstr "Барлық аймақтар"
 
 #: templates/backoffice/content/blog/list.html:66
+#: templates/backoffice/content/eventlandings/list.html:56
 #: templates/backoffice/content/events/list.html:57
 #: templates/backoffice/content/flatpages/list.html:53
 #: templates/backoffice/content/gallery/list.html:62
@@ -1443,16 +1438,20 @@ msgid "Дата"
 msgstr "Күні"
 
 #: templates/backoffice/content/blog/list.html:78
+#: templates/backoffice/content/eventlandings/list.html:67
 #: templates/backoffice/content/events/list.html:68
 #: templates/backoffice/content/flatpages/list.html:65
 #: templates/backoffice/content/gallery/list.html:75
-#: templates/backoffice/leads/detail.html:81
+#: templates/backoffice/leads/detail.html:83
 #: templates/backoffice/leads/list.html:61
 msgid "Статус"
 msgstr "Мәртебе"
 
 #: templates/backoffice/content/blog/list.html:106
 #: templates/backoffice/content/blog/list.html:130
+#: templates/backoffice/content/eventlandings/edit.html:404
+#: templates/backoffice/content/eventlandings/list.html:87
+#: templates/backoffice/content/eventlandings/list.html:120
 #: templates/backoffice/content/events/list.html:86
 #: templates/backoffice/content/events/list.html:109
 #: templates/backoffice/content/flatpages/list.html:86
@@ -1463,6 +1462,8 @@ msgstr "Жарияланды"
 
 #: templates/backoffice/content/blog/list.html:108
 #: templates/backoffice/content/blog/list.html:132
+#: templates/backoffice/content/eventlandings/list.html:89
+#: templates/backoffice/content/eventlandings/list.html:122
 #: templates/backoffice/content/events/list.html:88
 #: templates/backoffice/content/events/list.html:111
 #: templates/backoffice/content/flatpages/list.html:88
@@ -1472,6 +1473,7 @@ msgid "Черновик"
 msgstr "Нобай"
 
 #: templates/backoffice/content/blog/list.html:140
+#: templates/backoffice/content/eventlandings/list.html:133
 #: templates/backoffice/content/events/list.html:119
 #: templates/backoffice/content/flatpages/list.html:120
 #: templates/backoffice/content/gallery/list.html:127
@@ -1479,15 +1481,17 @@ msgid "Постраничная навигация"
 msgstr "Беттер бойынша навигация"
 
 #: templates/backoffice/content/blog/list.html:142
+#: templates/backoffice/content/eventlandings/list.html:135
 #: templates/backoffice/content/events/list.html:121
 #: templates/backoffice/content/flatpages/list.html:122
 #: templates/backoffice/content/gallery/list.html:129
-#: templates/backoffice/leads/list.html:120
 #: templates/backoffice/leads/list.html:122
+#: templates/backoffice/leads/list.html:124
 msgid "Назад"
 msgstr "Артқа"
 
 #: templates/backoffice/content/blog/list.html:145
+#: templates/backoffice/content/eventlandings/list.html:138
 #: templates/backoffice/content/events/list.html:124
 #: templates/backoffice/content/flatpages/list.html:125
 #: templates/backoffice/content/gallery/list.html:132
@@ -1496,25 +1500,22 @@ msgid "Стр. %(current)s из %(total)s"
 msgstr "%(total)s беттің %(current)s-і"
 
 #: templates/backoffice/content/blog/list.html:148
+#: templates/backoffice/content/eventlandings/list.html:141
 #: templates/backoffice/content/events/list.html:127
 #: templates/backoffice/content/flatpages/list.html:128
 #: templates/backoffice/content/gallery/list.html:135
-#: templates/backoffice/leads/list.html:125
 #: templates/backoffice/leads/list.html:127
+#: templates/backoffice/leads/list.html:129
 msgid "Вперёд"
 msgstr "Алға"
 
 #: templates/backoffice/content/blog/list.html:155
 msgid "По текущим фильтрам постов не нашлось. Сбросьте часть условий."
-msgstr ""
-"Таңдалған сүзгілер бойынша жазбалар табылмады. Кейбір шарттарды алып тастап "
-"көріңіз."
+msgstr "Таңдалған сүзгілер бойынша жазбалар табылмады. Кейбір шарттарды алып тастап көріңіз."
 
 #: templates/backoffice/content/blog/list.html:157
 msgid "Ещё ни одного поста. Нажмите «Новый пост» в правом верхнем углу."
-msgstr ""
-"Әзірге бірде-бір жазба жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа жазба» түймесін "
-"басыңыз."
+msgstr "Әзірге бірде-бір жазба жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа жазба» түймесін басыңыз."
 
 #: templates/backoffice/content/blog/taxonomy.html:5
 msgid "К списку постов"
@@ -1525,12 +1526,8 @@ msgid "Категории и теги блога"
 msgstr "Блог санаттары мен тегтері"
 
 #: templates/backoffice/content/blog/taxonomy.html:11
-msgid ""
-"Категории — chip-фильтр на ленте, у каждого поста одна. Теги — облако, у "
-"поста может быть несколько. Общие для всех регионов."
-msgstr ""
-"Санаттар — лентадағы chip-сүзгі, әр жазбада біреуден болады. Тегтер — бұлт "
-"секілді, бір жазбада бірнешеу болуы мүмкін. Барлық аймақтарға ортақ."
+msgid "Категории — chip-фильтр на ленте, у каждого поста одна. Теги — облако, у поста может быть несколько. Общие для всех регионов."
+msgstr "Санаттар — лентадағы chip-сүзгі, әр жазбада біреуден болады. Тегтер — бұлт секілді, бір жазбада бірнешеу болуы мүмкін. Барлық аймақтарға ортақ."
 
 #: templates/backoffice/content/blog/taxonomy.html:18
 msgid "Категории"
@@ -1583,13 +1580,8 @@ msgid "Новый тег (RU)"
 msgstr "Жаңа тег (RU)"
 
 #: templates/backoffice/content/blog/taxonomy.html:95
-msgid ""
-"Slug, порядок и переводы (KK/EN) генерируются автоматически из RU-названия. "
-"Slug у популярных категорий лучше не менять — сломаются URL."
-msgstr ""
-"Slug, реті және аудармалары (KK/EN) RU-атауынан автоматты түрде жасалады. "
-"Танымал санаттардың slug-ын өзгертпеген жөн — URL мекенжайлары істемей қалуы "
-"мүмкін."
+msgid "Slug, порядок и переводы (KK/EN) генерируются автоматически из RU-названия. Slug у популярных категорий лучше не менять — сломаются URL."
+msgstr "Slug, реті және аудармалары (KK/EN) RU-атауынан автоматты түрде жасалады. Танымал санаттардың slug-ын өзгертпеген жөн — URL мекенжайлары істемей қалуы мүмкін."
 
 #: templates/backoffice/content/contacts/edit.html:14
 #, python-format
@@ -1618,50 +1610,31 @@ msgid "Введи широту и долготу, чтобы увидеть то
 msgstr "Картадан нүктені көру үшін ендік пен бойлықты енгізіңіз."
 
 #: templates/backoffice/content/contacts/edit.html:120
-msgid ""
-"Кликни по карте, чтобы поставить точку. Перетащи маркер, чтобы уточнить "
-"положение. Кнопки +/- слева сверху меняют zoom (сохранится автоматически)."
-msgstr ""
-"Нүкте қою үшін картаны басыңыз. Орналасуын нақтылау үшін маркерді "
-"жылжытыңыз. Жоғарыдағы сол жақта орналасқан +/- түймелері масштабты (zoom) "
-"өзгертеді (автоматты түрде сақталады)."
+msgid "Кликни по карте, чтобы поставить точку. Перетащи маркер, чтобы уточнить положение. Кнопки +/- слева сверху меняют zoom (сохранится автоматически)."
+msgstr "Нүкте қою үшін картаны басыңыз. Орналасуын нақтылау үшін маркерді жылжытыңыз. Жоғарыдағы сол жақта орналасқан +/- түймелері масштабты (zoom) өзгертеді (автоматты түрде сақталады)."
 
 #: templates/backoffice/content/contacts/edit.html:133
 msgid "Отделы"
 msgstr "Бөлімдер"
 
 #: templates/backoffice/content/contacts/edit.html:135
-msgid ""
-"Поступление, Партнёрство, Вакансии и т.д. Порядок задаётся числом. "
-"Контактные поля (телефон/email) — language-neutral, переводятся только title/"
-"description/hours."
-msgstr ""
-"Оқуға қабылдау, Серіктестік, Бос жұмыс орындары және т.б. Реті санмен "
-"беріледі. Байланыс өрістері (телефон/email) — language-neutral, тек title/"
-"description/hours аударылады."
+msgid "Поступление, Партнёрство, Вакансии и т.д. Порядок задаётся числом. Контактные поля (телефон/email) — language-neutral, переводятся только title/description/hours."
+msgstr "Оқуға қабылдау, Серіктестік, Бос жұмыс орындары және т.б. Реті санмен беріледі. Байланыс өрістері (телефон/email) — language-neutral, тек title/description/hours аударылады."
 
 #: templates/backoffice/content/contacts/edit.html:151
 msgid "Новый отдел"
 msgstr "Жаңа бөлім"
 
 #: templates/backoffice/content/contacts/edit.html:182
-msgid ""
-"Чтобы добавить ещё один отдел — заполни блок «Новый отдел» внизу и сохрани "
-"форму, появится новый пустой блок."
-msgstr ""
-"Тағы бір бөлім қосу үшін — төмендегі «Жаңа бөлім» блогын толтырып, форманы "
-"сақтаңыз, сонда жаңа бос блок пайда болады."
+msgid "Чтобы добавить ещё один отдел — заполни блок «Новый отдел» внизу и сохрани форму, появится новый пустой блок."
+msgstr "Тағы бір бөлім қосу үшін — төмендегі «Жаңа бөлім» блогын толтырып, форманы сақтаңыз, сонда жаңа бос блок пайда болады."
 
 #: templates/backoffice/content/contacts/edit.html:200
 #: templates/backoffice/content/home/edit.html:279
 #: templates/backoffice/content/program/edit.html:238
 #: templates/backoffice/content/team/edit.html:226
-msgid ""
-"Сгенерировать SEO/OG для всех 3 языков из RU контента. Заполняет только "
-"пустые."
-msgstr ""
-"RU контентінен барлық 3 тілге арналған SEO/OG генерациялау. Тек бос "
-"өрістерді толтырады."
+msgid "Сгенерировать SEO/OG для всех 3 языков из RU контента. Заполняет только пустые."
+msgstr "RU контентінен барлық 3 тілге арналған SEO/OG генерациялау. Тек бос өрістерді толтырады."
 
 #: templates/backoffice/content/contacts/list.html:8
 msgid "Контакты"
@@ -1669,8 +1642,7 @@ msgstr "Байланыс"
 
 #: templates/backoffice/content/contacts/list.html:9
 #: templates/backoffice/content/home/list.html:9
-msgid ""
-"Singleton-страница для каждого региона. Выберите регион для редактирования."
+msgid "Singleton-страница для каждого региона. Выберите регион для редактирования."
 msgstr "Әр аймақ үшін Singleton-парақша. Өңдеу үшін аймақты таңдаңыз."
 
 #: templates/backoffice/content/contacts/list.html:18
@@ -1686,12 +1658,277 @@ msgid "отделов"
 msgstr "бөлім"
 
 #: templates/backoffice/content/contacts/list.html:64
-msgid ""
-"Страницы «Контакты» создаются миграцией. Если регион новый — обратись к "
-"разработчику."
+msgid "Страницы «Контакты» создаются миграцией. Если регион новый — обратись к разработчику."
+msgstr "«Байланыстар» парақшалары миграция арқылы жасалады. Егер аймақ жаңа болса — әзірлеушіге хабарласыңыз."
+
+#: templates/backoffice/content/eventlandings/_day_card.html:5
+msgid "Новый день"
 msgstr ""
-"«Байланыстар» парақшалары миграция арқылы жасалады. Егер аймақ жаңа болса — "
-"әзірлеушіге хабарласыңыз."
+
+#: templates/backoffice/content/eventlandings/_day_card.html:13
+#, python-format
+msgid "Строк в программе: %(n)s"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/_day_card.html:16
+msgid "Сохраните мероприятие, чтобы заполнить программу дня"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/_day_card.html:26
+msgid "Программа дня →"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/_row_card.html:5
+msgid "Новая строка"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/_row_card.html:13
+#: templates/eventlandings/_program_row.html:6
+#, python-format
+msgid "%(n)s мин"
+msgstr "%(n)s мин"
+
+#: templates/backoffice/content/eventlandings/_row_card.html:14
+msgid "Перерыв"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/_row_card.html:43
+msgid "Перерыв — приглушённая строка (кофе-брейк, обед)"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/day_edit.html:5
+#: templates/backoffice/content/eventlandings/day_edit.html:13
+#: templates/backoffice/content/eventlandings/edit.html:12
+#: templates/backoffice/content/eventlandings/list.html:16
+msgid "Новое мероприятие"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/day_edit.html:5
+#, python-format
+msgid "К мероприятию «%(name)s»"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/day_edit.html:13
+msgid "Программа дня"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/day_edit.html:62
+#: templates/backoffice/content/eventlandings/edit.html:173
+#: templates/backoffice/content/program/list.html:8
+#: templates/eventlandings/detail.html:136
+#: templates/eventlandings/detail.html:138
+msgid "Программа"
+msgstr "Бағдарлама"
+
+#: templates/backoffice/content/eventlandings/day_edit.html:64
+msgid "Строки идут на сайте в этом порядке — перетаскивай за ≡. Длительность — в минутах, на сайте выводится «20 мин»."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/day_edit.html:66
+msgid "Добавить строку"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/day_edit.html:67
+msgid "Свёрнутую карточку раскроет клик по строке. «Перевести блок» на карточке переводит только её поля."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:15
+msgid "Черновик · заполни основу на русском и нажми «Сохранить»."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:25
+msgid "Точно удалить это мероприятие вместе с днями, программой и фото? Действие необратимо."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:88
+#: templates/backoffice/content/program/list.html:18
+msgid "Hero"
+msgstr "Hero"
+
+#: templates/backoffice/content/eventlandings/edit.html:111
+#: templates/eventlandings/_date_card.html:13
+#: templates/programs/detail.html:530
+msgid "Стоимость"
+msgstr "Бағасы"
+
+#: templates/backoffice/content/eventlandings/edit.html:117
+msgid "Платное мероприятие"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:124
+#: templates/backoffice/content/eventlandings/list.html:66
+msgid "Цена"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:126
+msgid "Цена в ₸, целое число без пробелов: 18990."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:134
+msgid "Чекбокс «Я родитель ученика Space School» в форме"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:144
+#: templates/eventlandings/detail.html:97
+msgid "Для кого"
+msgstr "Кімге арналған"
+
+#: templates/backoffice/content/eventlandings/edit.html:161
+msgid "Плитки «Для кого»"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:163
+msgid "2–4 плитки рядом с текстом «Для кого» (у Leader: Язык, Группа). Пусто — блок без плиток."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:165
+msgid "Добавить плитку"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:183
+msgid "Дни"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:184
+msgid "Дата и время каждого дня. Программу дня (строки с временем) открывает ссылка «Программа дня →» на карточке. Дни идут по дате."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:185
+msgid "Добавить день"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:192
+#: templates/eventlandings/detail.html:156
+msgid "Материалы участника"
+msgstr "Қатысушы материалдары"
+
+#: templates/backoffice/content/eventlandings/edit.html:194
+msgid "Что получит участник (рабочая тетрадь, сертификат…). Пусто — блок материалов на сайте скрыт."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:196
+msgid "Добавить материал"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:204
+#: templates/eventlandings/detail.html:182
+#: templates/eventlandings/detail.html:184
+msgid "Ведущие"
+msgstr "Жүргізушілер"
+
+#: templates/backoffice/content/eventlandings/edit.html:215
+msgid "Кто ведёт"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:239
+msgid "В «Команде» этого региона нет опубликованных участников."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:249
+msgid "Регистрация"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:281
+msgid "Фото для карусели «Школа»"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:282
+msgid "Карусель в блоке о школе. Пусто — на сайте фото галереи Главной. Ориентация определяется автоматически, картинки расставятся чередованием «широкая → высокая»; порядок меняется перетаскиванием."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:294
+#: templates/backoffice/content/home/edit.html:218
+msgid "Перетащи файлы сюда"
+msgstr "Файлдарды осы жерге сүйреңіз"
+
+#: templates/backoffice/content/eventlandings/edit.html:295
+#: templates/backoffice/content/home/edit.html:219
+msgid "или нажми — выберешь несколько за раз"
+msgstr "немесе басыңыз — бірден бірнешеуін таңдай аласыз"
+
+#: templates/backoffice/content/eventlandings/edit.html:297
+#: templates/backoffice/content/home/edit.html:221
+msgid "Загрузка…"
+msgstr "Жүктелуде…"
+
+#: templates/backoffice/content/eventlandings/edit.html:339
+msgid "Фото пока нет — на сайте показывается галерея Главной. Перетащи файлы в зону выше."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:358
+msgid "Сгенерировать SEO/OG для всех 3 языков из заголовка и лида. Заполняет только пустые."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:402
+msgid "Снять галку — мероприятие уйдёт в черновики (на сайте 404)"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:410
+msgid "Открыть мероприятие на сайте на текущем языке"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/edit.html:416
+#: templates/backoffice/content/team/edit.html:33
+msgid "Открыть на сайте"
+msgstr "Сайтта ашу"
+
+#: templates/backoffice/content/eventlandings/list.html:9
+#: templates/events/detail.html:24 templates/events/list.html:4
+#: templates/events/list.html:21 templates/events/list.html:29
+msgid "Мероприятия"
+msgstr "Іс-шаралар"
+
+#: templates/backoffice/content/eventlandings/list.html:10
+msgid "Лендинги событий с регистрацией. На сайте — в ленте «Мероприятия» рядом с новостями."
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/list.html:44
+#: templates/backoffice/content/gallery/list.html:44
+msgid "Поиск по названию"
+msgstr "Атауы бойынша іздеу"
+
+#: templates/backoffice/content/eventlandings/list.html:64
+msgid "Название"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/list.html:65
+msgid "Даты"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/list.html:69
+msgid "На сайте"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/list.html:76
+#: templates/backoffice/content/eventlandings/list.html:112
+msgid "Без названия"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/list.html:83
+#: templates/backoffice/content/eventlandings/list.html:116
+#: templates/eventlandings/_date_card.html:14
+#: templates/eventlandings/_event_card.html:15
+msgid "Бесплатно"
+msgstr "Тегін"
+
+#: templates/backoffice/content/eventlandings/list.html:97
+#: templates/backoffice/content/eventlandings/list.html:125
+msgid "Открыть ↗"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/list.html:99
+msgid "Черновик на сайте не виден"
+msgstr ""
+
+#: templates/backoffice/content/eventlandings/list.html:148
+#: templates/backoffice/content/events/list.html:134
+#: templates/backoffice/content/flatpages/list.html:135
+msgid "По текущим фильтрам ничего не нашлось. Сбросьте часть условий."
+msgstr "Ағымдағы сүзгілер бойынша ештеңе табылмады. Шарттардың бір бөлігін алып тастаңыз."
+
+#: templates/backoffice/content/eventlandings/list.html:150
+msgid "Ещё ни одного мероприятия. Нажмите «Новое мероприятие» в правом верхнем углу."
+msgstr ""
 
 #: templates/backoffice/content/events/edit.html:28
 #: templates/backoffice/content/events/list.html:16
@@ -1704,22 +1941,15 @@ msgstr "Іс-шараны сайтта ағымдағы тілде ашу"
 
 #: templates/backoffice/content/events/edit.html:53
 msgid "Точно удалить это событие? Действие необратимо."
-msgstr ""
-"Бұл іс-шараны өшіретініңізге сенімдісіз бе? Бұл әрекетті қайтару мүмкін емес."
+msgstr "Бұл іс-шараны өшіретініңізге сенімдісіз бе? Бұл әрекетті қайтару мүмкін емес."
 
 #: templates/backoffice/content/events/edit.html:142
 msgid "Содержимое события"
 msgstr "Іс-шараның мазмұны"
 
 #: templates/backoffice/content/events/edit.html:157
-msgid ""
-"Дополнительные изображения под событием. Перетащи карточки для смены "
-"порядка. Alt-текст и подпись редактируются на 3 языках — переключай через "
-"табы сверху."
-msgstr ""
-"Іс-шараның астындағы қосымша суреттер. Ретін өзгерту үшін карточкаларды "
-"сүйреп апарыңыз. Alt-мәтін мен сипаттама 3 тілде өңделеді — жоғарыдағы "
-"қойындылар (табтар) арқылы ауыстырыңыз."
+msgid "Дополнительные изображения под событием. Перетащи карточки для смены порядка. Alt-текст и подпись редактируются на 3 языках — переключай через табы сверху."
+msgstr "Іс-шараның астындағы қосымша суреттер. Ретін өзгерту үшін карточкаларды сүйреп апарыңыз. Alt-мәтін мен сипаттама 3 тілде өңделеді — жоғарыдағы қойындылар (табтар) арқылы ауыстырыңыз."
 
 #: templates/backoffice/content/events/edit.html:245
 msgid "Снять галку — событие уйдёт в черновики."
@@ -1730,43 +1960,24 @@ msgid "События"
 msgstr "Оқиғалар"
 
 #: templates/backoffice/content/events/list.html:10
-msgid ""
-"Лента анонсов и отчётов в каждом регионе. Без категорий и тегов — плоский "
-"список по дате."
-msgstr ""
-"Әр аймақтағы хабарландырулар мен есептер легі. Санаттар мен тегтерсіз — күн "
-"тәртібі бойынша жай тізім."
-
-#: templates/backoffice/content/events/list.html:134
-#: templates/backoffice/content/flatpages/list.html:135
-msgid "По текущим фильтрам ничего не нашлось. Сбросьте часть условий."
-msgstr ""
-"Ағымдағы сүзгілер бойынша ештеңе табылмады. Шарттардың бір бөлігін алып "
-"тастаңыз."
+msgid "Лента анонсов и отчётов в каждом регионе. Без категорий и тегов — плоский список по дате."
+msgstr "Әр аймақтағы хабарландырулар мен есептер легі. Санаттар мен тегтерсіз — күн тәртібі бойынша жай тізім."
 
 #: templates/backoffice/content/events/list.html:136
 msgid "Ещё ни одного события. Нажмите «Новое событие» в правом верхнем углу."
-msgstr ""
-"Әлі бірде-бір оқиға жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа оқиға» түймесін "
-"басыңыз."
+msgstr "Әлі бірде-бір оқиға жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа оқиға» түймесін басыңыз."
 
 #: templates/backoffice/content/flatpages/_content_editor.html:22
 msgid "Пишите HTML-контент: заголовки, абзацы, списки, цитаты, ссылки."
-msgstr ""
-"HTML-контент жазыңыз: тақырыптар, абзацтар, тізімдер, дәйексөздер, "
-"сілтемелер."
+msgstr "HTML-контент жазыңыз: тақырыптар, абзацтар, тізімдер, дәйексөздер, сілтемелер."
 
 #: templates/backoffice/content/flatpages/create.html:20
 msgid "Новая доп. страница"
 msgstr "Жаңа қосымша бет"
 
 #: templates/backoffice/content/flatpages/create.html:21
-msgid ""
-"Slug — короткое латинское имя (about, uniform, privacy). Будет частью URL: /"
-"info/<slug>/."
-msgstr ""
-"Slug — қысқа латынша атау (about, uniform, privacy). URL мекенжайының бөлігі "
-"болады: /info/<slug>/."
+msgid "Slug — короткое латинское имя (about, uniform, privacy). Будет частью URL: /info/<slug>/."
+msgstr "Slug — қысқа латынша атау (about, uniform, privacy). URL мекенжайының бөлігі болады: /info/<slug>/."
 
 #: templates/backoffice/content/flatpages/create.html:80
 #: templates/backoffice/content/flatpages/edit.html:154
@@ -1778,12 +1989,8 @@ msgid "Обложка и SEO"
 msgstr "Мұқаба және SEO"
 
 #: templates/backoffice/content/flatpages/create.html:92
-msgid ""
-"Эти секции будут доступны после первого сохранения — сохрани черновик или "
-"опубликуй страницу."
-msgstr ""
-"Бұл бөлімдер бірінші сақтаудан кейін қолжетімді болады — нобайды сақтаңыз "
-"немесе бетті жариялаңыз."
+msgid "Эти секции будут доступны после первого сохранения — сохрани черновик или опубликуй страницу."
+msgstr "Бұл бөлімдер бірінші сақтаудан кейін қолжетімді болады — нобайды сақтаңыз немесе бетті жариялаңыз."
 
 #: templates/backoffice/content/flatpages/create.html:101
 #: templates/backoffice/content/gallery/create.html:73
@@ -1807,11 +2014,8 @@ msgid "Открыть страницу на сайте на текущем яз�
 msgstr "Бетті сайтта ағымдағы тілде ашу"
 
 #: templates/backoffice/content/flatpages/edit.html:48
-msgid ""
-"Точно удалить эту страницу? Если на неё ссылается меню — ссылка станет битой."
-msgstr ""
-"Осы бетті шынымен жойғыңыз келе ме? Егер мәзірде оған сілтеме болса — "
-"сілтеме жарамсыз болып қалады."
+msgid "Точно удалить эту страницу? Если на неё ссылается меню — ссылка станет битой."
+msgstr "Осы бетті шынымен жойғыңыз келе ме? Егер мәзірде оған сілтеме болса — сілтеме жарамсыз болып қалады."
 
 #: templates/backoffice/content/flatpages/edit.html:107
 msgid "Идентификатор страницы"
@@ -1822,45 +2026,24 @@ msgid "часть URL"
 msgstr "URL бөлігі"
 
 #: templates/backoffice/content/flatpages/edit.html:116
-msgid ""
-"Slug изменить нельзя — если переименовать, на сайте сломаются ссылки из меню "
-"и поиска (NavItem линкуется по этой странице). Если нужен другой slug — "
-"создай новую страницу и удали эту."
-msgstr ""
-"Slug атауын өзгертуге болмайды — егер атауын өзгертсеңіз, сайттағы мәзір мен "
-"іздеудегі сілтемелер істемей қалады (NavItem осы бетке сілтейді). Егер басқа "
-"slug қажет болса — жаңа бет ашып, осы бетті жойыңыз."
+msgid "Slug изменить нельзя — если переименовать, на сайте сломаются ссылки из меню и поиска (NavItem линкуется по этой странице). Если нужен другой slug — создай новую страницу и удали эту."
+msgstr "Slug атауын өзгертуге болмайды — егер атауын өзгертсеңіз, сайттағы мәзір мен іздеудегі сілтемелер істемей қалады (NavItem осы бетке сілтейді). Егер басқа slug қажет болса — жаңа бет ашып, осы бетті жойыңыз."
 
 #: templates/backoffice/content/flatpages/edit.html:169
-msgid ""
-"Дополнительные изображения под содержимым страницы. Перетащи карточки для "
-"смены порядка. Alt-текст и подпись редактируются на 3 языках — переключай "
-"через табы сверху."
-msgstr ""
-"Бет мазмұнының астындағы қосымша суреттер. Ретін өзгерту үшін карточкаларды "
-"сүйреңіз. Alt-мәтін мен сипаттама 3 тілде өңделеді — жоғарыдағы қойындылар "
-"арқылы ауысыңыз."
+msgid "Дополнительные изображения под содержимым страницы. Перетащи карточки для смены порядка. Alt-текст и подпись редактируются на 3 языках — переключай через табы сверху."
+msgstr "Бет мазмұнының астындағы қосымша суреттер. Ретін өзгерту үшін карточкаларды сүйреңіз. Alt-мәтін мен сипаттама 3 тілде өңделеді — жоғарыдағы қойындылар арқылы ауысыңыз."
 
 #: templates/backoffice/content/flatpages/edit.html:256
-msgid ""
-"Снять галку — страница уйдёт в черновики (404 на сайте). Ссылки из меню/"
-"футера, если есть, останутся, но открываться не будут."
-msgstr ""
-"Белгіні алып тастасаңыз — бет нобайларға өтеді (сайтта 404 қатесі). "
-"Мәзірдегі/футердегі сілтемелер, егер бар болса, қалады, бірақ ашылмайды."
+msgid "Снять галку — страница уйдёт в черновики (404 на сайте). Ссылки из меню/футера, если есть, останутся, но открываться не будут."
+msgstr "Белгіні алып тастасаңыз — бет нобайларға өтеді (сайтта 404 қатесі). Мәзірдегі/футердегі сілтемелер, егер бар болса, қалады, бірақ ашылмайды."
 
 #: templates/backoffice/content/flatpages/list.html:9
 msgid "Доп. страницы"
 msgstr "Қосымша беттер"
 
 #: templates/backoffice/content/flatpages/list.html:10
-msgid ""
-"Статичные страницы: «О нас», «Форма», «Питание», privacy, oferta и т.п. "
-"Создаются per-region и линкуются в меню или футере."
-msgstr ""
-"Статикалық беттер: «Біз туралы», «Мектеп формасы», «Тамақтану», privacy, "
-"oferta және т.б. Әр аймақ үшін жасалып, мәзірге немесе футерге сілтеме "
-"арқылы қосылады."
+msgid "Статичные страницы: «О нас», «Форма», «Питание», privacy, oferta и т.п. Создаются per-region и линкуются в меню или футере."
+msgstr "Статикалық беттер: «Біз туралы», «Мектеп формасы», «Тамақтану», privacy, oferta және т.б. Әр аймақ үшін жасалып, мәзірге немесе футерге сілтеме арқылы қосылады."
 
 #: templates/backoffice/content/flatpages/list.html:14
 msgid "Новая страница"
@@ -1871,11 +2054,8 @@ msgid "Поиск по заголовку или slug"
 msgstr "Тақырыбы немесе slug бойынша іздеу"
 
 #: templates/backoffice/content/flatpages/list.html:137
-msgid ""
-"Ещё ни одной доп. страницы. Нажмите «Новая страница» в правом верхнем углу."
-msgstr ""
-"Әлі бірде-бір қосымша бет жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа бет» түймесін "
-"басыңыз."
+msgid "Ещё ни одной доп. страницы. Нажмите «Новая страница» в правом верхнем углу."
+msgstr "Әлі бірде-бір қосымша бет жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа бет» түймесін басыңыз."
 
 #: templates/backoffice/content/footer/edit.html:14
 #, python-format
@@ -1884,12 +2064,8 @@ msgstr "Футер — %(region)s"
 
 #: templates/backoffice/content/footer/edit.html:15
 #, python-format
-msgid ""
-"Текст под лого + URL соцсетей. Видно на всех страницах региона. Обновлено "
-"%(date)s."
-msgstr ""
-"Логотип астындағы мәтін + әлеуметтік желі сілтемелері. Аймақтың барлық "
-"беттерінде көрінеді. %(date)s жаңартылды."
+msgid "Текст под лого + URL соцсетей. Видно на всех страницах региона. Обновлено %(date)s."
+msgstr "Логотип астындағы мәтін + әлеуметтік желі сілтемелері. Аймақтың барлық беттерінде көрінеді. %(date)s жаңартылды."
 
 #: templates/backoffice/content/footer/edit.html:22
 msgid "Открыть главную в новой вкладке на текущем языке"
@@ -1900,12 +2076,8 @@ msgid "Текст под лого"
 msgstr "Логотип астындағы мәтін"
 
 #: templates/backoffice/content/footer/edit.html:82
-msgid ""
-"Короткий параграф под логотипом школы. Перенос строки → <br>. Если пусто — "
-"параграф на сайте скрыт."
-msgstr ""
-"Мектеп логотипінің астындағы қысқа абзац. Жол тасымалы → <br>. Бос болса, "
-"абзац сайтта көрсетілмейді."
+msgid "Короткий параграф под логотипом школы. Перенос строки → <br>. Если пусто — параграф на сайте скрыт."
+msgstr "Мектеп логотипінің астындағы қысқа абзац. Жол тасымалы → <br>. Бос болса, абзац сайтта көрсетілмейді."
 
 #: templates/backoffice/content/footer/edit.html:89
 #: templates/backoffice/content/footer/list.html:18
@@ -1913,31 +2085,20 @@ msgid "Соцсети"
 msgstr "Әлеуметтік желілер"
 
 #: templates/backoffice/content/footer/edit.html:91
-msgid ""
-"Ссылки на профили в соцсетях. Отображаются иконками в футере сайта. Пустое "
-"поле — иконка скрыта."
-msgstr ""
-"Әлеуметтік желілердегі профильдерге сілтемелер. Сайттың төменгі жағында "
-"(футерде) белгішелермен көрсетіледі. Бос өріс — белгіше жасырылған."
+msgid "Ссылки на профили в соцсетях. Отображаются иконками в футере сайта. Пустое поле — иконка скрыта."
+msgstr "Әлеуметтік желілердегі профильдерге сілтемелер. Сайттың төменгі жағында (футерде) белгішелермен көрсетіледі. Бос өріс — белгіше жасырылған."
 
 #: templates/backoffice/content/footer/list.html:8
 msgid "Футер"
 msgstr "Футер"
 
 #: templates/backoffice/content/footer/list.html:9
-msgid ""
-"Текст под лого + ссылки на соцсети. Singleton-страница для каждого региона."
-msgstr ""
-"Логотип астындағы мәтін + әлеуметтік желі сілтемелері. Әр аймаққа арналған "
-"singleton-бет."
+msgid "Текст под лого + ссылки на соцсети. Singleton-страница для каждого региона."
+msgstr "Логотип астындағы мәтін + әлеуметтік желі сілтемелері. Әр аймаққа арналған singleton-бет."
 
 #: templates/backoffice/content/footer/list.html:62
-msgid ""
-"Страницы «Футер» создаются миграцией. Если регион новый — обратись к "
-"разработчику."
-msgstr ""
-"«Футер» беттері миграция арқылы жасалады. Аймақ жаңа болса, әзірлеушіге "
-"хабарласыңыз."
+msgid "Страницы «Футер» создаются миграцией. Если регион новый — обратись к разработчику."
+msgstr "«Футер» беттері миграция арқылы жасалады. Аймақ жаңа болса, әзірлеушіге хабарласыңыз."
 
 #: templates/backoffice/content/gallery/create.html:5
 #: templates/backoffice/content/gallery/edit.html:5
@@ -1952,8 +2113,7 @@ msgstr "Жаңа альбом"
 
 #: templates/backoffice/content/gallery/create.html:13
 msgid "Заполни название и выбери тему. Фото добавишь после сохранения."
-msgstr ""
-"Атауын толтырып, тақырыбын таңдаңыз. Фотосуретті сақтағаннан кейін қосасыз."
+msgstr "Атауын толтырып, тақырыбын таңдаңыз. Фотосуретті сақтағаннан кейін қосасыз."
 
 #: templates/backoffice/content/gallery/create.html:56
 #: templates/backoffice/content/gallery/edit.html:65
@@ -1972,9 +2132,7 @@ msgstr "%(date)s жаңартылды"
 
 #: templates/backoffice/content/gallery/edit.html:21
 msgid "Точно удалить альбом со всеми фотографиями? Действие необратимо."
-msgstr ""
-"Альбомды барлық фотосуреттерімен бірге жоюға сенімдісіз бе? Бұл әрекетті "
-"қайтару мүмкін емес."
+msgstr "Альбомды барлық фотосуреттерімен бірге жоюға сенімдісіз бе? Бұл әрекетті қайтару мүмкін емес."
 
 #: templates/backoffice/content/gallery/edit.html:24
 msgid "Удалить альбом"
@@ -1990,8 +2148,7 @@ msgstr "Сайтта жарияланған"
 
 #: templates/backoffice/content/gallery/edit.html:74
 msgid "Снять — все фото альбома пропадут с публичной страницы галереи."
-msgstr ""
-"Жасыру — альбомның барлық фотосуреті галереяның жалпы бетінен жоғалады."
+msgstr "Жасыру — альбомның барлық фотосуреті галереяның жалпы бетінен жоғалады."
 
 #: templates/backoffice/content/gallery/edit.html:83
 msgid "Сохранить параметры альбома"
@@ -2023,8 +2180,7 @@ msgstr "Кең/қалыпты форматқа ауыстыру"
 
 #: templates/backoffice/content/gallery/edit.html:175
 msgid "Альбом пуст — перетащи первые фото в зону выше."
-msgstr ""
-"Альбом бос — алғашқы фотосуреттерді жоғарыдағы аймаққа сүйреп апарыңыз."
+msgstr "Альбом бос — алғашқы фотосуреттерді жоғарыдағы аймаққа сүйреп апарыңыз."
 
 #: templates/backoffice/content/gallery/list.html:9
 #: templates/gallery/list.html:4 templates/gallery/list.html:35
@@ -2033,23 +2189,13 @@ msgid "Фотогалерея"
 msgstr "Фотогалерея"
 
 #: templates/backoffice/content/gallery/list.html:10
-msgid ""
-"Альбомы фотографий региона. Создай альбом, выбери тему — потом грузи в него "
-"пачку фото. Ориентация (широкое/обычное) определяется автоматически, "
-"чередование в мозаике на сайте — тоже."
-msgstr ""
-"Аймақтың фотосуреттер альбомдары. Альбом жасап, тақырыбын таңдаңыз, содан "
-"кейін оған фотосуреттер топтамасын жүктеңіз. Бағыты (кең/қалыпты) автоматты "
-"түрде анықталады, сайттағы мозаикадағы кезектесуі де солай."
+msgid "Альбомы фотографий региона. Создай альбом, выбери тему — потом грузи в него пачку фото. Ориентация (широкое/обычное) определяется автоматически, чередование в мозаике на сайте — тоже."
+msgstr "Аймақтың фотосуреттер альбомдары. Альбом жасап, тақырыбын таңдаңыз, содан кейін оған фотосуреттер топтамасын жүктеңіз. Бағыты (кең/қалыпты) автоматты түрде анықталады, сайттағы мозаикадағы кезектесуі де солай."
 
 #: templates/backoffice/content/gallery/list.html:14
 #: templates/backoffice/content/gallery/taxonomy.html:17
 msgid "Темы"
 msgstr "Тақырыптар"
-
-#: templates/backoffice/content/gallery/list.html:44
-msgid "Поиск по названию"
-msgstr "Атауы бойынша іздеу"
 
 #: templates/backoffice/content/gallery/list.html:49
 msgid "Все темы"
@@ -2074,21 +2220,15 @@ msgstr "Ағымдағы сүзгілер бойынша альбом табыл
 
 #: templates/backoffice/content/gallery/list.html:144
 msgid "Ещё ни одного альбома. Нажмите «Новый альбом» в правом верхнем углу."
-msgstr ""
-"Әлі бірде-бір альбом жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа альбом» түймесін "
-"басыңыз."
+msgstr "Әлі бірде-бір альбом жоқ. Жоғарғы оң жақ бұрыштағы «Жаңа альбом» түймесін басыңыз."
 
 #: templates/backoffice/content/gallery/taxonomy.html:10
 msgid "Темы фотогалереи"
 msgstr "Фотогалерея тақырыптары"
 
 #: templates/backoffice/content/gallery/taxonomy.html:11
-msgid ""
-"Темы группируют альбомы. Chip-фильтр на странице галереи на сайте. "
-"Одинаковые для всех регионов."
-msgstr ""
-"Тақырыптар альбомдарды топтастырады. Сайттағы галерея бетінде Chip-сүзгісі "
-"бар. Барлық аймақтар үшін бірдей."
+msgid "Темы группируют альбомы. Chip-фильтр на странице галереи на сайте. Одинаковые для всех регионов."
+msgstr "Тақырыптар альбомдарды топтастырады. Сайттағы галерея бетінде Chip-сүзгісі бар. Барлық аймақтар үшін бірдей."
 
 #: templates/backoffice/content/gallery/taxonomy.html:31
 msgid "Видна"
@@ -2112,12 +2252,8 @@ msgid "Новая тема (RU)"
 msgstr "Жаңа тақырып (RU)"
 
 #: templates/backoffice/content/gallery/taxonomy.html:59
-msgid ""
-"Удалить тему можно только если в ней нет альбомов — перенеси альбомы в "
-"другую тему сначала."
-msgstr ""
-"Тақырыпты тек онда альбомдар болмаған жағдайда ғана жоюға болады — алдымен "
-"альбомдарды басқа тақырыпқа ауыстырыңыз."
+msgid "Удалить тему можно только если в ней нет альбомов — перенеси альбомы в другую тему сначала."
+msgstr "Тақырыпты тек онда альбомдар болмаған жағдайда ғана жоюға болады — алдымен альбомдарды басқа тақырыпқа ауыстырыңыз."
 
 #: templates/backoffice/content/home/edit.html:12
 #, python-format
@@ -2162,38 +2298,16 @@ msgid "Изменить видео"
 msgstr "Видеоны өзгерту"
 
 #: templates/backoffice/content/home/edit.html:189
-msgid ""
-"Poster (cover) автоматически генерируется из 1-й секунды видео при "
-"сохранении через ffmpeg. Отображается до старта воспроизведения."
-msgstr ""
-"Poster (мұқаба) ffmpeg арқылы сақтау кезінде видеоның 1-ші секундынан "
-"автоматты түрде жасалады. Ойнату басталғанға дейін көрсетіледі."
+msgid "Poster (cover) автоматически генерируется из 1-й секунды видео при сохранении через ffmpeg. Отображается до старта воспроизведения."
+msgstr "Poster (мұқаба) ffmpeg арқылы сақтау кезінде видеоның 1-ші секундынан автоматты түрде жасалады. Ойнату басталғанға дейін көрсетіледі."
 
 #: templates/backoffice/content/home/edit.html:205
 msgid "Галерея на главной"
 msgstr "Басты беттегі галерея"
 
 #: templates/backoffice/content/home/edit.html:206
-msgid ""
-"Карусель под hero-блоком. Перетащи файлы сюда — ориентация определится "
-"автоматически, картинки расставятся чередованием «широкая → высокая». "
-"Порядок можно менять перетаскиванием карточек."
-msgstr ""
-"Hero-блоктың астындағы карусель. Файлдарды осы жерге сүйреп апарыңыз — "
-"бағыты автоматты түрде анықталады, суреттер «кең → биік» кезектесуімен "
-"орналасады. Ретін карточкаларды сүйреу арқылы өзгертуге болады."
-
-#: templates/backoffice/content/home/edit.html:218
-msgid "Перетащи файлы сюда"
-msgstr "Файлдарды осы жерге сүйреңіз"
-
-#: templates/backoffice/content/home/edit.html:219
-msgid "или нажми — выберешь несколько за раз"
-msgstr "немесе басыңыз — бірден бірнешеуін таңдай аласыз"
-
-#: templates/backoffice/content/home/edit.html:221
-msgid "Загрузка…"
-msgstr "Жүктелуде…"
+msgid "Карусель под hero-блоком. Перетащи файлы сюда — ориентация определится автоматически, картинки расставятся чередованием «широкая → высокая». Порядок можно менять перетаскиванием карточек."
+msgstr "Hero-блоктың астындағы карусель. Файлдарды осы жерге сүйреп апарыңыз — бағыты автоматты түрде анықталады, суреттер «кең → биік» кезектесуімен орналасады. Ретін карточкаларды сүйреу арқылы өзгертуге болады."
 
 #: templates/backoffice/content/home/edit.html:262
 msgid "Картинок пока нет. Перетащи файлы в зону выше."
@@ -2212,12 +2326,8 @@ msgid "картинок"
 msgstr "сурет"
 
 #: templates/backoffice/content/home/list.html:68
-msgid ""
-"Главные страницы создаются миграцией. Если регион новый — обратись к "
-"разработчику."
-msgstr ""
-"Басты беттер миграция арқылы жасалады. Егер аймақ жаңа болса — әзірлеушіге "
-"хабарласыңыз."
+msgid "Главные страницы создаются миграцией. Если регион новый — обратись к разработчику."
+msgstr "Басты беттер миграция арқылы жасалады. Егер аймақ жаңа болса — әзірлеушіге хабарласыңыз."
 
 #: templates/backoffice/content/program/_faq_card.html:8
 msgid "Новый вопрос"
@@ -2232,12 +2342,8 @@ msgid "Добавить вопрос"
 msgstr "Сұрақ қосу"
 
 #: templates/backoffice/content/program/_faq_formset.html:29
-msgid ""
-"Перетаскивай за ≡ слева, чтобы изменить порядок. Свёрнутые карточки кликни "
-"по строке — раскроется."
-msgstr ""
-"Ретін өзгерту үшін сол жақтағы ≡ белгісінен сүйреңіз. Бүктелген "
-"карточкаларды ашу үшін жолды басыңыз — ол ашылады."
+msgid "Перетаскивай за ≡ слева, чтобы изменить порядок. Свёрнутые карточки кликни по строке — раскроется."
+msgstr "Ретін өзгерту үшін сол жақтағы ≡ белгісінен сүйреңіз. Бүктелген карточкаларды ашу үшін жолды басыңыз — ол ашылады."
 
 #: templates/backoffice/content/program/_inline_formset.html:32
 msgid "Карточка"
@@ -2265,21 +2371,12 @@ msgid "Превью обновится после сохранения форм�
 msgstr "Алдын ала қарау пішінді сақтағаннан кейін жаңартылады."
 
 #: templates/backoffice/content/program/_inline_formset.html:97
-msgid ""
-"Перетащи карточки за иконку слева, чтобы изменить порядок. Чтобы добавить "
-"ещё — заполни блок «Новая карточка» внизу и сохрани форму."
-msgstr ""
-"Ретін өзгерту үшін карточкаларды сол жақтағы белгішеден сүйреңіз. Тағы "
-"біреуін қосу үшін — төмендегі «Жаңа карточка» блогын толтырып, пішінді "
-"сақтаңыз."
+msgid "Перетащи карточки за иконку слева, чтобы изменить порядок. Чтобы добавить ещё — заполни блок «Новая карточка» внизу и сохрани форму."
+msgstr "Ретін өзгерту үшін карточкаларды сол жақтағы белгішеден сүйреңіз. Тағы біреуін қосу үшін — төмендегі «Жаңа карточка» блогын толтырып, пішінді сақтаңыз."
 
 #: templates/backoffice/content/program/_inline_formset.html:99
-msgid ""
-"Ровно 4 карточки. Перетащи за иконку слева, чтобы изменить порядок. Чтобы "
-"скрыть слот на сайте — оставь заголовок пустым."
-msgstr ""
-"Тура 4 карточка. Ретін өзгерту үшін сол жақтағы белгішеден сүйреңіз. "
-"Сайттағы ұяшықты жасыру үшін — тақырыпты бос қалдырыңыз."
+msgid "Ровно 4 карточки. Перетащи за иконку слева, чтобы изменить порядок. Чтобы скрыть слот на сайте — оставь заголовок пустым."
+msgstr "Тура 4 карточка. Ретін өзгерту үшін сол жақтағы белгішеден сүйреңіз. Сайттағы ұяшықты жасыру үшін — тақырыпты бос қалдырыңыз."
 
 #: templates/backoffice/content/program/_photo_field.html:17
 msgid "Не загружено"
@@ -2304,12 +2401,8 @@ msgid "Новая цифра"
 msgstr "Жаңа сан"
 
 #: templates/backoffice/content/program/_stat_formset.html:38
-msgid ""
-"Ровно 4 цифры, сетка 2×2. Перетащи за иконку слева, чтобы изменить порядок. "
-"Чтобы скрыть слот на сайте — оставь оба поля пустыми."
-msgstr ""
-"Тура 4 сан, 2×2 торы. Ретін өзгерту үшін сол жақтағы белгішеден сүйреңіз. "
-"Сайттағы ұяшықты жасыру үшін — екі өрісті де бос қалдырыңыз."
+msgid "Ровно 4 цифры, сетка 2×2. Перетащи за иконку слева, чтобы изменить порядок. Чтобы скрыть слот на сайте — оставь оба поля пустыми."
+msgstr "Тура 4 сан, 2×2 торы. Ретін өзгерту үшін сол жақтағы белгішеден сүйреңіз. Сайттағы ұяшықты жасыру үшін — екі өрісті де бос қалдырыңыз."
 
 #: templates/backoffice/content/program/_variant_formset.html:7
 msgid "Карточки программ (Начальная / Старшая)"
@@ -2326,12 +2419,8 @@ msgstr "Бағдарлама — %(region)s"
 
 #: templates/backoffice/content/program/edit.html:15
 #, python-format
-msgid ""
-"Лендинг «Программа» региона. 7 inline-секций + Hero + SEO. Обновлено "
-"%(date)s."
-msgstr ""
-"Аймақтың «Бағдарлама» лендингі. 7 inline-секция + Hero + SEO. Жаңартылды: "
-"%(date)s."
+msgid "Лендинг «Программа» региона. 7 inline-секций + Hero + SEO. Обновлено %(date)s."
+msgstr "Аймақтың «Бағдарлама» лендингі. 7 inline-секция + Hero + SEO. Жаңартылды: %(date)s."
 
 #: templates/backoffice/content/program/edit.html:104
 msgid "Фото и карточки «Кому подходит»"
@@ -2354,13 +2443,8 @@ msgid "Секция «Внеклассные»"
 msgstr "«Сыныптан тыс» секциясы"
 
 #: templates/backoffice/content/program/edit.html:177
-msgid ""
-"Сами карточки активностей берутся из приложения «Активности» (галочка «В "
-"подборке на главной/программы»). Здесь — только тексты обрамляющей секции."
-msgstr ""
-"Іс-шаралар карточкалары «Іс-шаралар» қосымшасынан алынады («Басты/"
-"бағдарламалар топтамасында» құсбелгісі). Бұл жерде тек қоршаушы секцияның "
-"мәтіндері берілген."
+msgid "Сами карточки активностей берутся из приложения «Активности» (галочка «В подборке на главной/программы»). Здесь — только тексты обрамляющей секции."
+msgstr "Іс-шаралар карточкалары «Іс-шаралар» қосымшасынан алынады («Басты/бағдарламалар топтамасында» құсбелгісі). Бұл жерде тек қоршаушы секцияның мәтіндері берілген."
 
 #: templates/backoffice/content/program/edit.html:190
 msgid "Секция «В цифрах»"
@@ -2370,44 +2454,21 @@ msgstr "«Сандар тілімен» секциясы"
 msgid "Секция «FAQ»"
 msgstr "«FAQ» секциясы"
 
-#: templates/backoffice/content/program/list.html:8
-#: templates/eventlandings/detail.html:136
-#: templates/eventlandings/detail.html:138
-msgid "Программа"
-msgstr "Бағдарлама"
-
 #: templates/backoffice/content/program/list.html:9
-msgid ""
-"Лендинг «Программа» для каждого региона. Hero и 7 секций (кому подходит, что "
-"получает, программы, команда, аттестат, цифры, FAQ). Выберите регион."
-msgstr ""
-"Әр аймаққа арналған «Бағдарлама» лендингі. Hero және 7 секция (кімге "
-"арналған, нені меңгереді, бағдарламалар, команда, аттестат, сандар, FAQ). "
-"Аймақты таңдаңыз."
-
-#: templates/backoffice/content/program/list.html:18
-msgid "Hero"
-msgstr "Hero"
+msgid "Лендинг «Программа» для каждого региона. Hero и 7 секций (кому подходит, что получает, программы, команда, аттестат, цифры, FAQ). Выберите регион."
+msgstr "Әр аймаққа арналған «Бағдарлама» лендингі. Hero және 7 секция (кімге арналған, нені меңгереді, бағдарламалар, команда, аттестат, сандар, FAQ). Аймақты таңдаңыз."
 
 #: templates/backoffice/content/program/list.html:19
 msgid "Секции"
 msgstr "Секциялар"
 
 #: templates/backoffice/content/program/list.html:69
-msgid ""
-"Лендинги «Программа» создаются миграцией. Если регион новый — обратись к "
-"разработчику."
-msgstr ""
-"«Бағдарлама» лендингтері миграция арқылы жасалады. Егер аймақ жаңа болса, "
-"әзірлеушіге хабарласыңыз."
+msgid "Лендинги «Программа» создаются миграцией. Если регион новый — обратись к разработчику."
+msgstr "«Бағдарлама» лендингтері миграция арқылы жасалады. Егер аймақ жаңа болса, әзірлеушіге хабарласыңыз."
 
 #: templates/backoffice/content/team/_content_editor.html:34
-msgid ""
-"Биография: заголовки, абзацы, списки, цитаты, ссылки. Что человек делает в "
-"школе и его трек до неё."
-msgstr ""
-"Өмірбаян: тақырыптар, абзацтар, тізімдер, дәйексөздер, сілтемелер. Адамның "
-"мектепте не істейтіні және оған дейінгі жолы."
+msgid "Биография: заголовки, абзацы, списки, цитаты, ссылки. Что человек делает в школе и его трек до неё."
+msgstr "Өмірбаян: тақырыптар, абзацтар, тізімдер, дәйексөздер, сілтемелер. Адамның мектепте не істейтіні және оған дейінгі жолы."
 
 #: templates/backoffice/content/team/_row.html:23
 msgid "Младшие"
@@ -2427,31 +2488,20 @@ msgid "Новый член команды"
 msgstr "Команданың жаңа мүшесі"
 
 #: templates/backoffice/content/team/create.html:13
-msgid ""
-"Заполни RU-имя и должность — остальные поля можно дозаполнить после "
-"сохранения."
-msgstr ""
-"RU-аты мен лауазымын толтырыңыз — қалған жолдарды сақтағаннан кейін "
-"толтыруға болады."
+msgid "Заполни RU-имя и должность — остальные поля можно дозаполнить после сохранения."
+msgstr "RU-аты мен лауазымын толтырыңыз — қалған жолдарды сақтағаннан кейін толтыруға болады."
 
 #: templates/backoffice/content/team/create.html:50
 msgid "Порядок настраивается перетаскиванием на странице региона."
 msgstr "Реті аймақ бетінде сүйреу арқылы реттеледі."
 
-#: templates/backoffice/content/team/edit.html:33
-msgid "Открыть на сайте"
-msgstr "Сайтта ашу"
-
 #: templates/backoffice/content/team/edit.html:44
 msgid "Точно удалить этого члена команды? Действие необратимо."
-msgstr ""
-"Осы команда мүшесін шынымен жойғыңыз келе ме? Бұл әрекетті қайтару мүмкін "
-"емес."
+msgstr "Осы команда мүшесін шынымен жойғыңыз келе ме? Бұл әрекетті қайтару мүмкін емес."
 
 #: templates/backoffice/content/team/edit.html:108
 msgid "Опционально. Если задано — на детальной появится кнопка."
-msgstr ""
-"Міндетті емес. Егер көрсетілсе, толық ақпарат бетінде батырма пайда болады."
+msgstr "Міндетті емес. Егер көрсетілсе, толық ақпарат бетінде батырма пайда болады."
 
 #: templates/backoffice/content/team/edit.html:122
 msgid "Изображение"
@@ -2467,12 +2517,8 @@ msgstr "Фото таңдау"
 
 #: templates/backoffice/content/team/edit.html:142
 #, python-format
-msgid ""
-"Минимум %(min)s×%(min)spx. JPG/PNG/WebP. Прозрачность у PNG автоматически "
-"кладётся на белый фон, фото ужимается до %(min)spx по большей стороне."
-msgstr ""
-"Кемінде %(min)s×%(min)spx. JPG/PNG/WebP. PNG мөлдірлігі автоматты түрде ақ "
-"фонға қойылады, сурет үлкен қабырғасы бойынша %(min)spx дейін кішірейтіледі."
+msgid "Минимум %(min)s×%(min)spx. JPG/PNG/WebP. Прозрачность у PNG автоматически кладётся на белый фон, фото ужимается до %(min)spx по большей стороне."
+msgstr "Кемінде %(min)s×%(min)spx. JPG/PNG/WebP. PNG мөлдірлігі автоматты түрде ақ фонға қойылады, сурет үлкен қабырғасы бойынша %(min)spx дейін кішірейтіледі."
 
 #: templates/backoffice/content/team/edit.html:150
 msgid "Анкета"
@@ -2491,12 +2537,8 @@ msgid "Избранный (на «Программе»)"
 msgstr "Таңдаулы («Бағдарлама» бетінде)"
 
 #: templates/backoffice/content/team/edit.html:181
-msgid ""
-"Попадает в блок «Команда профессионалов» на лендинге программы текущего "
-"региона."
-msgstr ""
-"Ағымдағы аймақтың бағдарлама лендингіндегі «Кәсіби мамандар командасы» "
-"блогына түседі."
+msgid "Попадает в блок «Команда профессионалов» на лендинге программы текущего региона."
+msgstr "Ағымдағы аймақтың бағдарлама лендингіндегі «Кәсіби мамандар командасы» блогына түседі."
 
 #: templates/backoffice/content/team/edit.html:186
 msgid "Преподаёт в классах"
@@ -2504,17 +2546,11 @@ msgstr "Сабақ беретін сыныптары"
 
 #: templates/backoffice/content/team/edit.html:201
 msgid "Можно отметить несколько уровней (если преподаёт и младшим, и средним)."
-msgstr ""
-"Бірнеше деңгейді белгілеуге болады (егер бастауыш және орта сыныптарға да "
-"сабақ берсе)."
+msgstr "Бірнеше деңгейді белгілеуге болады (егер бастауыш және орта сыныптарға да сабақ берсе)."
 
 #: templates/backoffice/content/team/edit.html:209
-msgid ""
-"Директор, координатор, куратор. Не зависит от уровней — учитель-завуч может "
-"быть одновременно преподавателем и администрацией."
-msgstr ""
-"Директор, үйлестіруші, куратор. Деңгейлерге байланысты емес — оқу ісінің "
-"меңгерушісі бір уақытта мұғалім де, әкімшілік қызметкері де бола алады."
+msgid "Директор, координатор, куратор. Не зависит от уровней — учитель-завуч может быть одновременно преподавателем и администрацией."
+msgstr "Директор, үйлестіруші, куратор. Деңгейлерге байланысты емес — оқу ісінің меңгерушісі бір уақытта мұғалім де, әкімшілік қызметкері де бола алады."
 
 #: templates/backoffice/content/team/edit.html:240
 msgid "Если пусто — fallback на «ФИО — Должность»."
@@ -2530,12 +2566,8 @@ msgid "Команда"
 msgstr "Команда"
 
 #: templates/backoffice/content/team/list.html:9
-msgid ""
-"Состав команды — свой на каждый регион. Выбери город, чтобы открыть список и "
-"настроить порядок."
-msgstr ""
-"Әр аймақтың команда құрамы өзіндік. Тізімді ашып, ретін келтіру үшін қаланы "
-"таңдаңыз."
+msgid "Состав команды — свой на каждый регион. Выбери город, чтобы открыть список и настроить порядок."
+msgstr "Әр аймақтың команда құрамы өзіндік. Тізімді ашып, ретін келтіру үшін қаланы таңдаңыз."
 
 #: templates/backoffice/content/team/list.html:18
 msgid "Всего"
@@ -2560,38 +2592,24 @@ msgid "Команда · %(region)s"
 msgstr "Команда · %(region)s"
 
 #: templates/backoffice/content/team/region.html:12
-msgid ""
-"Перетаскивай за «≡» чтобы поменять порядок. Избранные всегда сверху и "
-"попадают на лендинг «Программа»."
-msgstr ""
-"Ретін өзгерту үшін «≡» белгісінен сүйреңіз. Таңдаулылар әрқашан жоғарыда "
-"тұрады және «Бағдарлама» лендингіне түседі."
+msgid "Перетаскивай за «≡» чтобы поменять порядок. Избранные всегда сверху и попадают на лендинг «Программа»."
+msgstr "Ретін өзгерту үшін «≡» белгісінен сүйреңіз. Таңдаулылар әрқашан жоғарыда тұрады және «Бағдарлама» лендингіне түседі."
 
 #: templates/backoffice/content/team/region.html:36
-msgid ""
-"Выводятся в блоке «Команда профессионалов» на лендинге «Программа» этого "
-"региона."
-msgstr ""
-"Осы аймақтың «Бағдарлама» лендингіндегі «Кәсіби мамандар командасы» блогында "
-"көрсетіледі."
+msgid "Выводятся в блоке «Команда профессионалов» на лендинге «Программа» этого региона."
+msgstr "Осы аймақтың «Бағдарлама» лендингіндегі «Кәсіби мамандар командасы» блогында көрсетіледі."
 
 #: templates/backoffice/content/team/region.html:51
-msgid ""
-"Никто пока не избран. Открой члена команды и поставь галочку «Избранный»."
-msgstr ""
-"Әзірге ешкім таңдалмады. Команда мүшесін ашып, «Таңдаулы» белгісін қойыңыз."
+msgid "Никто пока не избран. Открой члена команды и поставь галочку «Избранный»."
+msgstr "Әзірге ешкім таңдалмады. Команда мүшесін ашып, «Таңдаулы» белгісін қойыңыз."
 
 #: templates/backoffice/content/team/region.html:60
 msgid "Остальные"
 msgstr "Басқалар"
 
 #: templates/backoffice/content/team/region.html:64
-msgid ""
-"Видны на /team/, но НЕ на «Программе». Перетаскивай чтобы поменять порядок "
-"внутри списка."
-msgstr ""
-"/team/ бетінде көрінеді, бірақ «Бағдарламада» КӨРІНБЕЙДІ. Тізім ішіндегі "
-"ретті өзгерту үшін сүйреңіз."
+msgid "Видны на /team/, но НЕ на «Программе». Перетаскивай чтобы поменять порядок внутри списка."
+msgstr "/team/ бетінде көрінеді, бірақ «Бағдарламада» КӨРІНБЕЙДІ. Тізім ішіндегі ретті өзгерту үшін сүйреңіз."
 
 #: templates/backoffice/content/team/region.html:78
 msgid "Пусто."
@@ -2606,10 +2624,8 @@ msgid "Добро пожаловать"
 msgstr "Қош келдіңіз"
 
 #: templates/backoffice/dashboard.html:9
-msgid ""
-"Раздел будет наполнен в следующих шагах: контент, заявки, навигация, медиа."
-msgstr ""
-"Бөлім келесі қадамдарда толтырылады: контент, өтінімдер, навигация, медиа."
+msgid "Раздел будет наполнен в следующих шагах: контент, заявки, навигация, медиа."
+msgstr "Бөлім келесі қадамдарда толтырылады: контент, өтінімдер, навигация, медиа."
 
 #: templates/backoffice/dashboard.html:13
 msgid "Здесь появятся разделы CMS."
@@ -2643,7 +2659,7 @@ msgstr "Байланыс"
 
 #: templates/backoffice/leads/detail.html:52
 #: templates/backoffice/settings/users/list.html:21
-#: templates/partials/modals/feedback.html:84
+#: templates/partials/modals/feedback.html:85
 msgid "Имя"
 msgstr "Аты"
 
@@ -2659,32 +2675,40 @@ msgstr "Модальді терезе тақырыбы"
 msgid "Источник (origin)"
 msgstr "Дереккөз (origin)"
 
-#: templates/backoffice/leads/detail.html:61
+#: templates/backoffice/leads/detail.html:58
+msgid "Доп. от пользователя"
+msgstr ""
+
+#: templates/backoffice/leads/detail.html:59
+msgid "UTM-метки"
+msgstr ""
+
+#: templates/backoffice/leads/detail.html:63
 msgid "Аудит"
 msgstr "Аудит"
 
-#: templates/backoffice/leads/detail.html:67
+#: templates/backoffice/leads/detail.html:69
 #: templates/backoffice/leads/list.html:65
 msgid "Создана"
 msgstr "Құрылды"
 
-#: templates/backoffice/leads/detail.html:68
+#: templates/backoffice/leads/detail.html:70
 msgid "Обновлена"
 msgstr "Жаңартылды"
 
-#: templates/backoffice/leads/detail.html:69
+#: templates/backoffice/leads/detail.html:71
 msgid "Согласие"
 msgstr "Келісім"
 
-#: templates/backoffice/leads/detail.html:78
+#: templates/backoffice/leads/detail.html:80
 msgid "Обработка"
 msgstr "Өңдеу"
 
-#: templates/backoffice/leads/detail.html:100
+#: templates/backoffice/leads/detail.html:102
 msgid "Заметка менеджера"
 msgstr "Менеджер жазбасы"
 
-#: templates/backoffice/leads/detail.html:101
+#: templates/backoffice/leads/detail.html:103
 msgid "Что по звонку, договорённости, причина отказа."
 msgstr "Қоңырау нәтижесі, келісімдер, бас тарту себебі."
 
@@ -2708,20 +2732,20 @@ msgstr "Аймақ · Қала"
 msgid "Источник"
 msgstr "Дереккөз"
 
-#: templates/backoffice/leads/list.html:114
+#: templates/backoffice/leads/list.html:116
 msgid "Пагинация"
 msgstr "Беттеу"
 
-#: templates/backoffice/leads/list.html:116
+#: templates/backoffice/leads/list.html:118
 #, python-format
 msgid "Стр. %(cur)s из %(total)s · всего %(count)s"
 msgstr "%(total)s ішінен %(cur)s-бет · барлығы %(count)s"
 
-#: templates/backoffice/leads/list.html:134
+#: templates/backoffice/leads/list.html:136
 msgid "По выбранным фильтрам заявок не найдено."
 msgstr "Таңдалған сүзгілер бойынша өтінімдер табылмады."
 
-#: templates/backoffice/leads/list.html:137
+#: templates/backoffice/leads/list.html:139
 msgid "Заявок пока нет."
 msgstr "Өтінімдер әзірге жоқ."
 
@@ -2755,13 +2779,8 @@ msgid "Новый регион"
 msgstr "Жаңа аймақ"
 
 #: templates/backoffice/settings/regions/create.html:11
-msgid ""
-"Slug станет частью URL: `/<lang>/<slug>/...`. После создания перейдёте на "
-"редактирование — там зададите переводы (KK/EN) и флаг is_default."
-msgstr ""
-"Slug URL-дің бір бөлігі болады: `/<lang>/<slug>/...`. Жасап болған соң, "
-"редакциялауға өтесіз — сол жерде аудармаларды (KK/EN) және is_default "
-"жалаушасын белгілейсіз."
+msgid "Slug станет частью URL: `/<lang>/<slug>/...`. После создания перейдёте на редактирование — там зададите переводы (KK/EN) и флаг is_default."
+msgstr "Slug URL-дің бір бөлігі болады: `/<lang>/<slug>/...`. Жасап болған соң, редакциялауға өтесіз — сол жерде аудармаларды (KK/EN) және is_default жалаушасын белгілейсіз."
 
 #: templates/backoffice/settings/regions/create.html:31
 #: templates/backoffice/settings/regions/edit.html:65
@@ -2782,22 +2801,13 @@ msgid "Регион «%(name)s» (%(slug)s)"
 msgstr "«%(name)s» аймағы (%(slug)s)"
 
 #: templates/backoffice/settings/regions/edit.html:13
-msgid ""
-"Изменение slug ломает существующие URL. Деактивация скрывает регион в "
-"переключателе и `/<lang>/<slug>/` → 404."
-msgstr ""
-"Slug-ты өзгерту бұрыннан бар URL-дерді бұзады. Белсенділігін өшіру аймақты "
-"ауыстырып-қосқышта жасырады және `/<lang>/<slug>/` → 404 қатесіне әкеледі."
+msgid "Изменение slug ломает существующие URL. Деактивация скрывает регион в переключателе и `/<lang>/<slug>/` → 404."
+msgstr "Slug-ты өзгерту бұрыннан бар URL-дерді бұзады. Белсенділігін өшіру аймақты ауыстырып-қосқышта жасырады және `/<lang>/<slug>/` → 404 қатесіне әкеледі."
 
 #: templates/backoffice/settings/regions/edit.html:17
 #, python-format
-msgid ""
-"Удалить регион «%(name)s»? Каскадно удалится весь его контент (HomePage, "
-"BlogPost, Контакты и т.п.). Это нельзя отменить!"
-msgstr ""
-"«%(name)s» аймағын жою керек пе? Оның барлық мазмұны (HomePage, BlogPost, "
-"Контактілер, т.б.) каскадты түрде жойылады. Бұл әрекетті болдырмау мүмкін "
-"емес!"
+msgid "Удалить регион «%(name)s»? Каскадно удалится весь его контент (HomePage, BlogPost, Контакты и т.п.). Это нельзя отменить!"
+msgstr "«%(name)s» аймағын жою керек пе? Оның барлық мазмұны (HomePage, BlogPost, Контактілер, т.б.) каскадты түрде жойылады. Бұл әрекетті болдырмау мүмкін емес!"
 
 #: templates/backoffice/settings/regions/edit.html:22
 msgid "Удалить регион"
@@ -2814,31 +2824,20 @@ msgid "По умолчанию"
 msgstr "Әдепкі"
 
 #: templates/backoffice/settings/regions/edit.html:61
-msgid ""
-"корневой URL ведёт сюда; пользователи без выбора региона попадают сюда. "
-"Можно поставить только одному."
-msgstr ""
-"Түпкі URL осы жерге бағыттайды; аймақты таңдамаған пайдаланушылар осы жерге "
-"кіреді. Тек біреуіне ғана қоюға болады."
+msgid "корневой URL ведёт сюда; пользователи без выбора региона попадают сюда. Можно поставить только одному."
+msgstr "Түпкі URL осы жерге бағыттайды; аймақты таңдамаған пайдаланушылар осы жерге кіреді. Тек біреуіне ғана қоюға болады."
 
 #: templates/backoffice/settings/regions/edit.html:65
 msgid "URL `/<lang>/<slug>/` доступен публично; в переключателе показывается."
-msgstr ""
-"`/<lang>/<slug>/` URL мекенжайы көпшілікке қолжетімді; ауыстырып-қосқышта "
-"көрсетіледі."
+msgstr "`/<lang>/<slug>/` URL мекенжайы көпшілікке қолжетімді; ауыстырып-қосқышта көрсетіледі."
 
 #: templates/backoffice/settings/regions/list.html:8
 msgid "Регионы"
 msgstr "Аймақтар"
 
 #: templates/backoffice/settings/regions/list.html:9
-msgid ""
-"Справочник филиалов школы. Slug — сегмент URL `/<lang>/<slug>/`. Один регион "
-"по умолчанию (используется при корневом URL и для пользователей без выбора)."
-msgstr ""
-"Мектеп филиалдарының анықтамалығы. Slug — `/<lang>/<slug>/` URL сегменті. "
-"Бір аймақ әдепкі болып саналады (түпкі URL үшін және аймақты таңдамаған "
-"пайдаланушылар үшін қолданылады)."
+msgid "Справочник филиалов школы. Slug — сегмент URL `/<lang>/<slug>/`. Один регион по умолчанию (используется при корневом URL и для пользователей без выбора)."
+msgstr "Мектеп филиалдарының анықтамалығы. Slug — `/<lang>/<slug>/` URL сегменті. Бір аймақ әдепкі болып саналады (түпкі URL үшін және аймақты таңдамаған пайдаланушылар үшін қолданылады)."
 
 #: templates/backoffice/settings/regions/list.html:22
 msgid "Состояние"
@@ -2867,12 +2866,8 @@ msgid "Новый пользователь"
 msgstr "Жаңа пайдаланушы"
 
 #: templates/backoffice/settings/users/create.html:11
-msgid ""
-"Менеджеру укажи manager_region — он будет видеть только свой регион. "
-"Суперадмин видит всё, регион не нужен."
-msgstr ""
-"Менеджерге manager_region көрсетіңіз — ол тек өз аймағын ғана көреді. "
-"Суперәкімші бәрін көреді, оған аймақ қажет емес."
+msgid "Менеджеру укажи manager_region — он будет видеть только свой регион. Суперадмин видит всё, регион не нужен."
+msgstr "Менеджерге manager_region көрсетіңіз — ол тек өз аймағын ғана көреді. Суперәкімші бәрін көреді, оған аймақ қажет емес."
 
 #: templates/backoffice/settings/users/create.html:24
 #: templates/backoffice/settings/users/edit.html:53
@@ -2887,8 +2882,7 @@ msgstr "Рөлі мен рұқсаты"
 #: templates/backoffice/settings/users/create.html:68
 #: templates/backoffice/settings/users/edit.html:88
 msgid "если снять, пользователь не сможет войти даже с правильным паролем"
-msgstr ""
-"белгіні алып тастасаңыз, пайдаланушы дұрыс құпия сөзбен де кіре алмайды"
+msgstr "белгіні алып тастасаңыз, пайдаланушы дұрыс құпия сөзбен де кіре алмайды"
 
 #: templates/backoffice/settings/users/edit.html:15
 #, python-format
@@ -2902,17 +2896,11 @@ msgstr "Ешқашан кірмеген."
 #: templates/backoffice/settings/users/edit.html:24
 #, python-format
 msgid "Удалить пользователя «%(name)s»? Действие нельзя отменить."
-msgstr ""
-"«%(name)s» пайдаланушысын жою керек пе? Бұл әрекетті болдырмау мүмкін емес."
+msgstr "«%(name)s» пайдаланушысын жою керек пе? Бұл әрекетті болдырмау мүмкін емес."
 
 #: templates/backoffice/settings/users/edit.html:38
-msgid ""
-"Это ваш собственный аккаунт. Роль и флаг «Активен» нельзя изменить — защита "
-"от самоблокировки. Чтобы понизить себя, попросите другого суперадмина."
-msgstr ""
-"Бұл сіздің жеке аккаунтыңыз. Рөлі мен «Белсенді» жалаушасын өзгерту мүмкін "
-"емес — бұл өзін-өзі бұғаттаудан қорғаныс. Өз рөліңізді төмендету үшін басқа "
-"суперадминнен сұраңыз."
+msgid "Это ваш собственный аккаунт. Роль и флаг «Активен» нельзя изменить — защита от самоблокировки. Чтобы понизить себя, попросите другого суперадмина."
+msgstr "Бұл сіздің жеке аккаунтыңыз. Рөлі мен «Белсенді» жалаушасын өзгерту мүмкін емес — бұл өзін-өзі бұғаттаудан қорғаныс. Өз рөліңізді төмендету үшін басқа суперадминнен сұраңыз."
 
 #: templates/backoffice/settings/users/edit.html:102
 msgid "Смена пароля"
@@ -2927,13 +2915,8 @@ msgid "Пользователи"
 msgstr "Пайдаланушылар"
 
 #: templates/backoffice/settings/users/list.html:9
-msgid ""
-"Аккаунты backoffice: суперадмины (видят всё) и менеджеры (manager_region → "
-"видят только свой регион). Обычные посетители сайта здесь не показываются."
-msgstr ""
-"Backoffice аккаунттары: суперадминдер (бәрін көреді) және менеджерлер "
-"(manager_region → тек өз аймағын көреді). Сайттың қарапайым келушілері мұнда "
-"көрсетілмейді."
+msgid "Аккаунты backoffice: суперадмины (видят всё) и менеджеры (manager_region → видят только свой регион). Обычные посетители сайта здесь не показываются."
+msgstr "Backoffice аккаунттары: суперадминдер (бәрін көреді) және менеджерлер (manager_region → тек өз аймағын көреді). Сайттың қарапайым келушілері мұнда көрсетілмейді."
 
 #: templates/backoffice/settings/users/list.html:22
 msgid "Email"
@@ -2985,12 +2968,8 @@ msgid "Новая секция меню"
 msgstr "Мәзірдің жаңа бөлімі"
 
 #: templates/backoffice/site/menu/create.html:11
-msgid ""
-"Создайте секцию с slug (латиница, технический id) и заголовком на русском. "
-"Переводы и порядок зададите на странице редактирования."
-msgstr ""
-"Slug (латын әріптері, техникалық id) және орыс тіліндегі тақырыбы бар бөлім "
-"жасаңыз. Аудармалар мен реттілікті өңдеу бетінде белгілейсіз."
+msgid "Создайте секцию с slug (латиница, технический id) и заголовком на русском. Переводы и порядок зададите на странице редактирования."
+msgstr "Slug (латын әріптері, техникалық id) және орыс тіліндегі тақырыбы бар бөлім жасаңыз. Аудармалар мен реттілікті өңдеу бетінде белгілейсіз."
 
 #: templates/backoffice/site/menu/edit.html:12
 #, python-format
@@ -3004,9 +2983,7 @@ msgstr "Бөлім тақырыбы, көрсетілу реті және тар
 #: templates/backoffice/site/menu/edit.html:17
 #, python-format
 msgid "Удалить секцию «%(label)s»? Каскадно удалятся все %(count)s пункт(ов)."
-msgstr ""
-"«%(label)s» бөлімін жою керек пе? Барлық %(count)s тармақ каскадты түрде "
-"жойылады."
+msgstr "«%(label)s» бөлімін жою керек пе? Барлық %(count)s тармақ каскадты түрде жойылады."
 
 #: templates/backoffice/site/menu/edit.html:21
 msgid "Удалить секцию"
@@ -3021,14 +2998,8 @@ msgid "Пункты навигации"
 msgstr "Навигация тармақтары"
 
 #: templates/backoffice/site/menu/edit.html:63
-msgid ""
-"Каждый пункт — звено навигации. Перетаскивай за ≡ слева, чтобы изменить "
-"порядок (сохранится при «Сохранить» внизу). Клик по строке — раскрыть/"
-"свернуть детали."
-msgstr ""
-"Әрбір тармақ — навигация буыны. Ретін өзгерту үшін сол жақтағы ≡ белгісінен "
-"сүйреңіз (төмендегі «Сақтау» батырмасын басқанда сақталады). Жолды басу — "
-"мәліметтерді ашу/жабу."
+msgid "Каждый пункт — звено навигации. Перетаскивай за ≡ слева, чтобы изменить порядок (сохранится при «Сохранить» внизу). Клик по строке — раскрыть/свернуть детали."
+msgstr "Әрбір тармақ — навигация буыны. Ретін өзгерту үшін сол жақтағы ≡ белгісінен сүйреңіз (төмендегі «Сақтау» батырмасын басқанда сақталады). Жолды басу — мәліметтерді ашу/жабу."
 
 #: templates/backoffice/site/menu/edit.html:88
 msgid "Добавить пункт"
@@ -3040,9 +3011,7 @@ msgstr "Мәзір"
 
 #: templates/backoffice/site/menu/list.html:9
 msgid "Секции мегаменю и пункты навигации. Структура общая для всех регионов."
-msgstr ""
-"Мегамәзір бөлімдері мен навигация тармақтары. Құрылым барлық аймақтар үшін "
-"ортақ."
+msgstr "Мегамәзір бөлімдері мен навигация тармақтары. Құрылым барлық аймақтар үшін ортақ."
 
 #: templates/backoffice/site/menu/list.html:11
 msgid "Новая секция"
@@ -3062,17 +3031,12 @@ msgstr "тармақ."
 
 #: templates/backoffice/site/menu/list.html:67
 msgid "Пока нет секций. Создайте первую — например «main» для главного меню."
-msgstr ""
-"Әзірге бөлімдер жоқ. Біріншісін жасаңыз — мысалы, негізгі мәзір үшін «main»."
+msgstr "Әзірге бөлімдер жоқ. Біріншісін жасаңыз — мысалы, негізгі мәзір үшін «main»."
 
 #: templates/base.html:10
 #, python-format
-msgid ""
-"Space School — международная школа Cambridge Assessment International "
-"Education. %(cities)s."
-msgstr ""
-"Space School — Cambridge Assessment International Education халықаралық "
-"мектебі. %(cities)s."
+msgid "Space School — международная школа Cambridge Assessment International Education. %(cities)s."
+msgstr "Space School — Cambridge Assessment International Education халықаралық мектебі. %(cities)s."
 
 #: templates/base.html:46 templates/base.html:54
 msgid "Space School"
@@ -3103,11 +3067,8 @@ msgid "Похожие публикации"
 msgstr "Ұқсас жарияланымдар"
 
 #: templates/blog/list.html:5
-msgid ""
-"Новости и статьи Space School: школьная жизнь, спорт, достижения и события."
-msgstr ""
-"Space School жаңалықтары мен мақалалары: мектеп өмірі, спорт, жетістіктер "
-"мен оқиғалар."
+msgid "Новости и статьи Space School: школьная жизнь, спорт, достижения и события."
+msgstr "Space School жаңалықтары мен мақалалары: мектеп өмірі, спорт, жетістіктер мен оқиғалар."
 
 #: templates/blog/list.html:34
 #, python-format
@@ -3119,7 +3080,7 @@ msgid "Сбросить"
 msgstr "Тазалау"
 
 #: templates/blog/list.html:43 templates/gallery/list.html:50
-#: templates/team/list.html:43
+#: templates/olympiads/list.html:34 templates/team/list.html:43
 msgid "Все"
 msgstr "Барлығы"
 
@@ -3143,20 +3104,10 @@ msgstr "Тіркелу"
 #: templates/eventlandings/_cta_buttons.html:22
 #: templates/eventlandings/_cta_buttons.html:23
 #: templates/partials/feedback_section.html:52
-#: templates/partials/modals/feedback.html:23
-#: templates/partials/modals/feedback.html:75
+#: templates/partials/modals/feedback.html:24
+#: templates/partials/modals/feedback.html:76
 msgid "Получить консультацию"
 msgstr "Кеңес алу"
-
-#: templates/eventlandings/_date_card.html:13
-#: templates/programs/detail.html:530
-msgid "Стоимость"
-msgstr "Бағасы"
-
-#: templates/eventlandings/_date_card.html:14
-#: templates/eventlandings/_event_card.html:15
-msgid "Бесплатно"
-msgstr "Тегін"
 
 #: templates/eventlandings/_photo_placeholder.html:2
 #: templates/eventlandings/_photo_placeholder.html:7
@@ -3167,11 +3118,6 @@ msgstr "Тегін"
 #: templates/team/list.html:74
 msgid "Нет фото"
 msgstr "Фото жоқ"
-
-#: templates/eventlandings/_program_row.html:6
-#, python-format
-msgid "%(n)s мин"
-msgstr "%(n)s мин"
 
 #: templates/eventlandings/_upcoming.html:7
 msgid "Ближайшие события"
@@ -3190,10 +3136,6 @@ msgstr "Келген барлық адамға рахмет."
 msgid "Ближайшие события школы ниже."
 msgstr "Мектептің алдағы іс-шаралары төменде."
 
-#: templates/eventlandings/detail.html:97
-msgid "Для кого"
-msgstr "Кімге арналған"
-
 #: templates/eventlandings/detail.html:118
 msgid "Цель"
 msgstr "Мақсаты"
@@ -3211,15 +3153,6 @@ msgid "%(n)s блок"
 msgid_plural "%(n)s блоков"
 msgstr[0] "%(n)s блок"
 msgstr[1] "%(n)s блок"
-
-#: templates/eventlandings/detail.html:156
-msgid "Материалы участника"
-msgstr "Қатысушы материалдары"
-
-#: templates/eventlandings/detail.html:182
-#: templates/eventlandings/detail.html:184
-msgid "Ведущие"
-msgstr "Жүргізушілер"
 
 #: templates/eventlandings/detail.html:217
 msgid "Ведущий будет объявлен"
@@ -3245,12 +3178,7 @@ msgstr "Мектеп"
 msgid "Участие бесплатное"
 msgstr "Қатысу тегін"
 
-#: templates/events/detail.html:24 templates/events/list.html:4
-#: templates/events/list.html:21 templates/events/list.html:29
-msgid "Мероприятия"
-msgstr "Іс-шаралар"
-
-#: templates/events/detail.html:142
+#: templates/events/detail.html:144
 msgid "Другие мероприятия"
 msgstr "Басқа іс-шаралар"
 
@@ -3267,16 +3195,127 @@ msgid "Пока нет анонсов мероприятий."
 msgstr "Әзірге іс-шаралар туралы хабарландырулар жоқ."
 
 #: templates/gallery/list.html:5
-msgid ""
-"Фотохроника жизни школы: учебные будни, достижения, мероприятия и "
-"робототехника."
-msgstr ""
-"Мектеп өмірінің фотохроникасы: оқу күндері, жетістіктер, іс-шаралар мен "
-"робототехника."
+msgid "Фотохроника жизни школы: учебные будни, достижения, мероприятия и робототехника."
+msgstr "Мектеп өмірінің фотохроникасы: оқу күндері, жетістіктер, іс-шаралар мен робототехника."
 
 #: templates/gallery/list.html:83
 msgid "Пока нет фото в этой категории."
 msgstr "Бұл санатта әзірге фотосуреттер жоқ."
+
+#: templates/olympiads/_month.html:5
+msgid "Сейчас"
+msgstr "Қазір"
+
+#: templates/olympiads/_month.html:19
+msgid "Дата уточняется"
+msgstr "Күні нақтыланады"
+
+#: templates/olympiads/_month.html:42
+msgid "Ученик"
+msgstr "Оқушы"
+
+#: templates/olympiads/_month.html:42
+msgid "Класс"
+msgstr "Сынып"
+
+#: templates/olympiads/_month.html:42
+msgid "Предмет"
+msgstr "Пән"
+
+#: templates/olympiads/_month.html:42
+msgid "Наставник"
+msgstr "Жетекші"
+
+#: templates/olympiads/_month.html:55
+#, python-format
+msgid "Показать все %(n)s"
+msgstr "Барлығын көрсету (%(n)s)"
+
+#: templates/olympiads/_month.html:56
+msgid "Свернуть"
+msgstr "Жасыру"
+
+#: templates/olympiads/_news_link.html:1
+msgid "Читать новость"
+msgstr "Жаңалықты оқу"
+
+#: templates/olympiads/_news_results.html:3
+msgid "Результаты олимпиады"
+msgstr "Олимпиада нәтижелері"
+
+#: templates/olympiads/_news_results.html:25
+msgid "Все результаты — в календаре олимпиад"
+msgstr "Барлық нәтижелер — олимпиадалар күнтізбесінде"
+
+#: templates/olympiads/_result_row.html:7
+msgid "Наставник:"
+msgstr "Жетекші:"
+
+#: templates/olympiads/list.html:4 templates/olympiads/list.html:20
+#: templates/olympiads/list.html:26
+msgid "Олимпиады и конкурсы"
+msgstr "Олимпиадалар мен байқаулар"
+
+#: templates/olympiads/list.html:5
+#, python-format
+msgid "Календарь олимпиад и конкурсов %(years)s учебного года и результаты учеников Space School."
+msgstr "%(years)s оқу жылының олимпиадалар мен байқаулар күнтізбесі және Space School оқушыларының нәтижелері."
+
+#: templates/olympiads/list.html:27
+#, python-format
+msgid "Календарь %(years)s учебного года"
+msgstr "%(years)s оқу жылының күнтізбесі"
+
+#: templates/olympiads/list.html:33
+msgid "Фильтр"
+msgstr "Сүзгі"
+
+#: templates/olympiads/list.html:35
+msgid "Участвует Space School"
+msgstr "Space School қатысады"
+
+#: templates/olympiads/list.html:39
+msgid "Месяц"
+msgstr "Ай"
+
+#: templates/olympiads/list.html:40
+msgid "Все месяцы"
+msgstr "Барлық айлар"
+
+#: templates/olympiads/list.html:43
+msgid "Уровень"
+msgstr "Деңгей"
+
+#: templates/olympiads/list.html:44
+msgid "Все уровни"
+msgstr "Барлық деңгейлер"
+
+#: templates/olympiads/list.html:56
+msgid "Прошедшие месяцы"
+msgstr "Өткен айлар"
+
+#: templates/olympiads/list.html:65
+msgid "Ничего не найдено"
+msgstr "Ештеңе табылмады"
+
+#: templates/olympiads/list.html:66
+msgid "Под выбранные фильтры не попала ни одна олимпиада."
+msgstr "Таңдалған сүзгілерге сәйкес олимпиада жоқ."
+
+#: templates/olympiads/list.html:73
+#, python-format
+msgid "Календарь олимпиад для %(city)s готовится"
+msgstr "%(city)s қаласына арналған олимпиадалар күнтізбесі дайындалуда"
+
+#: templates/olympiads/list.html:74
+#, python-format
+msgid "Олимпиады и результаты учеников Space School в %(city)s появятся здесь позже."
+msgstr "%(city)s қаласындағы Space School оқушыларының олимпиадалары мен нәтижелері кейінірек осында пайда болады."
+
+#: templates/olympiads/list.html:77
+#, python-format
+msgid "Календарь олимпиад — %(city)s"
+msgstr "Олимпиадалар күнтізбесі — %(city)s"
 
 #: templates/pages/home.html:119
 msgid "Знакомство со Space School"
@@ -3358,55 +3397,53 @@ msgstr "Жария оферта"
 msgid "Язык"
 msgstr "Тіл"
 
-#: templates/partials/modals/feedback.html:21
+#: templates/partials/modals/feedback.html:22
 msgid "Перезвоним в течение 2 часов и ответим на все вопросы о поступлении"
-msgstr ""
-"2 сағат ішінде қоңырау шалып, қабылдау туралы барлық сұрағыңызға жауап "
-"береміз"
+msgstr "2 сағат ішінде қоңырау шалып, қабылдау туралы барлық сұрағыңызға жауап береміз"
 
-#: templates/partials/modals/feedback.html:21
-msgid "Перезвоним вам в течение 2 часов"
-msgstr "2 сағат ішінде сізге хабарласамыз"
-
-#: templates/partials/modals/feedback.html:89
+#: templates/partials/modals/feedback.html:90
 msgid "Ваше имя"
 msgstr "Атыңыз"
 
-#: templates/partials/modals/feedback.html:111
+#: templates/partials/modals/feedback.html:112
 msgid "Город"
 msgstr "Қала"
 
-#: templates/partials/modals/feedback.html:118
+#: templates/partials/modals/feedback.html:119
 msgid "Выберите город"
 msgstr "Қаланы таңдаңыз"
 
-#: templates/partials/modals/feedback.html:152
+#: templates/partials/modals/feedback.html:153
 msgid "Я родитель ученика Space School"
 msgstr "Мен Space School оқушысының ата-анасымын"
 
-#: templates/partials/modals/feedback.html:158
+#: templates/partials/modals/feedback.html:159
 msgid "Отправляем…"
 msgstr "Жіберілуде…"
 
-#: templates/partials/modals/feedback.html:158
+#: templates/partials/modals/feedback.html:159
 msgid "Отправить"
 msgstr "Жіберу"
 
-#: templates/partials/modals/feedback.html:162
+#: templates/partials/modals/feedback.html:163
 msgid "Не удалось отправить. Попробуйте ещё раз или позвоните нам."
 msgstr "Жіберілмеді. Қайталап көріңіз немесе бізге хабарласыңыз."
 
-#: templates/partials/modals/feedback.html:167
+#: templates/partials/modals/feedback.html:168
 msgid "Нажимая кнопку, вы соглашаетесь на обработку"
 msgstr "Түймені басу арқылы сіз өңдеуге келісесіз"
 
-#: templates/partials/modals/feedback.html:170
+#: templates/partials/modals/feedback.html:171
 msgid "персональных данных"
 msgstr "дербес деректерді"
 
-#: templates/partials/modals/feedback.html:176
+#: templates/partials/modals/feedback.html:177
 msgid "Заявка принята!"
 msgstr "Өтініш қабылданды!"
+
+#: templates/partials/modals/feedback.html:178
+msgid "Перезвоним вам в течение 2 часов"
+msgstr "2 сағат ішінде сізге хабарласамыз"
 
 #: templates/programs/detail.html:287
 msgid "Оставить заявку"
@@ -3417,25 +3454,16 @@ msgid "Алихан Сейткали"
 msgstr "Алихан Сейткали"
 
 #: templates/programs/detail.html:434
-msgid ""
-"Настоящий сертификат подтверждает успешное завершение обучения по программе "
-"Space School · Cambridge International Education с международной языковой "
-"подготовкой."
-msgstr ""
-"Осы сертификат Space School · Cambridge International Education бағдарламасы "
-"бойынша оқуды халықаралық тілдік дайындықпен сәтті аяқтағаныңызды растайды."
+msgid "Настоящий сертификат подтверждает успешное завершение обучения по программе Space School · Cambridge International Education с международной языковой подготовкой."
+msgstr "Осы сертификат Space School · Cambridge International Education бағдарламасы бойынша оқуды халықаралық тілдік дайындықпен сәтті аяқтағаныңызды растайды."
 
 #: templates/team/detail.html:83
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
 #: templates/team/list.html:5
-msgid ""
-"Команда профессионалов Space School: основатели, академический штаб и "
-"наставники, которые ведут наших учеников."
-msgstr ""
-"Space School кәсіби командасы: негізін қалаушылар, академиялық штаб және "
-"оқушыларымызды жетекшілікке алатын ұстаздар."
+msgid "Команда профессионалов Space School: основатели, академический штаб и наставники, которые ведут наших учеников."
+msgstr "Space School кәсіби командасы: негізін қалаушылар, академиялық штаб және оқушыларымызды жетекшілікке алатын ұстаздар."
 
 #: templates/team/list.html:31
 msgid "Подход и забота"
@@ -3446,12 +3474,8 @@ msgid "Команда профессионалов, которая заботи�
 msgstr "Балаңыздың дамуына қамқорлық жасайтын кәсіби команда"
 
 #: templates/team/list.html:35
-msgid ""
-"Каждый педагог — практик с опытом в международных школах и университетах. Мы "
-"отвечаем за развитие каждого ученика."
-msgstr ""
-"Әрбір ұстаз — халықаралық мектептер мен университеттерде тәжірибесі бар "
-"маман. Біз әр оқушының дамуы үшін жауаптымыз."
+msgid "Каждый педагог — практик с опытом в международных школах и университетах. Мы отвечаем за развитие каждого ученика."
+msgstr "Әрбір ұстаз — халықаралық мектептер мен университеттерде тәжірибесі бар маман. Біз әр оқушының дамуы үшін жауаптымыз."
 
 #: templates/team/list.html:60
 #, python-format

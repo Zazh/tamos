@@ -284,3 +284,31 @@ class OlympiadListPageTests(TestCase):
             OlympiadResult.objects.create(olympiad=extra, student='Иван И.',
                                           award=OlympiadResult.Award.PLACE_1)
         self.assertEqual(count(), before)
+
+
+class NavigationTests(TestCase):
+    """OL-06: «Олимпиады и конкурсы» — первый пункт «Жизни школы» (navigation/0012)."""
+
+    def first_item(self):
+        from navigation.models import NavItem
+        return (NavItem.objects.filter(section__slug='school-life', is_published=True)
+                .order_by('order', 'pk').first())
+
+    def test_first_in_school_life(self):
+        self.assertEqual(self.first_item().slug, 'olympiads')
+        with at(TODAY):
+            html = self.client.get('/ru/astana/').content.decode()
+        self.assertLess(html.index('href="/ru/astana/olympiads/"'), html.index('href="/ru/astana/events/"'))
+
+    def test_kk_label(self):
+        with at(TODAY):
+            html = self.client.get('/kk/astana/').content.decode()
+        self.assertIn('Олимпиадалар мен байқаулар', html)
+
+    def test_migration_keeps_first_when_order_shifted(self):
+        from navigation.models import NavItem
+        NavItem.objects.filter(slug='events').update(order=0)
+        migration = importlib.import_module('navigation.migrations.0012_add_olympiads_nav')
+        migration.add_item(apps, None)
+        self.assertEqual(self.first_item().slug, 'olympiads')
+        self.assertEqual(NavItem.objects.get(slug='events').order, 1)

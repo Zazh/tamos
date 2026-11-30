@@ -7,7 +7,7 @@ from django.utils.translation import override
 from regions.models import Region
 
 # Pages exposed in sitemap.xml. Add new public pages here.
-SEO_PAGES = ['pages:home', 'pages:contacts', 'gallery:list', 'events:list']
+SEO_PAGES = ['pages:home', 'pages:contacts', 'gallery:list', 'events:list', 'olympiads:list']
 
 
 def root_redirect(request):
