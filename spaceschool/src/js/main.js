@@ -18,6 +18,7 @@ import { registerBackofficeBlogTags } from "./backoffice-blog-tags.js";
 import { registerBackofficeTeam } from "./backoffice-team.js";
 import { registerHeroVideo } from "./hero-video.js";
 import { registerAmbientVideo } from "./ambient-video.js";
+import { registerOlympiads } from "./olympiads.js";
 
 Alpine.plugin(collapse);
 registerStarfield(Alpine);
@@ -33,6 +34,7 @@ registerBackofficeBlogTags(Alpine);
 registerBackofficeTeam(Alpine);
 registerHeroVideo(Alpine);
 registerAmbientVideo(Alpine);
+registerOlympiads(Alpine);
 Alpine.data("boMapPreview", boMapPreview);
 
 

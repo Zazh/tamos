@@ -1,0 +1,456 @@
+/* Раздел «Олимпиады и конкурсы»: календарь по месяцам + итоги учеников.
+   Макет — memory/backlog/olympiads/block-1-mockup/mockup.html (утверждён 2026-11-30).
+   Шаблоны — templates/olympiads/{list,_month,_result_row,_news_results}.html,
+   прототип — pages/olympiads.html. Чипы фильтра и кнопки — из кита (.btn-filter,
+   .btn-load-more), бейджи — .badge. */
+@layer components {
+  .olympiad-lead {
+    margin-top: 0.75rem;
+    max-width: 820px;
+    color: --alpha(var(--color-black) / 60%);
+  }
+
+  /* -- Фильтры ------------------------------------------------ */
+
+  .olympiad-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-gray-200);
+
+    @variant md {
+      margin-top: 2rem;
+    }
+  }
+
+  .olympiad-filters__selects {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+
+    @variant md {
+      width: auto;
+    }
+  }
+
+  /* Выпадающий фильтр — нативный select в облике .btn-filter; выбранный — как активный чип. */
+  .olympiad-select {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    color: var(--color-black);
+    padding: 0.75rem 2.5rem 0.75rem 1rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 0.75rem;
+    background: var(--color-white)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23000F21' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      no-repeat right 0.875rem center;
+    appearance: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    @variant hover {
+      border-color: var(--color-black);
+    }
+
+    @variant md {
+      flex: none;
+    }
+  }
+
+  .olympiad-select.is-set {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+
+  /* -- Месяцы ------------------------------------------------- */
+
+  .olympiad-past-label {
+    margin-top: 3rem;
+    text-transform: uppercase;
+  }
+
+  .olympiad-month {
+    margin-top: 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .olympiad-month__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .olympiad-month__title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-tight);
+
+    @variant md {
+      font-size: var(--text-2xl);
+    }
+  }
+
+  .olympiad-month.is-past .olympiad-month__title {
+    color: --alpha(var(--color-black) / 60%);
+  }
+
+  .olympiad-month__count {
+    margin-left: auto;
+    font-size: var(--text-sm);
+    color: --alpha(var(--color-black) / 60%);
+    white-space: nowrap;
+  }
+
+  .olympiad-badge-now {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  /* Разделители — зазором 1px по серому фону: скрытые фильтром строки не дают двойных линий. */
+  .olympiad-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow: hidden;
+    background: var(--color-gray-300);
+    border: 1px solid var(--color-gray-300);
+    border-radius: 1rem;
+  }
+
+  /* -- Строка олимпиады --------------------------------------- */
+
+  .olympiad {
+    background: var(--color-white);
+    scroll-margin-top: 1rem;
+  }
+
+  .olympiad__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.875rem 1rem;
+
+    @variant md {
+      grid-template-columns: 6rem minmax(0, 1fr) 9.375rem;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem;
+    }
+  }
+
+  /* Дата: число или диапазон + месяц; без точной даты — иконка (на мобильном колонки нет). */
+  .olympiad__date {
+    display: flex;
+    gap: 0.25rem;
+    align-items: baseline;
+    margin-bottom: 0.25rem;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    color: var(--color-primary);
+
+    @variant md {
+      display: grid;
+      gap: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  .olympiad__date b {
+    white-space: nowrap;
+
+    @variant md {
+      font-size: var(--text-xl);
+    }
+  }
+
+  .olympiad__date small {
+    font-size: inherit;
+
+    @variant md {
+      font-size: var(--text-xs);
+      font-weight: var(--font-weight-medium);
+      color: --alpha(var(--color-black) / 60%);
+    }
+  }
+
+  .olympiad__date--none {
+    display: none;
+    color: var(--color-gray-300);
+
+    @variant md {
+      display: flex;
+    }
+
+    & svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .olympiad__title {
+    display: block;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.35;
+  }
+
+  .olympiad.has-results .olympiad__title {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .olympiad__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1rem;
+    margin-top: 0.375rem;
+    font-size: var(--text-sm);
+    color: --alpha(var(--color-black) / 60%);
+  }
+
+  .olympiad__level {
+    margin-top: 0.375rem;
+    font-size: var(--text-xs);
+    color: --alpha(var(--color-black) / 60%);
+
+    @variant md {
+      margin-top: 0;
+      font-size: var(--text-sm);
+      text-align: right;
+    }
+  }
+
+  /* Прошедшие месяцы: строки без итогов приглушены. */
+  .olympiad-month.is-past .olympiad:not(.has-results) :is(.olympiad__title, .olympiad__date b) {
+    color: --alpha(var(--color-black) / 60%);
+  }
+
+  .olympiad-news-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-brand);
+
+    @variant hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* -- Итоги -------------------------------------------------- */
+
+  .olympiad__body {
+    padding: 0 1rem 1rem;
+
+    @variant md {
+      padding: 0 1rem 1.25rem 8rem;
+    }
+  }
+
+  .olympiad__foot {
+    margin-top: 1rem;
+  }
+
+  .olympiad-results {
+    border-top: 1px solid var(--color-gray-200);
+  }
+
+  .olympiad-results__head,
+  .olympiad-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "student award"
+      "subject subject"
+      "mentor mentor";
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--color-gray-200);
+    font-size: var(--text-sm);
+
+    @variant md {
+      grid-template-columns: minmax(0, 1.1fr) 5rem minmax(0, 1.5fr) 8rem minmax(0, 1.5fr);
+      grid-template-areas: "student grade subject award mentor";
+      gap: 1rem;
+    }
+  }
+
+  .olympiad-results__head {
+    display: none;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    color: --alpha(var(--color-black) / 60%);
+
+    @variant md {
+      display: grid;
+      grid-template-areas: none;
+    }
+  }
+
+  .olympiad-result__student {
+    grid-area: student;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .olympiad-result__grade {
+    grid-area: grade;
+    display: none;
+
+    @variant md {
+      display: block;
+    }
+  }
+
+  .olympiad-result__grade-inline {
+    font-weight: var(--font-weight-medium);
+
+    @variant md {
+      display: none;
+    }
+  }
+
+  .olympiad-result__subject {
+    grid-area: subject;
+  }
+
+  .olympiad-result__award {
+    grid-area: award;
+    justify-self: end;
+
+    @variant md {
+      justify-self: start;
+    }
+  }
+
+  .olympiad-result__mentor {
+    grid-area: mentor;
+    color: --alpha(var(--color-black) / 60%);
+  }
+
+  .olympiad-result__mentor-label {
+    @variant md {
+      display: none;
+    }
+  }
+
+  /* Награды: I — золото, II — серебро, III — бронза, остальное — нейтрально. */
+  .olympiad-award--1 {
+    background: var(--color-gold);
+  }
+
+  .olympiad-award--2 {
+    background: var(--color-gray-300);
+  }
+
+  .olympiad-award--3 {
+    background: --alpha(var(--color-orange-500) / 28%);
+  }
+
+  .olympiad-award--4,
+  .olympiad-award--5,
+  .olympiad-award--6 {
+    background: var(--color-slate-100);
+  }
+
+  /* -- Блок «Результаты олимпиады» в новости (_news_results.html) -- */
+
+  .olympiad-news__label {
+    margin-top: 2.5rem;
+    text-transform: uppercase;
+  }
+
+  .olympiad-news__card {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 1rem;
+
+    @variant md {
+      padding: 1.5rem;
+    }
+  }
+
+  .olympiad-news__title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.3;
+  }
+
+  .olympiad-news__badges,
+  .olympiad-news__summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+
+  .olympiad-news__summary {
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .olympiad-badge-level {
+    background: var(--color-slate-100);
+    color: var(--color-black);
+  }
+
+  .olympiad-results--news {
+    margin-top: 1rem;
+
+    & .olympiad-result {
+      grid-template-areas:
+        "student award"
+        "subject subject";
+
+      @variant md {
+        grid-template-columns: minmax(0, 1.2fr) 5rem minmax(0, 1.5fr) 8rem;
+        grid-template-areas: "student grade subject award";
+      }
+    }
+  }
+
+  .olympiad-news__more {
+    margin-top: 1.25rem;
+  }
+
+  /* -- Пустые состояния --------------------------------------- */
+
+  .olympiad-empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    border: 1px dashed var(--color-gray-300);
+    border-radius: 1rem;
+
+    & p {
+      max-width: 520px;
+      color: --alpha(var(--color-black) / 60%);
+    }
+  }
+
+  /* Заголовок — тоже <p>: специфичность выше, чем у `.olympiad-empty p`. */
+  .olympiad-empty .olympiad-empty__title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-black);
+  }
+
+  .olympiad-empty__icon {
+    width: 3rem;
+    height: 3rem;
+    color: --alpha(var(--color-black) / 60%);
+  }
+}

@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     'blog',
     'events',
     'eventlandings',
+    'olympiads',
     'gallery',
     'team',
     'navigation',

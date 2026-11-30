@@ -113,6 +113,12 @@ from .content.eventlandings import (  # noqa: F401
     content_eventlandings_translate,
     content_eventlandings_seo,
 )
+from .content.olympiads import (  # noqa: F401
+    content_olympiads_list,
+    content_olympiads_create,
+    content_olympiads_edit,
+    content_olympiads_delete,
+)
 from .content.flatpages import (  # noqa: F401
     content_flatpages_list,
     content_flatpages_create,

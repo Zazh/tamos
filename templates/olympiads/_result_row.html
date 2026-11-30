@@ -1,0 +1,8 @@
+{% load i18n %}{# Строка итога (Р-5: ученик — только «Имя Ф.»). Общая для раздела и блока в новости; hidden — скрыта до «Показать все». #}
+<div class="olympiad-result"{% if hidden %} x-show="full"{% endif %}>
+  <span class="olympiad-result__student">{{ result.student }}{% if result.grade %}<span class="olympiad-result__grade-inline">, {% blocktrans with n=result.grade %}{{ n }} класс{% endblocktrans %}</span>{% endif %}</span>
+  <span class="olympiad-result__grade">{% if result.grade %}{% blocktrans with n=result.grade %}{{ n }} класс{% endblocktrans %}{% else %}—{% endif %}</span>
+  <span class="olympiad-result__subject">{{ result.subject }}</span>
+  <span class="olympiad-result__award"><span class="badge olympiad-award--{{ result.award }}">{{ result.get_award_display }}</span></span>
+  {% if not no_mentor %}<span class="olympiad-result__mentor">{% if result.mentor %}<span class="olympiad-result__mentor-label">{% trans 'Наставник:' %} </span>{{ result.mentor }}{% endif %}</span>{% endif %}
+</div>

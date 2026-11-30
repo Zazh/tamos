@@ -1,0 +1,66 @@
+{% load i18n region_tags %}
+<section class="olympiad-month{% if section.is_past %} is-past{% endif %}" id="m-{{ section.key }}" x-show="visibleIn($el)">
+  <div class="olympiad-month__head">
+    <h2 class="olympiad-month__title">{{ section.label }}</h2>
+    {% if section.is_current %}<span class="badge olympiad-badge-now">{% trans 'Сейчас' %}</span>{% endif %}
+    <span class="olympiad-month__count" x-text="countLabel($el.closest('section'))">{% blocktrans count n=section.olympiads|length %}{{ n }} событие{% plural %}{{ n }} событий{% endblocktrans %}</span>
+  </div>
+  <div class="olympiad-list">
+    {% for olympiad in section.olympiads %}
+      {% with results=olympiad.results_sorted news=olympiad.news %}
+      <article class="olympiad{% if results %} has-results{% endif %}" id="o-{{ olympiad.pk }}"
+               data-olympiad data-month="{{ section.key }}" data-level="{{ olympiad.level }}"
+               data-participates="{{ olympiad.participates|yesno:'1,0' }}" data-results="{{ results|yesno:'1,0' }}"
+               x-show="match($el)">
+        <div class="olympiad__head">
+          {% if olympiad.date_start %}
+            <span class="olympiad__date"><b>{{ olympiad.date_day_display }}</b><small>{{ olympiad.date_month_display }}</small></span>
+          {% else %}
+            <span class="olympiad__date olympiad__date--none" title="{% trans 'Дата уточняется' %}" aria-label="{% trans 'Дата уточняется' %}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+            </span>
+          {% endif %}
+          <span class="olympiad__main">
+            <span class="olympiad__title">{{ olympiad.title }}</span>
+            {% if not results %}
+              {% with status=olympiad.status %}
+              {% if olympiad.participates and status != 'past' or news.is_published %}
+                <span class="olympiad__meta">
+                  {% if olympiad.participates and status != 'past' %}<span>{{ status.label }}</span>{% endif %}
+                  {% if news.is_published %}{% include 'olympiads/_news_link.html' %}{% endif %}
+                </span>
+              {% endif %}
+              {% endwith %}
+            {% endif %}
+          </span>
+          <span class="olympiad__level">{{ olympiad.get_level_display }}</span>
+        </div>
+        {% if results %}
+          <div class="olympiad__body" x-data="{ full: false }">
+            <div class="olympiad-results">
+              <div class="olympiad-results__head" aria-hidden="true">
+                <span>{% trans 'Ученик' %}</span><span>{% trans 'Класс' %}</span><span>{% trans 'Предмет' %}</span><span>{% trans 'Результат' %}</span><span>{% trans 'Наставник' %}</span>
+              </div>
+              {% for result in results %}
+                {% if results|length > 12 and forloop.counter > 10 %}
+                  {% include 'olympiads/_result_row.html' with hidden=True %}
+                {% else %}
+                  {% include 'olympiads/_result_row.html' %}
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% if results|length > 12 %}
+              {# Без JS кнопка скрыта (x-cloak), а строки видны все. #}
+              <button type="button" class="btn btn-load-more mt-4" @click="full = !full" x-cloak>
+                <span x-show="!full">{% blocktrans with n=results|length %}Показать все {{ n }}{% endblocktrans %}</span>
+                <span x-show="full">{% trans 'Свернуть' %}</span>
+              </button>
+            {% endif %}
+            {% if news.is_published %}<div class="olympiad__foot">{% include 'olympiads/_news_link.html' %}</div>{% endif %}
+          </div>
+        {% endif %}
+      </article>
+      {% endwith %}
+    {% endfor %}
+  </div>
+</section>

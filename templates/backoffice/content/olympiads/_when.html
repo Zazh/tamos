@@ -1,0 +1,1 @@
+{% load i18n %}{% if olympiad.date_start %}{{ olympiad.date_display }}{% elif olympiad.month %}{{ olympiad.get_month_display }}{% else %}{% trans "В течение года" %}{% endif %}

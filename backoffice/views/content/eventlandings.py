@@ -41,6 +41,7 @@ from .._common import (
     append_to_gallery,
     apply_safe_reorder,
     auto_slug,
+    formset_errors,
     get_for_user_or_404,
     make_published_chips,
     make_readonly_step,
@@ -204,22 +205,6 @@ def _landing_formsets(landing, data=None):
     ]
 
 
-def _formset_errors(labelled_formsets):
-    """Ошибки formset'ов одним списком «Дни · строка 2 · Окончание: …» — для вывода
-    сверху формы (карточки могут быть свёрнуты)."""
-    out = []
-    for label, fs in labelled_formsets:
-        out.extend(f'{label}: {err}' for err in fs.non_form_errors())
-        for i, f in enumerate(fs.forms, start=1):
-            if f.is_bound and fs.can_delete and fs._should_delete_form(f):
-                continue  # удаляемая строка не валидируется (как в fs.is_valid())
-            for name, errs in f.errors.items():
-                field = f.fields.get(name)
-                field_label = f' · {field.label}' if field is not None else ''
-                out.extend(f'{label} · строка {i}{field_label}: {err}' for err in errs)
-    return out
-
-
 def _serialize_gallery_item(img):
     """Как serialize_gallery_image + orientation (бейдж слота в boGallery)."""
     return {**serialize_gallery_image(img, locale_bases=('alt_text',)), 'orientation': img.orientation}
@@ -272,7 +257,7 @@ def content_eventlandings_edit(request, pk):
             'day_fs': formsets[0][1],
             'material_fs': formsets[1][1],
             'tile_fs': formsets[2][1],
-            'formset_errors': _formset_errors(formsets),
+            'formset_errors': formset_errors(formsets),
             'translation_langs': TRANSLATION_LANGS,
             'steps_json': json.dumps(_landing_steps(landing)),
             'translatable_bases_json': json.dumps(list(EVENTLANDING_TRANSLATABLE)),
@@ -311,7 +296,7 @@ def content_eventlandings_day_edit(request, pk, dpk):
             'landing': landing,
             'day': day,
             'row_fs': row_fs,
-            'formset_errors': _formset_errors([('Программа', row_fs)]),
+            'formset_errors': formset_errors([('Программа', row_fs)]),
             'translation_langs': TRANSLATION_LANGS,
             'translate_url': reverse('backoffice:content_eventlandings_translate', kwargs={'pk': landing.pk}),
         },

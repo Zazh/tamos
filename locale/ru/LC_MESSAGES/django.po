@@ -10,7 +10,7 @@
 # После makemessages -l ru прогнать msgstr := msgid (см. memory/i18n-multiregion.md).
 #
 msgid ""
-msgstr "Project-Id-Version: tamos\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-11-02 13:50+0500\nPO-Revision-Date: 2026-09-15 20:06+0500\nLast-Translator: \nLanguage-Team: Russian\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+msgstr "Project-Id-Version: tamos\nReport-Msgid-Bugs-To: \nPOT-Creation-Date: 2026-11-30 23:50+0500\nPO-Revision-Date: 2026-09-15 20:06+0500\nLast-Translator: \nLanguage-Team: Russian\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 
 #: activities/models.py:167 templates/activities/list.html:62
 #: templates/activities/list.html:220
@@ -119,7 +119,80 @@ msgstr "У этой учётной записи нет доступа в backoff
 msgid "Учётная запись отключена."
 msgstr "Учётная запись отключена."
 
-#: team/views.py:47 templates/backoffice/content/team/_row.html:26
+#: olympiads/models.py:37
+msgid "Школьный"
+msgstr "Школьный"
+
+#: olympiads/models.py:38
+msgid "Районный"
+msgstr "Районный"
+
+#: olympiads/models.py:39
+msgid "Городской"
+msgstr "Городской"
+
+#: olympiads/models.py:40
+msgid "Республиканский"
+msgstr "Республиканский"
+
+#: olympiads/models.py:41
+msgid "Международный"
+msgstr "Международный"
+
+#: olympiads/models.py:44 templates/olympiads/list.html:36
+msgid "Есть итоги"
+msgstr "Есть итоги"
+
+#: olympiads/models.py:45
+msgid "Ожидаем итоги"
+msgstr "Ожидаем итоги"
+
+#: olympiads/models.py:46
+msgid "Предстоит"
+msgstr "Предстоит"
+
+#: olympiads/models.py:47
+msgid "Прошло"
+msgstr "Прошло"
+
+#: olympiads/models.py:197
+msgid "I место"
+msgstr "I место"
+
+#: olympiads/models.py:198
+msgid "II место"
+msgstr "II место"
+
+#: olympiads/models.py:199
+msgid "III место"
+msgstr "III место"
+
+#: olympiads/models.py:200
+msgid "Диплом"
+msgstr "Диплом"
+
+#: olympiads/models.py:201
+msgid "Грамота"
+msgstr "Грамота"
+
+#: olympiads/models.py:202
+msgid "Сертификат"
+msgstr "Сертификат"
+
+#: olympiads/views.py:59
+msgid "В течение года"
+msgstr "В течение года"
+
+#: olympiads/views.py:81 templates/olympiads/_month.html:6
+#, python-format
+msgid "%(n)s событие"
+msgid_plural "%(n)s событий"
+msgstr[0] "%(n)s событие"
+msgstr[1] "%(n)s события"
+msgstr[2] "%(n)s событий"
+
+#: team/views.py:47 templates/backoffice/content/eventlandings/edit.html:233
+#: templates/backoffice/content/team/_row.html:26
 #: templates/backoffice/content/team/edit.html:207
 msgid "Администрация"
 msgstr "Администрация"
@@ -164,6 +237,8 @@ msgid "Все классы"
 msgstr "Все классы"
 
 #: templates/activities/list.html:87 templates/activities/list.html:224
+#: templates/olympiads/_result_row.html:3
+#: templates/olympiads/_result_row.html:4
 #, python-format
 msgid "%(n)s класс"
 msgstr "%(n)s класс"
@@ -203,15 +278,16 @@ msgstr "В этом филиале пока нет активных кружко
 msgid "Нет кружков, подходящих под выбранные фильтры."
 msgstr "Нет кружков, подходящих под выбранные фильтры."
 
-#: templates/activities/list.html:195 templates/backoffice/leads/list.html:135
+#: templates/activities/list.html:195 templates/backoffice/leads/list.html:137
+#: templates/olympiads/list.html:67
 msgid "Сбросить фильтры"
 msgstr "Сбросить фильтры"
 
 #: templates/admission/detail.html:16 templates/blog/detail.html:18
 #: templates/blog/list.html:15 templates/events/detail.html:18
 #: templates/events/list.html:15 templates/gallery/list.html:29
-#: templates/pages/contacts.html:18 templates/team/detail.html:20
-#: templates/team/list.html:15
+#: templates/olympiads/list.html:15 templates/pages/contacts.html:18
+#: templates/team/detail.html:20 templates/team/list.html:15
 msgid "Хлебные крошки"
 msgstr "Хлебные крошки"
 
@@ -219,8 +295,8 @@ msgstr "Хлебные крошки"
 #: templates/backoffice/content/home/list.html:8 templates/blog/detail.html:21
 #: templates/blog/list.html:18 templates/events/detail.html:21
 #: templates/events/list.html:18 templates/gallery/list.html:32
-#: templates/pages/contacts.html:21 templates/team/detail.html:23
-#: templates/team/list.html:18
+#: templates/olympiads/list.html:18 templates/pages/contacts.html:21
+#: templates/team/detail.html:23 templates/team/list.html:18
 msgid "Главная"
 msgstr "Главная"
 
@@ -247,6 +323,8 @@ msgstr "Перевести блок"
 #: templates/backoffice/content/admission/variant_edit.html:59
 #: templates/backoffice/content/blog/edit.html:89
 #: templates/backoffice/content/contacts/edit.html:61
+#: templates/backoffice/content/eventlandings/day_edit.html:44
+#: templates/backoffice/content/eventlandings/edit.html:61
 #: templates/backoffice/content/events/edit.html:89
 #: templates/backoffice/content/flatpages/edit.html:84
 #: templates/backoffice/content/footer/edit.html:61
@@ -272,6 +350,8 @@ msgstr "%(name)s"
 #: templates/backoffice/content/admission/variant_edit.html:31
 #: templates/backoffice/content/blog/edit.html:62
 #: templates/backoffice/content/contacts/edit.html:33
+#: templates/backoffice/content/eventlandings/day_edit.html:17
+#: templates/backoffice/content/eventlandings/edit.html:34
 #: templates/backoffice/content/events/edit.html:62
 #: templates/backoffice/content/flatpages/create.html:25
 #: templates/backoffice/content/flatpages/edit.html:57
@@ -291,6 +371,8 @@ msgstr "Язык контента"
 #: templates/backoffice/content/admission/variant_edit.html:33
 #: templates/backoffice/content/blog/edit.html:64
 #: templates/backoffice/content/contacts/edit.html:35
+#: templates/backoffice/content/eventlandings/day_edit.html:19
+#: templates/backoffice/content/eventlandings/edit.html:36
 #: templates/backoffice/content/events/edit.html:64
 #: templates/backoffice/content/flatpages/create.html:27
 #: templates/backoffice/content/flatpages/edit.html:59
@@ -312,6 +394,8 @@ msgstr "Русский"
 #: templates/backoffice/content/admission/variant_edit.html:33
 #: templates/backoffice/content/blog/edit.html:64
 #: templates/backoffice/content/contacts/edit.html:35
+#: templates/backoffice/content/eventlandings/day_edit.html:19
+#: templates/backoffice/content/eventlandings/edit.html:36
 #: templates/backoffice/content/events/edit.html:64
 #: templates/backoffice/content/flatpages/create.html:27
 #: templates/backoffice/content/flatpages/edit.html:59
@@ -332,6 +416,8 @@ msgstr "основной"
 #: templates/backoffice/content/admission/variant_edit.html:53
 #: templates/backoffice/content/blog/edit.html:83
 #: templates/backoffice/content/contacts/edit.html:55
+#: templates/backoffice/content/eventlandings/day_edit.html:38
+#: templates/backoffice/content/eventlandings/edit.html:55
 #: templates/backoffice/content/events/edit.html:83
 #: templates/backoffice/content/flatpages/edit.html:78
 #: templates/backoffice/content/footer/edit.html:55
@@ -346,6 +432,8 @@ msgstr "Перевести пустые KK/EN из RU через Gemini"
 #: templates/backoffice/content/admission/variant_edit.html:58
 #: templates/backoffice/content/blog/edit.html:88
 #: templates/backoffice/content/contacts/edit.html:60
+#: templates/backoffice/content/eventlandings/day_edit.html:43
+#: templates/backoffice/content/eventlandings/edit.html:60
 #: templates/backoffice/content/events/edit.html:88
 #: templates/backoffice/content/flatpages/edit.html:83
 #: templates/backoffice/content/footer/edit.html:60
@@ -393,7 +481,7 @@ msgstr "Имя/телефон/био тренера этой группы. У р
 
 #: templates/backoffice/content/activities/group_edit.html:115
 #: templates/backoffice/leads/detail.html:53
-#: templates/partials/modals/feedback.html:141
+#: templates/partials/modals/feedback.html:142
 msgid "Телефон"
 msgstr "Телефон"
 
@@ -419,6 +507,9 @@ msgstr "Каждый слот — день недели + время начал�
 #: templates/backoffice/content/blog/taxonomy.html:36
 #: templates/backoffice/content/blog/taxonomy.html:76
 #: templates/backoffice/content/contacts/edit.html:158
+#: templates/backoffice/content/eventlandings/_card_delete.html:7
+#: templates/backoffice/content/eventlandings/edit.html:28
+#: templates/backoffice/content/eventlandings/edit.html:320
 #: templates/backoffice/content/events/edit.html:56
 #: templates/backoffice/content/events/edit.html:205
 #: templates/backoffice/content/flatpages/edit.html:51
@@ -453,6 +544,7 @@ msgstr "Удалить группу со всеми слотами распис�
 #: templates/backoffice/content/admission/variant_edit.html:194
 #: templates/backoffice/content/blog/edit.html:351
 #: templates/backoffice/content/contacts/edit.html:242
+#: templates/backoffice/content/eventlandings/day_edit.html:74
 #: templates/backoffice/content/events/edit.html:315
 #: templates/backoffice/content/flatpages/create.html:100
 #: templates/backoffice/content/flatpages/edit.html:318
@@ -479,6 +571,8 @@ msgstr "Отмена"
 #: templates/backoffice/content/blog/taxonomy.html:31
 #: templates/backoffice/content/blog/taxonomy.html:71
 #: templates/backoffice/content/contacts/edit.html:247
+#: templates/backoffice/content/eventlandings/day_edit.html:75
+#: templates/backoffice/content/eventlandings/edit.html:423
 #: templates/backoffice/content/events/edit.html:320
 #: templates/backoffice/content/flatpages/edit.html:323
 #: templates/backoffice/content/footer/edit.html:125
@@ -486,7 +580,7 @@ msgstr "Отмена"
 #: templates/backoffice/content/home/edit.html:326
 #: templates/backoffice/content/program/edit.html:286
 #: templates/backoffice/content/team/edit.html:273
-#: templates/backoffice/leads/detail.html:105
+#: templates/backoffice/leads/detail.html:107
 #: templates/backoffice/settings/regions/edit.html:73
 #: templates/backoffice/settings/users/edit.html:95
 #: templates/backoffice/site/menu/edit.html:97
@@ -505,6 +599,7 @@ msgstr "Внеклассные кружки — свой набор на каж�
 #: templates/backoffice/content/admission/list.html:17
 #: templates/backoffice/content/blog/list.html:76
 #: templates/backoffice/content/contacts/list.html:17
+#: templates/backoffice/content/eventlandings/list.html:68
 #: templates/backoffice/content/events/list.html:66
 #: templates/backoffice/content/flatpages/create.html:57
 #: templates/backoffice/content/flatpages/list.html:63
@@ -580,6 +675,8 @@ msgstr "Добавить кружок"
 #: templates/backoffice/content/admission/_pricing_card.html:13
 #: templates/backoffice/content/admission/_simple_list_item.html:11
 #: templates/backoffice/content/blog/edit.html:221
+#: templates/backoffice/content/eventlandings/_drag_handle.html:2
+#: templates/backoffice/content/eventlandings/edit.html:317
 #: templates/backoffice/content/events/edit.html:199
 #: templates/backoffice/content/flatpages/edit.html:211
 #: templates/backoffice/content/home/edit.html:241
@@ -699,6 +796,7 @@ msgstr "Новый план"
 
 #: templates/backoffice/content/admission/_pricing_card.html:13
 #: templates/backoffice/content/admission/_simple_list_item.html:11
+#: templates/backoffice/content/eventlandings/_drag_handle.html:2
 #: templates/backoffice/content/program/_faq_card.html:13
 #: templates/backoffice/content/program/_inline_formset.html:29
 #: templates/backoffice/site/menu/_item_card.html:15
@@ -706,18 +804,21 @@ msgid "Перетащить для сортировки"
 msgstr "Перетащить для сортировки"
 
 #: templates/backoffice/content/admission/_pricing_card.html:34
+#: templates/backoffice/content/eventlandings/_card_delete.html:7
 #: templates/backoffice/content/program/_faq_card.html:31
 #: templates/backoffice/site/menu/_item_card.html:35
 msgid "Отменить"
 msgstr "Отменить"
 
 #: templates/backoffice/content/admission/_pricing_card.html:37
+#: templates/backoffice/content/eventlandings/_card_delete.html:10
 #: templates/backoffice/content/program/_faq_card.html:34
 #: templates/backoffice/site/menu/_item_card.html:38
 msgid "Убрать карточку"
 msgstr "Убрать карточку"
 
 #: templates/backoffice/content/admission/_pricing_card.html:37
+#: templates/backoffice/content/eventlandings/_card_delete.html:10
 #: templates/backoffice/content/program/_faq_card.html:34
 #: templates/backoffice/site/menu/_item_card.html:38
 msgid "Убрать карточку (до сохранения)"
@@ -733,8 +834,8 @@ msgstr "SVG-иконка прайс-карты"
 
 #: templates/backoffice/content/admission/_pricing_card.html:74
 #: templates/backoffice/content/program/_inline_formset.html:67
-#: templates/partials/header.html:27 templates/partials/modals/feedback.html:66
-#: templates/partials/modals/feedback.html:182
+#: templates/partials/header.html:27 templates/partials/modals/feedback.html:67
+#: templates/partials/modals/feedback.html:184
 msgid "Закрыть"
 msgstr "Закрыть"
 
@@ -770,6 +871,8 @@ msgid "Добавить"
 msgstr "Добавить"
 
 #: templates/backoffice/content/admission/_simple_list.html:43
+#: templates/backoffice/content/eventlandings/edit.html:166
+#: templates/backoffice/content/eventlandings/edit.html:197
 msgid "Перетаскивай за ≡ слева, чтобы изменить порядок."
 msgstr "Перетаскивай за ≡ слева, чтобы изменить порядок."
 
@@ -833,6 +936,7 @@ msgstr "Лендинги «Поступление» создаются мигр�
 #: templates/backoffice/content/admission/page_edit.html:5
 #: templates/backoffice/content/blog/edit.html:21
 #: templates/backoffice/content/contacts/edit.html:7
+#: templates/backoffice/content/eventlandings/edit.html:5
 #: templates/backoffice/content/events/edit.html:21
 #: templates/backoffice/content/flatpages/create.html:13
 #: templates/backoffice/content/flatpages/edit.html:19
@@ -945,6 +1049,7 @@ msgstr "Варианты создаются миграцией. Обратись
 #: templates/backoffice/content/admission/variant_edit.html:188
 #: templates/backoffice/content/blog/edit.html:345
 #: templates/backoffice/content/contacts/edit.html:236
+#: templates/backoffice/content/eventlandings/edit.html:396
 #: templates/backoffice/content/events/edit.html:309
 #: templates/backoffice/content/flatpages/edit.html:312
 #: templates/backoffice/content/footer/edit.html:114
@@ -978,6 +1083,7 @@ msgid "Заголовок секции редактируется в общих 
 msgstr "Заголовок секции редактируется в общих текстах региона «%(region)s». Правила и цена тестирования — тоже общие. Здесь — lead этого варианта и 4 карточки тестирования."
 
 #: templates/backoffice/content/admission/variant_edit.html:108
+#: templates/olympiads/_month.html:42
 msgid "Результат"
 msgstr "Результат"
 
@@ -1002,6 +1108,7 @@ msgstr "Сгенерировать SEO/OG для всех 3 языков из RU
 #: templates/backoffice/content/admission/variant_edit.html:156
 #: templates/backoffice/content/blog/edit.html:313
 #: templates/backoffice/content/contacts/edit.html:205
+#: templates/backoffice/content/eventlandings/edit.html:363
 #: templates/backoffice/content/events/edit.html:277
 #: templates/backoffice/content/flatpages/edit.html:280
 #: templates/backoffice/content/home/edit.html:284
@@ -1013,6 +1120,7 @@ msgstr "Авто-генерация SEO"
 #: templates/backoffice/content/admission/variant_edit.html:157
 #: templates/backoffice/content/blog/edit.html:314
 #: templates/backoffice/content/contacts/edit.html:206
+#: templates/backoffice/content/eventlandings/edit.html:364
 #: templates/backoffice/content/events/edit.html:278
 #: templates/backoffice/content/flatpages/edit.html:281
 #: templates/backoffice/content/home/edit.html:285
@@ -1117,6 +1225,7 @@ msgid "Черновик · заполни заголовок и нажми «С�
 msgstr "Черновик · заполни заголовок и нажми «Сохранить»."
 
 #: templates/backoffice/content/blog/edit.html:33
+#: templates/backoffice/content/eventlandings/edit.html:17
 #: templates/backoffice/content/events/edit.html:33
 #: templates/backoffice/content/team/edit.html:25
 #, python-format
@@ -1142,7 +1251,7 @@ msgid "Основное"
 msgstr "Основное"
 
 #: templates/backoffice/content/blog/edit.html:118
-#: templates/backoffice/leads/detail.html:91
+#: templates/backoffice/leads/detail.html:93
 msgid "Категория"
 msgstr "Категория"
 
@@ -1204,6 +1313,7 @@ msgid "Загружаем…"
 msgstr "Загружаем…"
 
 #: templates/backoffice/content/blog/edit.html:221
+#: templates/backoffice/content/eventlandings/edit.html:317
 #: templates/backoffice/content/events/edit.html:199
 #: templates/backoffice/content/flatpages/edit.html:211
 #: templates/backoffice/content/home/edit.html:241
@@ -1211,6 +1321,7 @@ msgid "Перетащить для смены порядка"
 msgstr "Перетащить для смены порядка"
 
 #: templates/backoffice/content/blog/edit.html:227
+#: templates/backoffice/content/eventlandings/edit.html:320
 #: templates/backoffice/content/events/edit.html:205
 #: templates/backoffice/content/flatpages/edit.html:217
 #: templates/backoffice/content/home/edit.html:244
@@ -1276,6 +1387,7 @@ msgid "Категории и теги"
 msgstr "Категории и теги"
 
 #: templates/backoffice/content/blog/list.html:26
+#: templates/backoffice/content/eventlandings/list.html:22
 #: templates/backoffice/content/events/list.html:23
 #: templates/backoffice/content/flatpages/list.html:19
 #: templates/backoffice/content/gallery/list.html:22
@@ -1293,6 +1405,7 @@ msgid "Все категории"
 msgstr "Все категории"
 
 #: templates/backoffice/content/blog/list.html:60
+#: templates/backoffice/content/eventlandings/list.html:50
 #: templates/backoffice/content/events/list.html:51
 #: templates/backoffice/content/flatpages/list.html:47
 #: templates/backoffice/content/gallery/list.html:56
@@ -1301,6 +1414,7 @@ msgid "Все регионы"
 msgstr "Все регионы"
 
 #: templates/backoffice/content/blog/list.html:66
+#: templates/backoffice/content/eventlandings/list.html:56
 #: templates/backoffice/content/events/list.html:57
 #: templates/backoffice/content/flatpages/list.html:53
 #: templates/backoffice/content/gallery/list.html:62
@@ -1321,16 +1435,20 @@ msgid "Дата"
 msgstr "Дата"
 
 #: templates/backoffice/content/blog/list.html:78
+#: templates/backoffice/content/eventlandings/list.html:67
 #: templates/backoffice/content/events/list.html:68
 #: templates/backoffice/content/flatpages/list.html:65
 #: templates/backoffice/content/gallery/list.html:75
-#: templates/backoffice/leads/detail.html:81
+#: templates/backoffice/leads/detail.html:83
 #: templates/backoffice/leads/list.html:61
 msgid "Статус"
 msgstr "Статус"
 
 #: templates/backoffice/content/blog/list.html:106
 #: templates/backoffice/content/blog/list.html:130
+#: templates/backoffice/content/eventlandings/edit.html:404
+#: templates/backoffice/content/eventlandings/list.html:87
+#: templates/backoffice/content/eventlandings/list.html:120
 #: templates/backoffice/content/events/list.html:86
 #: templates/backoffice/content/events/list.html:109
 #: templates/backoffice/content/flatpages/list.html:86
@@ -1341,6 +1459,8 @@ msgstr "Опубликовано"
 
 #: templates/backoffice/content/blog/list.html:108
 #: templates/backoffice/content/blog/list.html:132
+#: templates/backoffice/content/eventlandings/list.html:89
+#: templates/backoffice/content/eventlandings/list.html:122
 #: templates/backoffice/content/events/list.html:88
 #: templates/backoffice/content/events/list.html:111
 #: templates/backoffice/content/flatpages/list.html:88
@@ -1350,6 +1470,7 @@ msgid "Черновик"
 msgstr "Черновик"
 
 #: templates/backoffice/content/blog/list.html:140
+#: templates/backoffice/content/eventlandings/list.html:133
 #: templates/backoffice/content/events/list.html:119
 #: templates/backoffice/content/flatpages/list.html:120
 #: templates/backoffice/content/gallery/list.html:127
@@ -1357,15 +1478,17 @@ msgid "Постраничная навигация"
 msgstr "Постраничная навигация"
 
 #: templates/backoffice/content/blog/list.html:142
+#: templates/backoffice/content/eventlandings/list.html:135
 #: templates/backoffice/content/events/list.html:121
 #: templates/backoffice/content/flatpages/list.html:122
 #: templates/backoffice/content/gallery/list.html:129
-#: templates/backoffice/leads/list.html:120
 #: templates/backoffice/leads/list.html:122
+#: templates/backoffice/leads/list.html:124
 msgid "Назад"
 msgstr "Назад"
 
 #: templates/backoffice/content/blog/list.html:145
+#: templates/backoffice/content/eventlandings/list.html:138
 #: templates/backoffice/content/events/list.html:124
 #: templates/backoffice/content/flatpages/list.html:125
 #: templates/backoffice/content/gallery/list.html:132
@@ -1374,11 +1497,12 @@ msgid "Стр. %(current)s из %(total)s"
 msgstr "Стр. %(current)s из %(total)s"
 
 #: templates/backoffice/content/blog/list.html:148
+#: templates/backoffice/content/eventlandings/list.html:141
 #: templates/backoffice/content/events/list.html:127
 #: templates/backoffice/content/flatpages/list.html:128
 #: templates/backoffice/content/gallery/list.html:135
-#: templates/backoffice/leads/list.html:125
 #: templates/backoffice/leads/list.html:127
+#: templates/backoffice/leads/list.html:129
 msgid "Вперёд"
 msgstr "Вперёд"
 
@@ -1534,6 +1658,275 @@ msgstr "отделов"
 msgid "Страницы «Контакты» создаются миграцией. Если регион новый — обратись к разработчику."
 msgstr "Страницы «Контакты» создаются миграцией. Если регион новый — обратись к разработчику."
 
+#: templates/backoffice/content/eventlandings/_day_card.html:5
+msgid "Новый день"
+msgstr "Новый день"
+
+#: templates/backoffice/content/eventlandings/_day_card.html:13
+#, python-format
+msgid "Строк в программе: %(n)s"
+msgstr "Строк в программе: %(n)s"
+
+#: templates/backoffice/content/eventlandings/_day_card.html:16
+msgid "Сохраните мероприятие, чтобы заполнить программу дня"
+msgstr "Сохраните мероприятие, чтобы заполнить программу дня"
+
+#: templates/backoffice/content/eventlandings/_day_card.html:26
+msgid "Программа дня →"
+msgstr "Программа дня →"
+
+#: templates/backoffice/content/eventlandings/_row_card.html:5
+msgid "Новая строка"
+msgstr "Новая строка"
+
+#: templates/backoffice/content/eventlandings/_row_card.html:13
+#: templates/eventlandings/_program_row.html:6
+#, python-format
+msgid "%(n)s мин"
+msgstr "%(n)s мин"
+
+#: templates/backoffice/content/eventlandings/_row_card.html:14
+msgid "Перерыв"
+msgstr "Перерыв"
+
+#: templates/backoffice/content/eventlandings/_row_card.html:43
+msgid "Перерыв — приглушённая строка (кофе-брейк, обед)"
+msgstr "Перерыв — приглушённая строка (кофе-брейк, обед)"
+
+#: templates/backoffice/content/eventlandings/day_edit.html:5
+#: templates/backoffice/content/eventlandings/day_edit.html:13
+#: templates/backoffice/content/eventlandings/edit.html:12
+#: templates/backoffice/content/eventlandings/list.html:16
+msgid "Новое мероприятие"
+msgstr "Новое мероприятие"
+
+#: templates/backoffice/content/eventlandings/day_edit.html:5
+#, python-format
+msgid "К мероприятию «%(name)s»"
+msgstr "К мероприятию «%(name)s»"
+
+#: templates/backoffice/content/eventlandings/day_edit.html:13
+msgid "Программа дня"
+msgstr "Программа дня"
+
+#: templates/backoffice/content/eventlandings/day_edit.html:62
+#: templates/backoffice/content/eventlandings/edit.html:173
+#: templates/backoffice/content/program/list.html:8
+#: templates/eventlandings/detail.html:136
+#: templates/eventlandings/detail.html:138
+msgid "Программа"
+msgstr "Программа"
+
+#: templates/backoffice/content/eventlandings/day_edit.html:64
+msgid "Строки идут на сайте в этом порядке — перетаскивай за ≡. Длительность — в минутах, на сайте выводится «20 мин»."
+msgstr "Строки идут на сайте в этом порядке — перетаскивай за ≡. Длительность — в минутах, на сайте выводится «20 мин»."
+
+#: templates/backoffice/content/eventlandings/day_edit.html:66
+msgid "Добавить строку"
+msgstr "Добавить строку"
+
+#: templates/backoffice/content/eventlandings/day_edit.html:67
+msgid "Свёрнутую карточку раскроет клик по строке. «Перевести блок» на карточке переводит только её поля."
+msgstr "Свёрнутую карточку раскроет клик по строке. «Перевести блок» на карточке переводит только её поля."
+
+#: templates/backoffice/content/eventlandings/edit.html:15
+msgid "Черновик · заполни основу на русском и нажми «Сохранить»."
+msgstr "Черновик · заполни основу на русском и нажми «Сохранить»."
+
+#: templates/backoffice/content/eventlandings/edit.html:25
+msgid "Точно удалить это мероприятие вместе с днями, программой и фото? Действие необратимо."
+msgstr "Точно удалить это мероприятие вместе с днями, программой и фото? Действие необратимо."
+
+#: templates/backoffice/content/eventlandings/edit.html:88
+#: templates/backoffice/content/program/list.html:18
+msgid "Hero"
+msgstr "Hero"
+
+#: templates/backoffice/content/eventlandings/edit.html:111
+#: templates/eventlandings/_date_card.html:13
+#: templates/programs/detail.html:530
+msgid "Стоимость"
+msgstr "Стоимость"
+
+#: templates/backoffice/content/eventlandings/edit.html:117
+msgid "Платное мероприятие"
+msgstr "Платное мероприятие"
+
+#: templates/backoffice/content/eventlandings/edit.html:124
+#: templates/backoffice/content/eventlandings/list.html:66
+msgid "Цена"
+msgstr "Цена"
+
+#: templates/backoffice/content/eventlandings/edit.html:126
+msgid "Цена в ₸, целое число без пробелов: 18990."
+msgstr "Цена в ₸, целое число без пробелов: 18990."
+
+#: templates/backoffice/content/eventlandings/edit.html:134
+msgid "Чекбокс «Я родитель ученика Space School» в форме"
+msgstr "Чекбокс «Я родитель ученика Space School» в форме"
+
+#: templates/backoffice/content/eventlandings/edit.html:144
+#: templates/eventlandings/detail.html:97
+msgid "Для кого"
+msgstr "Для кого"
+
+#: templates/backoffice/content/eventlandings/edit.html:161
+msgid "Плитки «Для кого»"
+msgstr "Плитки «Для кого»"
+
+#: templates/backoffice/content/eventlandings/edit.html:163
+msgid "2–4 плитки рядом с текстом «Для кого» (у Leader: Язык, Группа). Пусто — блок без плиток."
+msgstr "2–4 плитки рядом с текстом «Для кого» (у Leader: Язык, Группа). Пусто — блок без плиток."
+
+#: templates/backoffice/content/eventlandings/edit.html:165
+msgid "Добавить плитку"
+msgstr "Добавить плитку"
+
+#: templates/backoffice/content/eventlandings/edit.html:183
+msgid "Дни"
+msgstr "Дни"
+
+#: templates/backoffice/content/eventlandings/edit.html:184
+msgid "Дата и время каждого дня. Программу дня (строки с временем) открывает ссылка «Программа дня →» на карточке. Дни идут по дате."
+msgstr "Дата и время каждого дня. Программу дня (строки с временем) открывает ссылка «Программа дня →» на карточке. Дни идут по дате."
+
+#: templates/backoffice/content/eventlandings/edit.html:185
+msgid "Добавить день"
+msgstr "Добавить день"
+
+#: templates/backoffice/content/eventlandings/edit.html:192
+#: templates/eventlandings/detail.html:156
+msgid "Материалы участника"
+msgstr "Материалы участника"
+
+#: templates/backoffice/content/eventlandings/edit.html:194
+msgid "Что получит участник (рабочая тетрадь, сертификат…). Пусто — блок материалов на сайте скрыт."
+msgstr "Что получит участник (рабочая тетрадь, сертификат…). Пусто — блок материалов на сайте скрыт."
+
+#: templates/backoffice/content/eventlandings/edit.html:196
+msgid "Добавить материал"
+msgstr "Добавить материал"
+
+#: templates/backoffice/content/eventlandings/edit.html:204
+#: templates/eventlandings/detail.html:182
+#: templates/eventlandings/detail.html:184
+msgid "Ведущие"
+msgstr "Ведущие"
+
+#: templates/backoffice/content/eventlandings/edit.html:215
+msgid "Кто ведёт"
+msgstr "Кто ведёт"
+
+#: templates/backoffice/content/eventlandings/edit.html:239
+msgid "В «Команде» этого региона нет опубликованных участников."
+msgstr "В «Команде» этого региона нет опубликованных участников."
+
+#: templates/backoffice/content/eventlandings/edit.html:249
+msgid "Регистрация"
+msgstr "Регистрация"
+
+#: templates/backoffice/content/eventlandings/edit.html:281
+msgid "Фото для карусели «Школа»"
+msgstr "Фото для карусели «Школа»"
+
+#: templates/backoffice/content/eventlandings/edit.html:282
+msgid "Карусель в блоке о школе. Пусто — на сайте фото галереи Главной. Ориентация определяется автоматически, картинки расставятся чередованием «широкая → высокая»; порядок меняется перетаскиванием."
+msgstr "Карусель в блоке о школе. Пусто — на сайте фото галереи Главной. Ориентация определяется автоматически, картинки расставятся чередованием «широкая → высокая»; порядок меняется перетаскиванием."
+
+#: templates/backoffice/content/eventlandings/edit.html:294
+#: templates/backoffice/content/home/edit.html:218
+msgid "Перетащи файлы сюда"
+msgstr "Перетащи файлы сюда"
+
+#: templates/backoffice/content/eventlandings/edit.html:295
+#: templates/backoffice/content/home/edit.html:219
+msgid "или нажми — выберешь несколько за раз"
+msgstr "или нажми — выберешь несколько за раз"
+
+#: templates/backoffice/content/eventlandings/edit.html:297
+#: templates/backoffice/content/home/edit.html:221
+msgid "Загрузка…"
+msgstr "Загрузка…"
+
+#: templates/backoffice/content/eventlandings/edit.html:339
+msgid "Фото пока нет — на сайте показывается галерея Главной. Перетащи файлы в зону выше."
+msgstr "Фото пока нет — на сайте показывается галерея Главной. Перетащи файлы в зону выше."
+
+#: templates/backoffice/content/eventlandings/edit.html:358
+msgid "Сгенерировать SEO/OG для всех 3 языков из заголовка и лида. Заполняет только пустые."
+msgstr "Сгенерировать SEO/OG для всех 3 языков из заголовка и лида. Заполняет только пустые."
+
+#: templates/backoffice/content/eventlandings/edit.html:402
+msgid "Снять галку — мероприятие уйдёт в черновики (на сайте 404)"
+msgstr "Снять галку — мероприятие уйдёт в черновики (на сайте 404)"
+
+#: templates/backoffice/content/eventlandings/edit.html:410
+msgid "Открыть мероприятие на сайте на текущем языке"
+msgstr "Открыть мероприятие на сайте на текущем языке"
+
+#: templates/backoffice/content/eventlandings/edit.html:416
+#: templates/backoffice/content/team/edit.html:33
+msgid "Открыть на сайте"
+msgstr "Открыть на сайте"
+
+#: templates/backoffice/content/eventlandings/list.html:9
+#: templates/events/detail.html:24 templates/events/list.html:4
+#: templates/events/list.html:21 templates/events/list.html:29
+msgid "Мероприятия"
+msgstr "Мероприятия"
+
+#: templates/backoffice/content/eventlandings/list.html:10
+msgid "Лендинги событий с регистрацией. На сайте — в ленте «Мероприятия» рядом с новостями."
+msgstr "Лендинги событий с регистрацией. На сайте — в ленте «Мероприятия» рядом с новостями."
+
+#: templates/backoffice/content/eventlandings/list.html:44
+#: templates/backoffice/content/gallery/list.html:44
+msgid "Поиск по названию"
+msgstr "Поиск по названию"
+
+#: templates/backoffice/content/eventlandings/list.html:64
+msgid "Название"
+msgstr "Название"
+
+#: templates/backoffice/content/eventlandings/list.html:65
+msgid "Даты"
+msgstr "Даты"
+
+#: templates/backoffice/content/eventlandings/list.html:69
+msgid "На сайте"
+msgstr "На сайте"
+
+#: templates/backoffice/content/eventlandings/list.html:76
+#: templates/backoffice/content/eventlandings/list.html:112
+msgid "Без названия"
+msgstr "Без названия"
+
+#: templates/backoffice/content/eventlandings/list.html:83
+#: templates/backoffice/content/eventlandings/list.html:116
+#: templates/eventlandings/_date_card.html:14
+#: templates/eventlandings/_event_card.html:15
+msgid "Бесплатно"
+msgstr "Бесплатно"
+
+#: templates/backoffice/content/eventlandings/list.html:97
+#: templates/backoffice/content/eventlandings/list.html:125
+msgid "Открыть ↗"
+msgstr "Открыть ↗"
+
+#: templates/backoffice/content/eventlandings/list.html:99
+msgid "Черновик на сайте не виден"
+msgstr "Черновик на сайте не виден"
+
+#: templates/backoffice/content/eventlandings/list.html:148
+#: templates/backoffice/content/events/list.html:134
+#: templates/backoffice/content/flatpages/list.html:135
+msgid "По текущим фильтрам ничего не нашлось. Сбросьте часть условий."
+msgstr "По текущим фильтрам ничего не нашлось. Сбросьте часть условий."
+
+#: templates/backoffice/content/eventlandings/list.html:150
+msgid "Ещё ни одного мероприятия. Нажмите «Новое мероприятие» в правом верхнем углу."
+msgstr "Ещё ни одного мероприятия. Нажмите «Новое мероприятие» в правом верхнем углу."
+
 #: templates/backoffice/content/events/edit.html:28
 #: templates/backoffice/content/events/list.html:16
 msgid "Новое событие"
@@ -1566,11 +1959,6 @@ msgstr "События"
 #: templates/backoffice/content/events/list.html:10
 msgid "Лента анонсов и отчётов в каждом регионе. Без категорий и тегов — плоский список по дате."
 msgstr "Лента анонсов и отчётов в каждом регионе. Без категорий и тегов — плоский список по дате."
-
-#: templates/backoffice/content/events/list.html:134
-#: templates/backoffice/content/flatpages/list.html:135
-msgid "По текущим фильтрам ничего не нашлось. Сбросьте часть условий."
-msgstr "По текущим фильтрам ничего не нашлось. Сбросьте часть условий."
 
 #: templates/backoffice/content/events/list.html:136
 msgid "Ещё ни одного события. Нажмите «Новое событие» в правом верхнем углу."
@@ -1806,10 +2194,6 @@ msgstr "Альбомы фотографий региона. Создай аль�
 msgid "Темы"
 msgstr "Темы"
 
-#: templates/backoffice/content/gallery/list.html:44
-msgid "Поиск по названию"
-msgstr "Поиск по названию"
-
 #: templates/backoffice/content/gallery/list.html:49
 msgid "Все темы"
 msgstr "Все темы"
@@ -1921,18 +2305,6 @@ msgstr "Галерея на главной"
 #: templates/backoffice/content/home/edit.html:206
 msgid "Карусель под hero-блоком. Перетащи файлы сюда — ориентация определится автоматически, картинки расставятся чередованием «широкая → высокая». Порядок можно менять перетаскиванием карточек."
 msgstr "Карусель под hero-блоком. Перетащи файлы сюда — ориентация определится автоматически, картинки расставятся чередованием «широкая → высокая». Порядок можно менять перетаскиванием карточек."
-
-#: templates/backoffice/content/home/edit.html:218
-msgid "Перетащи файлы сюда"
-msgstr "Перетащи файлы сюда"
-
-#: templates/backoffice/content/home/edit.html:219
-msgid "или нажми — выберешь несколько за раз"
-msgstr "или нажми — выберешь несколько за раз"
-
-#: templates/backoffice/content/home/edit.html:221
-msgid "Загрузка…"
-msgstr "Загрузка…"
 
 #: templates/backoffice/content/home/edit.html:262
 msgid "Картинок пока нет. Перетащи файлы в зону выше."
@@ -2079,19 +2451,9 @@ msgstr "Секция «В цифрах»"
 msgid "Секция «FAQ»"
 msgstr "Секция «FAQ»"
 
-#: templates/backoffice/content/program/list.html:8
-#: templates/eventlandings/detail.html:136
-#: templates/eventlandings/detail.html:138
-msgid "Программа"
-msgstr "Программа"
-
 #: templates/backoffice/content/program/list.html:9
 msgid "Лендинг «Программа» для каждого региона. Hero и 7 секций (кому подходит, что получает, программы, команда, аттестат, цифры, FAQ). Выберите регион."
 msgstr "Лендинг «Программа» для каждого региона. Hero и 7 секций (кому подходит, что получает, программы, команда, аттестат, цифры, FAQ). Выберите регион."
-
-#: templates/backoffice/content/program/list.html:18
-msgid "Hero"
-msgstr "Hero"
 
 #: templates/backoffice/content/program/list.html:19
 msgid "Секции"
@@ -2129,10 +2491,6 @@ msgstr "Заполни RU-имя и должность — остальные п
 #: templates/backoffice/content/team/create.html:50
 msgid "Порядок настраивается перетаскиванием на странице региона."
 msgstr "Порядок настраивается перетаскиванием на странице региона."
-
-#: templates/backoffice/content/team/edit.html:33
-msgid "Открыть на сайте"
-msgstr "Открыть на сайте"
 
 #: templates/backoffice/content/team/edit.html:44
 msgid "Точно удалить этого члена команды? Действие необратимо."
@@ -2298,7 +2656,7 @@ msgstr "Контакт"
 
 #: templates/backoffice/leads/detail.html:52
 #: templates/backoffice/settings/users/list.html:21
-#: templates/partials/modals/feedback.html:84
+#: templates/partials/modals/feedback.html:85
 msgid "Имя"
 msgstr "Имя"
 
@@ -2314,32 +2672,40 @@ msgstr "Заголовок модалки"
 msgid "Источник (origin)"
 msgstr "Источник (origin)"
 
-#: templates/backoffice/leads/detail.html:61
+#: templates/backoffice/leads/detail.html:58
+msgid "Доп. от пользователя"
+msgstr "Доп. от пользователя"
+
+#: templates/backoffice/leads/detail.html:59
+msgid "UTM-метки"
+msgstr "UTM-метки"
+
+#: templates/backoffice/leads/detail.html:63
 msgid "Аудит"
 msgstr "Аудит"
 
-#: templates/backoffice/leads/detail.html:67
+#: templates/backoffice/leads/detail.html:69
 #: templates/backoffice/leads/list.html:65
 msgid "Создана"
 msgstr "Создана"
 
-#: templates/backoffice/leads/detail.html:68
+#: templates/backoffice/leads/detail.html:70
 msgid "Обновлена"
 msgstr "Обновлена"
 
-#: templates/backoffice/leads/detail.html:69
+#: templates/backoffice/leads/detail.html:71
 msgid "Согласие"
 msgstr "Согласие"
 
-#: templates/backoffice/leads/detail.html:78
+#: templates/backoffice/leads/detail.html:80
 msgid "Обработка"
 msgstr "Обработка"
 
-#: templates/backoffice/leads/detail.html:100
+#: templates/backoffice/leads/detail.html:102
 msgid "Заметка менеджера"
 msgstr "Заметка менеджера"
 
-#: templates/backoffice/leads/detail.html:101
+#: templates/backoffice/leads/detail.html:103
 msgid "Что по звонку, договорённости, причина отказа."
 msgstr "Что по звонку, договорённости, причина отказа."
 
@@ -2363,20 +2729,20 @@ msgstr "Регион · Город"
 msgid "Источник"
 msgstr "Источник"
 
-#: templates/backoffice/leads/list.html:114
+#: templates/backoffice/leads/list.html:116
 msgid "Пагинация"
 msgstr "Пагинация"
 
-#: templates/backoffice/leads/list.html:116
+#: templates/backoffice/leads/list.html:118
 #, python-format
 msgid "Стр. %(cur)s из %(total)s · всего %(count)s"
 msgstr "Стр. %(cur)s из %(total)s · всего %(count)s"
 
-#: templates/backoffice/leads/list.html:134
+#: templates/backoffice/leads/list.html:136
 msgid "По выбранным фильтрам заявок не найдено."
 msgstr "По выбранным фильтрам заявок не найдено."
 
-#: templates/backoffice/leads/list.html:137
+#: templates/backoffice/leads/list.html:139
 msgid "Заявок пока нет."
 msgstr "Заявок пока нет."
 
@@ -2711,7 +3077,7 @@ msgid "Сбросить"
 msgstr "Сбросить"
 
 #: templates/blog/list.html:43 templates/gallery/list.html:50
-#: templates/team/list.html:43
+#: templates/olympiads/list.html:34 templates/team/list.html:43
 msgid "Все"
 msgstr "Все"
 
@@ -2735,20 +3101,10 @@ msgstr "Зарегистрироваться"
 #: templates/eventlandings/_cta_buttons.html:22
 #: templates/eventlandings/_cta_buttons.html:23
 #: templates/partials/feedback_section.html:52
-#: templates/partials/modals/feedback.html:23
-#: templates/partials/modals/feedback.html:75
+#: templates/partials/modals/feedback.html:24
+#: templates/partials/modals/feedback.html:76
 msgid "Получить консультацию"
 msgstr "Получить консультацию"
-
-#: templates/eventlandings/_date_card.html:13
-#: templates/programs/detail.html:530
-msgid "Стоимость"
-msgstr "Стоимость"
-
-#: templates/eventlandings/_date_card.html:14
-#: templates/eventlandings/_event_card.html:15
-msgid "Бесплатно"
-msgstr "Бесплатно"
 
 #: templates/eventlandings/_photo_placeholder.html:2
 #: templates/eventlandings/_photo_placeholder.html:7
@@ -2759,11 +3115,6 @@ msgstr "Бесплатно"
 #: templates/team/list.html:74
 msgid "Нет фото"
 msgstr "Нет фото"
-
-#: templates/eventlandings/_program_row.html:6
-#, python-format
-msgid "%(n)s мин"
-msgstr "%(n)s мин"
 
 #: templates/eventlandings/_upcoming.html:7
 msgid "Ближайшие события"
@@ -2781,10 +3132,6 @@ msgstr "Спасибо всем, кто пришёл."
 #: templates/eventlandings/detail.html:34
 msgid "Ближайшие события школы ниже."
 msgstr "Ближайшие события школы ниже."
-
-#: templates/eventlandings/detail.html:97
-msgid "Для кого"
-msgstr "Для кого"
 
 #: templates/eventlandings/detail.html:118
 msgid "Цель"
@@ -2805,15 +3152,6 @@ msgid_plural "%(n)s блоков"
 msgstr[0] "%(n)s блок"
 msgstr[1] "%(n)s блока"
 msgstr[2] "%(n)s блоков"
-
-#: templates/eventlandings/detail.html:156
-msgid "Материалы участника"
-msgstr "Материалы участника"
-
-#: templates/eventlandings/detail.html:182
-#: templates/eventlandings/detail.html:184
-msgid "Ведущие"
-msgstr "Ведущие"
 
 #: templates/eventlandings/detail.html:217
 msgid "Ведущий будет объявлен"
@@ -2839,12 +3177,7 @@ msgstr "Школа"
 msgid "Участие бесплатное"
 msgstr "Участие бесплатное"
 
-#: templates/events/detail.html:24 templates/events/list.html:4
-#: templates/events/list.html:21 templates/events/list.html:29
-msgid "Мероприятия"
-msgstr "Мероприятия"
-
-#: templates/events/detail.html:142
+#: templates/events/detail.html:144
 msgid "Другие мероприятия"
 msgstr "Другие мероприятия"
 
@@ -2867,6 +3200,121 @@ msgstr "Фотохроника жизни школы: учебные будни,
 #: templates/gallery/list.html:83
 msgid "Пока нет фото в этой категории."
 msgstr "Пока нет фото в этой категории."
+
+#: templates/olympiads/_month.html:5
+msgid "Сейчас"
+msgstr "Сейчас"
+
+#: templates/olympiads/_month.html:19
+msgid "Дата уточняется"
+msgstr "Дата уточняется"
+
+#: templates/olympiads/_month.html:42
+msgid "Ученик"
+msgstr "Ученик"
+
+#: templates/olympiads/_month.html:42
+msgid "Класс"
+msgstr "Класс"
+
+#: templates/olympiads/_month.html:42
+msgid "Предмет"
+msgstr "Предмет"
+
+#: templates/olympiads/_month.html:42
+msgid "Наставник"
+msgstr "Наставник"
+
+#: templates/olympiads/_month.html:55
+#, python-format
+msgid "Показать все %(n)s"
+msgstr "Показать все %(n)s"
+
+#: templates/olympiads/_month.html:56
+msgid "Свернуть"
+msgstr "Свернуть"
+
+#: templates/olympiads/_news_link.html:1
+msgid "Читать новость"
+msgstr "Читать новость"
+
+#: templates/olympiads/_news_results.html:3
+msgid "Результаты олимпиады"
+msgstr "Результаты олимпиады"
+
+#: templates/olympiads/_news_results.html:25
+msgid "Все результаты — в календаре олимпиад"
+msgstr "Все результаты — в календаре олимпиад"
+
+#: templates/olympiads/_result_row.html:7
+msgid "Наставник:"
+msgstr "Наставник:"
+
+#: templates/olympiads/list.html:4 templates/olympiads/list.html:20
+#: templates/olympiads/list.html:26
+msgid "Олимпиады и конкурсы"
+msgstr "Олимпиады и конкурсы"
+
+#: templates/olympiads/list.html:5
+#, python-format
+msgid "Календарь олимпиад и конкурсов %(years)s учебного года и результаты учеников Space School."
+msgstr "Календарь олимпиад и конкурсов %(years)s учебного года и результаты учеников Space School."
+
+#: templates/olympiads/list.html:27
+#, python-format
+msgid "Календарь %(years)s учебного года"
+msgstr "Календарь %(years)s учебного года"
+
+#: templates/olympiads/list.html:33
+msgid "Фильтр"
+msgstr "Фильтр"
+
+#: templates/olympiads/list.html:35
+msgid "Участвует Space School"
+msgstr "Участвует Space School"
+
+#: templates/olympiads/list.html:39
+msgid "Месяц"
+msgstr "Месяц"
+
+#: templates/olympiads/list.html:40
+msgid "Все месяцы"
+msgstr "Все месяцы"
+
+#: templates/olympiads/list.html:43
+msgid "Уровень"
+msgstr "Уровень"
+
+#: templates/olympiads/list.html:44
+msgid "Все уровни"
+msgstr "Все уровни"
+
+#: templates/olympiads/list.html:56
+msgid "Прошедшие месяцы"
+msgstr "Прошедшие месяцы"
+
+#: templates/olympiads/list.html:65
+msgid "Ничего не найдено"
+msgstr "Ничего не найдено"
+
+#: templates/olympiads/list.html:66
+msgid "Под выбранные фильтры не попала ни одна олимпиада."
+msgstr "Под выбранные фильтры не попала ни одна олимпиада."
+
+#: templates/olympiads/list.html:73
+#, python-format
+msgid "Календарь олимпиад для %(city)s готовится"
+msgstr "Календарь олимпиад для %(city)s готовится"
+
+#: templates/olympiads/list.html:74
+#, python-format
+msgid "Олимпиады и результаты учеников Space School в %(city)s появятся здесь позже."
+msgstr "Олимпиады и результаты учеников Space School в %(city)s появятся здесь позже."
+
+#: templates/olympiads/list.html:77
+#, python-format
+msgid "Календарь олимпиад — %(city)s"
+msgstr "Календарь олимпиад — %(city)s"
 
 #: templates/pages/home.html:119
 msgid "Знакомство со Space School"
@@ -2948,53 +3396,53 @@ msgstr "Публичная оферта"
 msgid "Язык"
 msgstr "Язык"
 
-#: templates/partials/modals/feedback.html:21
+#: templates/partials/modals/feedback.html:22
 msgid "Перезвоним в течение 2 часов и ответим на все вопросы о поступлении"
 msgstr "Перезвоним в течение 2 часов и ответим на все вопросы о поступлении"
 
-#: templates/partials/modals/feedback.html:21
-msgid "Перезвоним вам в течение 2 часов"
-msgstr "Перезвоним вам в течение 2 часов"
-
-#: templates/partials/modals/feedback.html:89
+#: templates/partials/modals/feedback.html:90
 msgid "Ваше имя"
 msgstr "Ваше имя"
 
-#: templates/partials/modals/feedback.html:111
+#: templates/partials/modals/feedback.html:112
 msgid "Город"
 msgstr "Город"
 
-#: templates/partials/modals/feedback.html:118
+#: templates/partials/modals/feedback.html:119
 msgid "Выберите город"
 msgstr "Выберите город"
 
-#: templates/partials/modals/feedback.html:152
+#: templates/partials/modals/feedback.html:153
 msgid "Я родитель ученика Space School"
 msgstr "Я родитель ученика Space School"
 
-#: templates/partials/modals/feedback.html:158
+#: templates/partials/modals/feedback.html:159
 msgid "Отправляем…"
 msgstr "Отправляем…"
 
-#: templates/partials/modals/feedback.html:158
+#: templates/partials/modals/feedback.html:159
 msgid "Отправить"
 msgstr "Отправить"
 
-#: templates/partials/modals/feedback.html:162
+#: templates/partials/modals/feedback.html:163
 msgid "Не удалось отправить. Попробуйте ещё раз или позвоните нам."
 msgstr "Не удалось отправить. Попробуйте ещё раз или позвоните нам."
 
-#: templates/partials/modals/feedback.html:167
+#: templates/partials/modals/feedback.html:168
 msgid "Нажимая кнопку, вы соглашаетесь на обработку"
 msgstr "Нажимая кнопку, вы соглашаетесь на обработку"
 
-#: templates/partials/modals/feedback.html:170
+#: templates/partials/modals/feedback.html:171
 msgid "персональных данных"
 msgstr "персональных данных"
 
-#: templates/partials/modals/feedback.html:176
+#: templates/partials/modals/feedback.html:177
 msgid "Заявка принята!"
 msgstr "Заявка принята!"
+
+#: templates/partials/modals/feedback.html:178
+msgid "Перезвоним вам в течение 2 часов"
+msgstr "Перезвоним вам в течение 2 часов"
 
 #: templates/programs/detail.html:287
 msgid "Оставить заявку"

@@ -2175,6 +2175,67 @@
     color: color-mix(in srgb, var(--color-black) 40%, transparent);
   }
 
+  /* Олимпиады — итоги строками (как слоты): ученик · класс · предмет · награда · наставник. */
+  .bo-result-head,
+  .bo-result-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1.1fr) 6.5rem minmax(7rem, 1.4fr) 8.5rem minmax(7rem, 1.4fr) 5.5rem;
+    align-items: center;
+    gap: .5rem;
+  }
+  .bo-result-head {
+    margin-bottom: .375rem;
+    font-size: .75rem;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--color-black) 55%, transparent);
+  }
+  .bo-result-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+  }
+  .bo-result-row-error {
+    outline: 1px solid #b91c1c;
+    outline-offset: 2px;
+    border-radius: .5rem;
+  }
+  .bo-result-delete {
+    justify-self: start;
+  }
+  .bo-result-delete svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .bo-result-add {
+    margin-top: .75rem;
+  }
+  @media (max-width: 640px) {
+    .bo-result-head {
+      display: none;
+    }
+    .bo-result-row {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "student student"
+        "grade award"
+        "subject subject"
+        "mentor mentor"
+        "delete delete";
+      padding: .625rem;
+      border: 1px solid var(--color-gray-200);
+      border-radius: .75rem;
+    }
+    .bo-result-row > [name$="-student"] { grid-area: student; }
+    .bo-result-row > [name$="-grade"] { grid-area: grade; }
+    .bo-result-row > [name$="-award"] { grid-area: award; }
+    .bo-result-row > [name$="-subject"] { grid-area: subject; }
+    .bo-result-row > [name$="-mentor"] { grid-area: mentor; }
+    .bo-result-row > .bo-result-delete { grid-area: delete; }
+  }
+
   /* Утилитарные классы. */
   .bo-link-danger {
     display: inline-flex;
