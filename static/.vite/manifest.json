@@ -1,7 +1,7 @@
 {
-  "_main-CpZC1zYh.css": {
-    "file": "assets/css/main-CpZC1zYh.css",
-    "src": "_main-CpZC1zYh.css"
+  "_main-B_hB3cPT.css": {
+    "file": "assets/css/main-B_hB3cPT.css",
+    "src": "_main-B_hB3cPT.css"
   },
   "_modulepreload-polyfill-B6hpxh_B.js": {
     "file": "assets/js/modulepreload-polyfill-B6hpxh_B.js",
@@ -32,13 +32,13 @@
     "src": "src/fonts/gotham_medium.otf"
   },
   "src/js/main.js": {
-    "file": "assets/js/main-BRP6dS1G.js",
+    "file": "assets/js/main-BIjwirST.js",
     "name": "main",
     "src": "src/js/main.js",
     "isEntry": true,
     "css": [
       "assets/css/main-vh-t_kPv.css",
-      "assets/css/main-CpZC1zYh.css"
+      "assets/css/main-B_hB3cPT.css"
     ],
     "assets": [
       "assets/fonts/gotham_book-sprPKk5v.otf",

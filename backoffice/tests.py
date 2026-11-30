@@ -17,10 +17,14 @@ from eventlandings.models import (
     EventLandingTile,
 )
 from feedback.models import Lead
+from events.models import Event
+from olympiads.models import Olympiad, OlympiadResult
 from regions.models import Region
 from team.models import TeamMember
 
 from .forms import (
+    OlympiadEditForm,
+    OlympiadResultFormSet,
     EventLandingDayFormSet,
     EventLandingEditForm,
     EventLandingMaterialFormSet,
@@ -476,3 +480,158 @@ class LeadsExtraTests(BackofficeTestCase):
         self.assertContains(resp, self.EXTRA)
         resp = self.client.get(reverse('backoffice:lead_detail', kwargs={'pk': self.plain_lead.pk}))
         self.assertNotContains(resp, 'Доп. от пользователя')
+
+
+class OlympiadSectionTests(BackofficeTestCase):
+    """OL-07: «Лента → Олимпиады» — список, lazy-create, правка, итоги строками, новость, scope."""
+
+    def setUp(self):
+        super().setUp()
+        # Олимпиада сида с итогами (Астана) — эталон «как есть».
+        self.olympiad = Olympiad.objects.filter(region=self.astana, results__isnull=False).first()
+        self.plain = Olympiad.objects.filter(region=self.astana, results__isnull=True).first()
+
+    def _url(self, name, olympiad=None):
+        kwargs = {'pk': olympiad.pk} if olympiad else {}
+        return reverse(f'backoffice:content_olympiads_{name}', kwargs=kwargs)
+
+    def _data(self, olympiad, **overrides):
+        data = _form_to_data(OlympiadEditForm(instance=olympiad))
+        data.update(_formset_to_data(OlympiadResultFormSet(instance=olympiad, prefix='results')))
+        data.update(overrides)
+        return {k: v for k, v in data.items() if v is not None}
+
+    def _add_rows(self, data, rows):
+        start = int(data['results-TOTAL_FORMS'])
+        for i, row in enumerate(rows, start=start):
+            data.update({f'results-{i}-{k}': v for k, v in row.items()})
+        data['results-TOTAL_FORMS'] = str(start + len(rows))
+        return data
+
+    # ── Список и создание ───────────────────────────────────────────
+    def test_list_superuser_sees_seed_and_filters_participation(self):
+        resp = self.client.get(self._url('list'))
+        self.assertEqual(resp.status_code, 200)
+        total = resp.context['paginator'].count
+        self.assertEqual(total, Olympiad.objects.filter(region=self.astana).count())
+        resp = self.client.get(self._url('list'), {'participates': '1'})
+        self.assertLess(resp.context['paginator'].count, total)
+        self.assertTrue(all(o.participates for o in resp.context['page'].object_list))
+
+    def test_create_makes_draft_in_default_region(self):
+        resp = self.client.post(self._url('create'))
+        olympiad = Olympiad.objects.latest('pk')
+        self.assertRedirects(resp, self._url('edit', olympiad), fetch_redirect_response=False)
+        self.assertEqual(olympiad.region, Region.objects.get(is_default=True))
+        self.assertFalse(olympiad.is_published)
+        self.assertEqual(olympiad.level, Olympiad.Level.CITY)
+
+    # ── Правка ─────────────────────────────────────────────────────
+    def test_edit_recalculates_month_and_year_from_date(self):
+        data = self._data(self.plain, title_ru='Новая олимпиада', level='republic',
+                          date_start='2027-02-14', month='9', school_year='2026')
+        resp = self.client.post(self._url('edit', self.plain), data)
+        self.assertEqual(resp.status_code, 302)
+        self.plain.refresh_from_db()
+        self.assertEqual((self.plain.title_ru, self.plain.level), ('Новая олимпиада', 'republic'))
+        self.assertEqual((self.plain.month, self.plain.school_year), (2, 2026))
+
+    def test_date_end_before_start_is_error(self):
+        before = self.plain.date_end
+        data = self._data(self.plain, date_start='2026-12-10', date_end='2026-12-01')
+        resp = self.client.post(self._url('edit', self.plain), data)
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn('date_end', resp.context['form'].errors)
+        self.plain.refresh_from_db()
+        self.assertEqual(self.plain.date_end, before)
+
+    def test_publish_without_ru_title_is_error(self):
+        self.client.post(self._url('create'))
+        draft = Olympiad.objects.latest('pk')
+        resp = self.client.post(self._url('edit', draft), self._data(draft, is_published='on'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertTrue(resp.context['form'].non_field_errors())
+        draft.refresh_from_db()
+        self.assertFalse(draft.is_published)
+
+    # ── Итоги строками ─────────────────────────────────────────────
+    def test_add_two_results(self):
+        before = self.plain.results.count()
+        data = self._add_rows(self._data(self.plain), [
+            {'student': 'Иван И.', 'grade': '5', 'subject': 'Математика', 'award': '1'},
+            {'student': 'Анна-Мария К.', 'award': '6', 'mentor': 'Наставник Н. Н.'},
+        ])
+        resp = self.client.post(self._url('edit', self.plain), data)
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(self.plain.results.count(), before + 2)
+
+    def test_full_name_rejected_and_nothing_saved(self):
+        before = self.plain.results.count()
+        data = self._add_rows(self._data(self.plain), [
+            {'student': 'Иван И.', 'award': '1'},
+            {'student': 'Иванов Иван', 'award': '2'},
+        ])
+        resp = self.client.post(self._url('edit', self.plain), data)
+        self.assertEqual(resp.status_code, 200)
+        self.assertTrue(any('строка 2' in e and 'Имя Ф.' in e for e in resp.context['formset_errors']))
+        self.assertEqual(self.plain.results.count(), before)
+
+    def test_delete_flag_removes_row(self):
+        before = self.olympiad.results.count()
+        data = self._data(self.olympiad, **{'results-0-DELETE': 'on'})
+        resp = self.client.post(self._url('edit', self.olympiad), data)
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(self.olympiad.results.count(), before - 1)
+
+    def test_removed_empty_row_not_validated(self):
+        # «Убрать» у новой строки очищает поля (boSlotFormset.__remove) — TOTAL_FORMS не меняется.
+        data = self._add_rows(self._data(self.plain), [
+            {'student': '', 'grade': '', 'subject': '', 'award': '', 'mentor': ''},
+        ])
+        resp = self.client.post(self._url('edit', self.plain), data)
+        self.assertEqual(resp.status_code, 302)
+
+    # ── Новость ────────────────────────────────────────────────────
+    def _event(self, region, slug):
+        return Event.objects.create(region=region, slug=slug, title='Новость', content='x',
+                                    published_at='2026-11-20T10:00:00+05:00')
+
+    def test_link_news_of_own_region(self):
+        news = self._event(self.astana, 'ol-07-own')
+        resp = self.client.post(self._url('edit', self.plain), self._data(self.plain, news=str(news.pk)))
+        self.assertEqual(resp.status_code, 302)
+        self.plain.refresh_from_db()
+        self.assertEqual(self.plain.news, news)
+
+    def test_news_of_other_region_is_error(self):
+        news = self._event(self.aktau, 'ol-07-aktau')
+        resp = self.client.post(self._url('edit', self.plain), self._data(self.plain, news=str(news.pk)))
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn('news', resp.context['form'].errors)
+        self.plain.refresh_from_db()
+        self.assertIsNone(self.plain.news)
+
+    # ── Доступ ─────────────────────────────────────────────────────
+    def test_manager_of_other_region_gets_404(self):
+        self.client.force_login(self.manager_aktau)
+        resp = self.client.get(self._url('list'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(list(resp.context['page'].object_list), [])
+        self.assertEqual(self.client.get(self._url('edit', self.olympiad)).status_code, 404)
+        self.assertEqual(self.client.post(self._url('edit', self.olympiad), {}).status_code, 404)
+        self.assertEqual(self.client.post(self._url('delete', self.olympiad)).status_code, 404)
+        self.assertTrue(Olympiad.objects.filter(pk=self.olympiad.pk).exists())
+
+    def test_delete_cascades_results(self):
+        pk = self.olympiad.pk
+        resp = self.client.post(self._url('delete', self.olympiad))
+        self.assertRedirects(resp, self._url('list'), fetch_redirect_response=False)
+        self.assertFalse(OlympiadResult.objects.filter(olympiad_id=pk).exists())
+
+    def test_anonymous_and_get_on_post_only(self):
+        self.assertEqual(self.client.get(self._url('create')).status_code, 405)
+        self.assertEqual(self.client.get(self._url('delete', self.olympiad)).status_code, 405)
+        self.client.logout()
+        resp = self.client.get(self._url('list'))
+        self.assertEqual(resp.status_code, 302)
+        self.assertTrue(re.match(re.escape(reverse('backoffice:login')), resp.url))

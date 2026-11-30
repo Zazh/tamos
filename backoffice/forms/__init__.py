@@ -99,6 +99,11 @@ from .content.eventlandings import (  # noqa: F401
     EventLandingProgramRowFormSet,
     EventLandingTileFormSet,
 )
+from .content.olympiads import (  # noqa: F401
+    OLYMPIAD_FORM_ID,
+    OlympiadEditForm,
+    OlympiadResultFormSet,
+)
 from .content.flatpages import (  # noqa: F401
     FLATPAGE_OUT_OF_FORM_BASES,
     FLATPAGE_TRANSLATABLE,

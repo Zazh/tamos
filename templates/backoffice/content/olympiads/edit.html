@@ -1,0 +1,214 @@
+{% extends 'backoffice/base.html' %}
+{% load i18n backoffice_tags %}
+
+{% block content %}
+  <a href="{% url 'backoffice:content_olympiads_list' %}" class="bo-back">← {% trans "К списку" %}</a>
+
+  {% include 'backoffice/_messages.html' %}
+
+  <div class="bo-content-stack" x-data="{ lang: 'ru' }">
+    <header class="bo-detail-head">
+      <div>
+        <h1 class="bo-page-title">{% if olympiad.title %}{{ olympiad.title }}{% else %}{% trans "Новая олимпиада" %}{% endif %}</h1>
+        <p class="bo-page-subtitle">
+          {% if not olympiad.title %}
+            {% trans "Черновик · заполни название на русском и нажми «Сохранить»." %}
+          {% else %}
+            {% blocktrans with date=olympiad.updated_at|date:"j E, H:i" %}Обновлено {{ date }}{% endblocktrans %}
+            · {% include 'backoffice/content/olympiads/_when.html' %} · {{ olympiad.region.name }}
+          {% endif %}
+        </p>
+      </div>
+      <div class="bo-detail-head-actions">
+        <form method="post" action="{% url 'backoffice:content_olympiads_delete' pk=olympiad.pk %}"
+              class="bo-inline-form"
+              onsubmit="return confirm('{% trans "Точно удалить эту олимпиаду вместе со всеми итогами? Действие необратимо." %}');">
+          {% csrf_token %}
+          <button type="submit" class="bo-action-btn bo-action-rejected">{% trans "Удалить" %}</button>
+        </form>
+      </div>
+    </header>
+
+    <div class="bo-tabs" role="tablist" aria-label="{% trans 'Язык контента' %}">
+      <button type="button" role="tab" class="bo-tab" :class="lang === 'ru' && 'bo-tab-active'" :aria-selected="lang === 'ru'" @click="lang = 'ru'">
+        {% trans "Русский" %}<span class="bo-tab-meta">{% trans "основной" %}</span>
+      </button>
+      <button type="button" role="tab" class="bo-tab" :class="lang === 'kk' && 'bo-tab-active'" :aria-selected="lang === 'kk'" @click="lang = 'kk'">
+        Қазақша
+      </button>
+      <button type="button" role="tab" class="bo-tab" :class="lang === 'en' && 'bo-tab-active'" :aria-selected="lang === 'en'" @click="lang = 'en'">
+        English
+      </button>
+    </div>
+
+    <form id="{{ form_id }}" method="post" action="" class="bo-form">
+      {% csrf_token %}
+
+      {% if form.errors or formset_errors %}
+        <div class="bo-messages">
+          {% for err in form.non_field_errors %}<div class="bo-message bo-message-error">{{ err }}</div>{% endfor %}
+          {% for fld, errs in form.errors.items %}{% if fld != '__all__' %}{% for err in errs %}
+            <div class="bo-message bo-message-error">{% with bf=form|getfield:fld %}{{ bf.label|default:fld }}{% endwith %}: {{ err }}</div>
+          {% endfor %}{% endif %}{% endfor %}
+          {% for err in formset_errors %}<div class="bo-message bo-message-error">{{ err }}</div>{% endfor %}
+        </div>
+      {% endif %}
+
+      {# ===== Олимпиада ===== #}
+      <section class="bo-panel">
+        <header class="bo-panel-head">
+          <h2 class="bo-panel-title">{% trans "Олимпиада" %}</h2>
+        </header>
+
+        {% include 'backoffice/content/_field_translatable.html' with form=form base='title' label='Название' %}
+        {% field_help 'olympiad.title' %}
+
+        <div class="bo-row-2">
+          <div class="bo-field">
+            <label class="bo-label" for="{{ form.level.id_for_label }}">{% trans "Уровень" %}</label>
+            {{ form.level }}
+            {% field_help 'olympiad.level' %}
+          </div>
+          <div class="bo-field">
+            <label class="bo-label-checkbox">
+              {{ form.participates }}
+              <span>{% trans "Space School участвует" %}</span>
+            </label>
+            {% field_help 'olympiad.participates' %}
+          </div>
+        </div>
+      </section>
+
+      {# ===== Когда ===== #}
+      <section class="bo-panel">
+        <header class="bo-panel-head">
+          <h2 class="bo-panel-title">{% trans "Когда" %}</h2>
+        </header>
+        <p class="bo-help">{% trans "Точная дата известна не всегда: тогда хватит месяца. Если указать дату начала, месяц и учебный год пересчитаются из неё при сохранении." %}</p>
+
+        <div class="bo-row-2">
+          <div class="bo-field">
+            <label class="bo-label" for="{{ form.school_year.id_for_label }}">{% trans "Учебный год" %}</label>
+            {{ form.school_year }}
+          </div>
+          <div class="bo-field">
+            <label class="bo-label" for="{{ form.month.id_for_label }}">{% trans "Месяц" %}</label>
+            {{ form.month }}
+            {% field_help 'olympiad.month' %}
+          </div>
+        </div>
+
+        <div class="bo-row-2">
+          <div class="bo-field">
+            <label class="bo-label" for="{{ form.date_start.id_for_label }}">{% trans "Дата начала" %}</label>
+            {{ form.date_start }}
+            {% for err in form.date_start.errors %}<p class="bo-help bo-help-error">{{ err }}</p>{% endfor %}
+            {% field_help 'olympiad.date_start' %}
+          </div>
+          <div class="bo-field">
+            <label class="bo-label" for="{{ form.date_end.id_for_label }}">{% trans "Дата окончания" %}</label>
+            {{ form.date_end }}
+            {% for err in form.date_end.errors %}<p class="bo-help bo-help-error">{{ err }}</p>{% endfor %}
+            <p class="bo-help">{% trans "Только если олимпиада идёт несколько дней." %}</p>
+          </div>
+        </div>
+      </section>
+
+      {# ===== Новость ===== #}
+      <section class="bo-panel">
+        <header class="bo-panel-head">
+          <h2 class="bo-panel-title">{% trans "Новость" %}</h2>
+        </header>
+        <div class="bo-field">
+          <label class="bo-label" for="{{ form.news.id_for_label }}">{% trans "Привязанная новость" %}</label>
+          {{ form.news }}
+          {% for err in form.news.errors %}<p class="bo-help bo-help-error">{{ err }}</p>{% endfor %}
+          {% field_help 'olympiad.news' %}
+        </div>
+      </section>
+
+      {# ===== Итоги: компактные строки, как слоты группы активностей ===== #}
+      <section class="bo-panel">
+        <header class="bo-panel-head">
+          <h2 class="bo-panel-title">{% trans "Итоги" %}{% if result_fs.initial_form_count %} · {{ result_fs.initial_form_count }}{% endif %}</h2>
+        </header>
+        <p class="bo-help">{% trans "Одна строка — один ученик и его награда. Ученик — только «Имя Ф.»: имя и первая буква фамилии с точкой." %}</p>
+        {% field_help 'olympiadresult.student' %}
+        {% field_help 'olympiadresult.award' %}
+        {% field_help 'olympiadresult.mentor' %}
+
+        <div x-data="boSlotFormset" data-prefix="results">
+          {{ result_fs.management_form }}
+          <div class="bo-result-head" aria-hidden="true">
+            <span>{% trans "Ученик" %}</span><span>{% trans "Класс" %}</span><span>{% trans "Предмет" %}</span><span>{% trans "Награда" %}</span><span>{% trans "Наставник" %}</span><span></span>
+          </div>
+          <ul class="bo-result-list" x-ref="list">
+            {% for f in result_fs %}
+              <li class="bo-result-row{% if f.errors %} bo-result-row-error{% endif %}">
+                {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+                {{ f.student }}
+                {{ f.grade }}
+                {{ f.subject }}
+                {{ f.award }}
+                {{ f.mentor }}
+                {% if f.instance.pk %}
+                  <label class="bo-label-checkbox bo-result-delete">
+                    {{ f.DELETE }}
+                    <span>{% trans "Удалить" %}</span>
+                  </label>
+                {% else %}
+                  {# Без $root: $root в Alpine — элемент, а не данные компонента. #}
+                  <button type="button" class="bo-link-danger bo-result-delete" @click="__remove($el.closest('li'))" aria-label="{% trans 'Убрать строку' %}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  </button>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+
+          <template x-ref="template">
+            <li class="bo-result-row">
+              {% with f=result_fs.empty_form %}
+                {% for hidden in f.hidden_fields %}{{ hidden }}{% endfor %}
+                {{ f.student }}
+                {{ f.grade }}
+                {{ f.subject }}
+                {{ f.award }}
+                {{ f.mentor }}
+                <button type="button" class="bo-link-danger bo-result-delete" @click="__remove($el.closest('li'))" aria-label="{% trans 'Убрать строку' %}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              {% endwith %}
+            </li>
+          </template>
+
+          <button type="button" class="bo-collapse-add-btn bo-result-add" @click="add()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>{% trans "Добавить результат" %}</span>
+          </button>
+        </div>
+      </section>
+    </form>
+
+    {# ===== Sticky footer: публикация + сайт + сохранить ===== #}
+    <div class="bo-form-foot bo-form-foot-sticky">
+      <div class="bo-form-foot-actions bo-form-foot-actions-wrap">
+        <label class="bo-label-checkbox" title="{% trans 'Снять галку — олимпиада уйдёт в черновики и пропадёт из календаря на сайте' %}">
+          {{ form.is_published }}
+          <span>{% trans "Опубликовано" %}</span>
+        </label>
+        {% if site_url %}
+          <a href="{{ site_url }}" target="_blank" rel="noopener" class="bo-action-btn bo-action-preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            <span>{% trans "Открыть на сайте" %}</span>
+          </a>
+        {% endif %}
+        <button type="submit" form="{{ form_id }}" class="btn btn-primary">{% trans "Сохранить" %}</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}

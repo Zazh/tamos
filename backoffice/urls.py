@@ -83,6 +83,12 @@ urlpatterns = [
     path('content/eventlandings/<int:pk>/gallery/<int:gpk>/', views.content_eventlandings_gallery_update, name='content_eventlandings_gallery_update'),
     path('content/eventlandings/<int:pk>/gallery/<int:gpk>/delete/', views.content_eventlandings_gallery_delete, name='content_eventlandings_gallery_delete'),
 
+    # Olympiads (олимпиады и конкурсы: календарь + итоги строками)
+    path('content/olympiads/', views.content_olympiads_list, name='content_olympiads_list'),
+    path('content/olympiads/new/', views.content_olympiads_create, name='content_olympiads_create'),
+    path('content/olympiads/<int:pk>/', views.content_olympiads_edit, name='content_olympiads_edit'),
+    path('content/olympiads/<int:pk>/delete/', views.content_olympiads_delete, name='content_olympiads_delete'),
+
     # Gallery (фотогалерея — album-based)
     path('content/gallery/', views.content_gallery_list, name='content_gallery_list'),
     path('content/gallery/new/', views.content_gallery_create, name='content_gallery_create'),

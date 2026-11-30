@@ -61,6 +61,11 @@ ICONS = {
         '<rect x="3" y="4" width="18" height="18" rx="2"/>'
         '<path d="M16 2v4M8 2v4M3 10h18"/>'
     ),
+    'trophy': (
+        '<path d="M8 21h8M12 17v4"/>'
+        '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/>'
+        '<path d="M17 6h3v1a3 3 0 0 1-3 3M7 6H4v1a3 3 0 0 0 3 3"/>'
+    ),
     'image': (
         '<rect x="3" y="3" width="18" height="18" rx="2"/>'
         '<circle cx="9" cy="9" r="2"/>'
