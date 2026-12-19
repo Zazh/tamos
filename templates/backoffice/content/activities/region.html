@@ -164,7 +164,7 @@
                           <a href="{% url 'backoffice:content_activities_group_edit' gpk=g.pk %}" class="bo-group-row-link">
                             <span class="bo-group-row-label">{{ g.label_display|default:"Группа"|truncatechars:40 }}</span>
                             <span class="bo-group-row-meta">
-                              {% if g.teacher_name %}{{ g.teacher_name }} · {% endif %}{% if g.price %}{{ g.price_display }}/{% trans "мес" %} · {% endif %}{{ g.get_students_status_display }}{% if g.schedule_slots.count %} · {{ g.schedule_slots.count }} {% trans "слотов" %}{% else %} · {% trans "без расписания" %}{% endif %}
+                              {% if g.teacher_name %}{{ g.teacher_name }} · {% endif %}{% if g.price %}{{ g.price_display }}{{ g.price_suffix }} · {% endif %}{{ g.get_students_status_display }}{% if g.schedule_slots.count %} · {{ g.schedule_slots.count }} {% trans "слотов" %}{% else %} · {% trans "без расписания" %}{% endif %}
                             </span>
                             <span class="bo-group-row-cta">{% trans "Редактировать →" %}</span>
                           </a>

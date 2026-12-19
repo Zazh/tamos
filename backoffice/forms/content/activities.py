@@ -73,6 +73,7 @@ class ActivityGroupForm(forms.ModelForm):
             'order',
             'teacher_phone',
             'price',
+            'price_period',
             'students_status',
             'min_students',
             'max_students',
@@ -85,6 +86,7 @@ class ActivityGroupForm(forms.ModelForm):
             self.initial['classes'] = [str(c) for c in (self.instance.classes or [])]
         _apply_backoffice_widget_classes(self, compact_fields=self.COMPACT_FIELDS)
         self.fields['students_status'].widget.attrs['class'] = 'bo-select'
+        self.fields['price_period'].widget.attrs['class'] = 'bo-select'
         # Order — hidden; задаётся при создании в `content_activities_group_add`.
         self.fields['order'].widget = forms.HiddenInput()
 

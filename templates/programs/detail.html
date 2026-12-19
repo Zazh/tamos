@@ -528,7 +528,7 @@
                       {% if group.price %}
                       <div class="order-4">
                         <dt class="text-xs uppercase tracking-wide text-black/50 font-medium">{% trans 'Стоимость' %}</dt>
-                        <dd class="text-base font-bold mt-1 text-black">{{ group.price_display }}<span class="text-sm font-medium text-black/60">{% trans '/мес' %}</span></dd>
+                        <dd class="text-base font-bold mt-1 text-black">{{ group.price_display }}<span class="text-sm font-medium text-black/60">{{ group.price_suffix }}</span></dd>
                       </div>
                       {% endif %}
                       {% if group.teacher_name %}

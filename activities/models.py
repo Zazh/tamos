@@ -168,6 +168,10 @@ class ActivityGroup(models.Model):
         HAS_PLACES = 'has_places', _('Есть свободные места')
         FULL = 'full', _('Заполнено')
 
+    class PricePeriod(models.TextChoices):
+        MONTH = 'month', _('за месяц')
+        COURSE = 'course', _('за курс')
+
     STATUS_CSS = {
         'recruiting': 'text-emerald-600',
         'has_places': 'text-amber-500',
@@ -216,10 +220,17 @@ class ActivityGroup(models.Model):
                   'аккордеона считаются автоматически.',
     )
     price = models.PositiveIntegerField(
-        'Стоимость, ₸/мес',
+        'Стоимость, ₸',
         null=True,
         blank=True,
-        help_text='Целое число тенге за месяц. Пусто — цена не указана.',
+        help_text='Целое число тенге. Пусто — цена не указана.',
+    )
+    price_period = models.CharField(
+        'Цена указана',
+        max_length=10,
+        choices=PricePeriod.choices,
+        default=PricePeriod.MONTH,
+        help_text='За месяц — обычные кружки; за курс — разовая цена всего курса.',
     )
     students_status = models.CharField(
         'Статус набора',
@@ -274,6 +285,13 @@ class ActivityGroup(models.Model):
         if self.price is None:
             return ''
         return f'{self.price:,} ₸'.replace(',', ' ')
+
+    @property
+    def price_suffix(self) -> str:
+        """Хвост к `price_display`: «/мес» или « за курс» (пробел неразрывный)."""
+        if self.price_period == self.PricePeriod.COURSE:
+            return f"\xa0{_('за курс')}"
+        return str(_('/мес'))
 
     @property
     def students_text(self) -> str:

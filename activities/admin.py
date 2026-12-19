@@ -58,7 +58,7 @@ class ActivityGroupAdmin(TabbedTranslationAdmin):
         'teacher_name',
         'teacher_phone',
         'teacher_bio',
-        'price',
+        ('price', 'price_period'),
         'students_status',
         ('min_students', 'max_students'),
         'order',
@@ -96,7 +96,7 @@ class ActivityGroupInline(TranslationStackedInline):
         'order',
         'label',
         'classes',
-        'price',
+        ('price', 'price_period'),
         'students_status',
         ('min_students', 'max_students'),
     )

@@ -269,9 +269,17 @@ msgstr "Sign up for «%(name)s»"
 msgid "Записаться"
 msgstr "Sign up"
 
-#: templates/activities/list.html:173 templates/programs/detail.html:531
+#: activities/models.py
 msgid "/мес"
 msgstr "/mo"
+
+#: activities/models.py
+msgid "за месяц"
+msgstr "per month"
+
+#: activities/models.py
+msgid "за курс"
+msgstr "per course"
 
 #: templates/activities/list.html:187
 msgid "В этом филиале пока нет активных кружков. Скоро добавим!"
@@ -463,8 +471,8 @@ msgid "Выбери классы, в которых занимаются. Есл
 msgstr "Select the grades in this group. If nothing is selected, the site will show \"Grades 1–11\"."
 
 #: templates/backoffice/content/activities/group_edit.html:86
-msgid "Стоимость, ₸/мес"
-msgstr "Price, ₸/mo"
+msgid "Стоимость, ₸"
+msgstr "Price, ₸"
 
 #: templates/backoffice/content/activities/group_edit.html:89
 msgid "Целое число. Пусто — цена не указана."
@@ -751,10 +759,6 @@ msgstr "Groups"
 #: templates/backoffice/content/activities/region.html:159
 msgid "Каждая группа — свой набор классов, цена, расписание и лимит. Расписание (дни и время) редактируется на странице группы."
 msgstr "Each group has its own set of classes, price, schedule, and limit. The schedule (days and times) can be edited on the group's page."
-
-#: templates/backoffice/content/activities/region.html:167
-msgid "мес"
-msgstr "mo"
 
 #: templates/backoffice/content/activities/region.html:167
 msgid "слотов"

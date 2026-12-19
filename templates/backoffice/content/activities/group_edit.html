@@ -83,9 +83,13 @@
 
         <div class="bo-row-3">
           <div class="bo-field">
-            <label class="bo-label" for="{{ form.price.id_for_label }}">{% trans "Стоимость, ₸/мес" %}</label>
-            {{ form.price }}
+            <label class="bo-label" for="{{ form.price.id_for_label }}">{% trans "Стоимость, ₸" %}</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;">
+              {{ form.price }}
+              {{ form.price_period }}
+            </div>
             {% for err in form.price.errors %}<p class="bo-help" style="color:#b91c1c">{{ err }}</p>{% endfor %}
+            {% for err in form.price_period.errors %}<p class="bo-help" style="color:#b91c1c">{{ err }}</p>{% endfor %}
             <p class="bo-help">{% trans "Целое число. Пусто — цена не указана." %}</p>
           </div>
           <div class="bo-field">

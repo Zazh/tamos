@@ -170,7 +170,7 @@
                                         class="btn btn-primary text-sm"
                                         data-feedback-trigger
                                         data-feedback-title="{% blocktrans with name=activity.name %}Запись на «{{ name }}»{% endblocktrans %}"
-                                        data-feedback-origin="activity-{{ activity.pk }}-group-{{ group.pk }}">{% trans 'Записаться' %}{% if group.price %} <span class="whitespace-nowrap">· {{ group.price_display }}{% trans '/мес' %}</span>{% endif %}</button>
+                                        data-feedback-origin="activity-{{ activity.pk }}-group-{{ group.pk }}">{% trans 'Записаться' %}{% if group.price %} <span class="whitespace-nowrap">· {{ group.price_display }}{{ group.price_suffix }}</span>{% endif %}</button>
                               </div>
                             </article>
                           {% endfor %}
