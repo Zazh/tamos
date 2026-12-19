@@ -9,8 +9,9 @@
 - «Пятёрочка»: текст школы;
 - новый кружок «Казахский язык 6 класс».
 
-ru/kk — тексты школы, en — наш перевод. Описания для казахского 6 класса и
-телефона преподавателя школа не дала — поля пустые.
+ru/kk — тексты школы, en — наш перевод. Описания для казахского 6 класса школа
+не дала — поле пустое; телефон Айтбике — из снятого «Кружка казахского языка
+и литературы» (владелец, 2026-12-19: преподаватель тот же).
 
 Точечно: группы действующих кружков не пересоздаются. Идемпотентно: кружок
 ищется в регионе по `name_ru`. Откат = бэкап БД.
@@ -88,6 +89,7 @@ KAZAKH_6 = {
     },
     'location': '205',
     'teacher_name': 'Айтбике',
+    'teacher_phone': '+77085852027',
     'classes': [6],
     'price': 30000,
     'days': ('mon', 'wed'),
@@ -161,6 +163,7 @@ def apply_answers(apps, schema_editor):
     group = Group(activity=kazakh, order=10, classes=club['classes'], price=club['price'])
     _set_i18n(group, 'label', '')
     _set_i18n(group, 'teacher_name', club['teacher_name'])
+    group.teacher_phone = club['teacher_phone']
     _set_i18n(group, 'teacher_bio', '')
     group.save()
     for position, day in enumerate(club['days'], start=1):
